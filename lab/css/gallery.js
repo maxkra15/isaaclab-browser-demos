@@ -79,6 +79,27 @@ if (embedded) {
   });
   const preference = matchMedia('(prefers-color-scheme: dark)');
   document.documentElement.dataset.theme = preference.matches ? 'dark' : 'light';
+} else {
+  const toggle = document.querySelector('#theme-toggle');
+  const preference = matchMedia('(prefers-color-scheme: dark)');
+  let chosenTheme;
+  try { chosenTheme = localStorage.getItem('isaaclab-demos-theme'); } catch {}
+  const setTheme = (theme) => {
+    document.documentElement.dataset.theme = theme;
+    const label = `Use ${theme === 'dark' ? 'light' : 'dark'} theme`;
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+    resize();
+  };
+  setTheme(document.documentElement.dataset.theme);
+  toggle.addEventListener('click', () => {
+    chosenTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('isaaclab-demos-theme', chosenTheme); } catch {}
+    setTheme(chosenTheme);
+  });
+  preference.addEventListener('change', () => {
+    if (!['light', 'dark'].includes(chosenTheme)) setTheme(preference.matches ? 'dark' : 'light');
+  });
 }
 
 function standaloneURL(demo, query = new URLSearchParams(location.search)) {
@@ -114,8 +135,11 @@ function showGallery(pool) {
   const choices = { activity: activities, physics };
   const readFilters = () => {
     const query = new URLSearchParams(location.search);
-    return Object.fromEntries(Object.entries(choices).map(([key, values]) =>
-      [key, values.some((item) => item.id === query.get(key)) ? query.get(key) : 'all']));
+    return {
+      ...Object.fromEntries(Object.entries(choices).map(([key, values]) =>
+        [key, values.some((item) => item.id === query.get(key)) ? query.get(key) : 'all'])),
+      q: (query.get('q') || '').slice(0, 200),
+    };
   };
   let filters = readFilters();
   let activeDemo = null;
@@ -127,15 +151,23 @@ function showGallery(pool) {
   const sections = [];
   const buttons = [];
   const clear = document.querySelector('.clear-filters');
+  const search = document.querySelector('#demo-search');
   const galleryLink = document.querySelector('#gallery-link');
   const fullView = document.querySelector('#player-standalone');
   const back = document.querySelector('#close-player');
   fullView.hidden = !embedded;
   if (embedded) back.textContent = 'Close';
   else history.scrollRestoration = 'manual';
+  const searchText = new Map(pool.map((demo) => [demo.id, [demo.id, ...(demo.aliases || []), demo.title, demo.description, demo.group,
+    activities.find((item) => item.id === demo.activity)?.label,
+    ...demo.physics.map((id) => physics.find((item) => item.id === id)?.label),
+    demo.manualControl ? 'manual control' : '',
+  ].join(' ').toLocaleLowerCase()]));
   const matches = (demo, selection = filters) =>
     (selection.activity === 'all' || demo.activity === selection.activity)
-    && (selection.physics === 'all' || demo.physics.includes(selection.physics));
+    && (selection.physics === 'all' || demo.physics.includes(selection.physics))
+    && (selection.q || '').toLocaleLowerCase().trim().split(/\s+/)
+      .every((term) => searchText.get(demo.id).includes(term));
 
   function closePlayer() {
     loadGeneration += 1;
@@ -279,10 +311,8 @@ function showGallery(pool) {
         }
         startDemo(item, selection);
       });
-      const tags = [
-        { label: activity.label, className: `badge badge-${activity.id}` },
-        ...item.physics.map((id) => ({ label: physics.find((value) => value.id === id).label, className: 'badge' })),
-      ];
+      const tags = item.physics.map((id) => ({ label: physics.find((value) => value.id === id).label, className: 'badge' }));
+      if (contextual) tags.unshift({ label: activity.label, className: 'badge' });
       if (item.manualControl) tags.push({ label: 'Manual control', className: 'badge badge-manual' });
       for (const tag of tags) {
         const badge = document.createElement('span');
@@ -299,7 +329,7 @@ function showGallery(pool) {
   }
   const empty = document.createElement('p');
   empty.className = 'empty';
-  empty.textContent = 'No demos match these filters. Clear the filters to explore all demos.';
+  empty.textContent = 'No demos found. Try another search or clear the filters.';
   content.append(empty);
 
   function updateGallery() {
@@ -309,6 +339,8 @@ function showGallery(pool) {
     for (const key of Object.keys(choices)) {
       filters[key] === 'all' ? query.delete(key) : query.set(key, filters[key]);
     }
+    filters.q.trim() ? query.set('q', filters.q.trim()) : query.delete('q');
+    search.value = filters.q;
     galleryLink.href = `?${query}`;
     let count = 0;
     for (const { item, card } of cards) {
@@ -334,7 +366,7 @@ function showGallery(pool) {
       label.textContent = available;
     }
     document.querySelector('#result-count').textContent = `${count} of ${pool.length} demos${embedded && !contextual ? ' · Select one to run' : ''}`;
-    clear.hidden = Object.values(filters).every((value) => value === 'all');
+    clear.hidden = filters.activity === 'all' && filters.physics === 'all' && !filters.q;
     document.querySelector('#gallery-controls').hidden = contextual
       && document.querySelector('.filters').hidden && count === pool.length;
     empty.hidden = count > 0;
@@ -367,9 +399,20 @@ function showGallery(pool) {
   }
   document.querySelector('.filters').hidden = embedded
     && [...document.querySelectorAll('.filter-row')].every((row) => row.hidden);
+  search.addEventListener('input', () => {
+    if (!embedded) rememberGallery();
+    filters.q = search.value.slice(0, 200);
+    history.replaceState(history.state, '', `?${updateGallery()}`);
+  });
+  search.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !search.value) return;
+    event.preventDefault();
+    search.value = '';
+    search.dispatchEvent(new Event('input'));
+  });
   clear.addEventListener('click', () => {
     if (!embedded) rememberGallery();
-    filters = { activity: 'all', physics: 'all' };
+    filters = { activity: 'all', physics: 'all', q: '' };
     history.pushState({ ...history.state, isaaclabGallery: { position: galleryPosition } }, '', `?${updateGallery()}`);
   });
   window.addEventListener('popstate', () => {
@@ -392,7 +435,7 @@ function showGallery(pool) {
     if (!selected) return;
     if (activeDemo && activeDemo !== id) closePlayer();
     if (!matches(selected.item)) {
-      filters = { activity: 'all', physics: 'all' };
+      filters = { activity: 'all', physics: 'all', q: '' };
       history.replaceState(null, '', `?${updateGallery()}`);
     }
     highlighted?.classList.remove('is-highlighted');

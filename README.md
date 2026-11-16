@@ -7,18 +7,26 @@ SPDX-License-Identifier: BSD-3-Clause
 
 # Isaac Lab browser demos
 
-Generated previews of 19 Isaac Lab demos. Newton physics runs locally through
+Generated previews of 20 Isaac Lab demos. Newton physics runs locally through
 CPU WebAssembly, policies run in the browser, and Three.js renders the scenes.
 
 [Open the gallery](https://maxkra15.github.io/isaaclab-browser-demos/lab/) ·
+[Try snowball impact](https://maxkra15.github.io/isaaclab-browser-demos/lab/?demo=mpm_impact) ·
 [Try the pulley workshop](https://maxkra15.github.io/isaaclab-browser-demos/lab/?demo=pulley&rope=newton&wheels=4)
 · [Try AlphaNIST insertions](https://maxkra15.github.io/isaaclab-browser-demos/lab/?demo=alphanist)
 
 The gallery includes tuning, policy inference, and scripted manipulation. Its
 pulley workshop compares massless ropes, VBD cables, and native Newton tendons.
 All three use 200 g wheels and the same ideal static force reference.
-Only the selected simulation loads. Playback and scene controls stay in the viewer;
-MPM material sliders apply during simulation. Use **All demos** to return to the gallery.
+Search or filter the gallery, and choose a light or dark theme. Only the selected
+simulation loads. Playback and scene controls stay in the viewer; MPM material
+sliders apply during simulation. Use **All demos** to return to the gallery.
+
+Snowball impact uses 2,176 particles and Newton's implicit MPM solver on CPU.
+Snow, packed snow, clay and sand presets are qualitative material references.
+Material settings update live; launch speed applies on restart. The compact
+fixed-plate scene adapts the larger CUDA snowball-smash example, without dynamic
+crate coupling.
 
 AlphaNIST uses the published pretrained actor through ONNX Runtime for three
 simple insertions: one round and two rectangular pegs. All three start loose,

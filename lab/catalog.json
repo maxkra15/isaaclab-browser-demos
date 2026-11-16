@@ -13,14 +13,14 @@
     },
     {
       "id": "pulley",
-      "title": "Pulley workshop",
+      "title": "Block & tackle",
       "group": "Mechanisms",
       "activity": "tuning",
       "physics": [
         "rigid",
         "vbd"
       ],
-      "description": "Pull the cable, change the load, and watch the forces. Compare an ideal rope, a flexible cable, and a frictional tendon.",
+      "description": "Build a pulley system, pull the load, and compare ideal ropes, VBD cables, and frictional tendons.",
       "ropeModels": [
         {
           "id": "tendon",
@@ -53,6 +53,16 @@
             "4": "./demos/pulley_newton_4/manifest.json"
           }
         }
+      ]
+    },
+    {
+      "id": "mpm_impact",
+      "title": "Snowball impact",
+      "group": "Particle materials",
+      "description": "Launch an MPM snowball at a fixed plate. Compare snow, sand, and clay; change speed and material response.",
+      "activity": "tuning",
+      "physics": [
+        "mpm"
       ]
     },
     {

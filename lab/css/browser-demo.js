@@ -219,8 +219,8 @@ class IsaacLabBrowserDemo extends HTMLElement {
         }
       } else {
         const { StiffnessViewer } = await import('./stiffness-viewer.js');
-        // The MPM tub's inner floor is z=0; the ground sits beneath its base.
-        const groundHeight = this.demo.kind === 'mpm' ? -this.demo.tub.thickness : 0;
+        // A catch tub, when present, sits on the ground beneath its inner floor.
+        const groundHeight = this.demo.kind === 'mpm' ? -(this.demo.tub?.thickness || 0) : 0;
         const viewer = await loadGroundViewer(StiffnessViewer, this.canvas, this.simulation, groundHeight);
         if (this.generation !== generation) {
           viewer.dispose();
@@ -373,17 +373,24 @@ class IsaacLabBrowserDemo extends HTMLElement {
       this.pendingMaterial = Float32Array.from(this.simulation.binding('material'));
       const hint = document.createElement('small');
       hint.className = 'browser-demo-material-hint';
-      hint.textContent = `${this.demo.particleCount.toLocaleString()} particles · Qualitative references. Sliders apply live. Presets restart the drop.`;
+      hint.textContent = this.demo.materialHint
+        || `${this.demo.particleCount.toLocaleString()} particles · Qualitative material references.`;
       panel.append(hint);
       const references = document.createElement('div');
       references.className = 'browser-demo-material-presets';
       references.setAttribute('role', 'group');
       references.setAttribute('aria-label', 'Material references');
+      const presetTitle = document.createElement('span');
+      presetTitle.className = 'browser-demo-presets-title';
+      presetTitle.textContent = 'Presets · restart and play';
+      references.append(presetTitle);
       const presetButtons = [];
       const sliders = [];
       for (const [index, preset] of this.demo.materialPresets.entries()) {
         const button = document.createElement('button');
+        button.type = 'button';
         button.textContent = preset.label;
+        button.title = `Restart with the ${preset.label.toLowerCase()} reference`;
         button.setAttribute('aria-pressed', String(index === 0));
         button.style.setProperty('--material-color', preset.color);
         button.addEventListener('click', () => {
@@ -402,7 +409,18 @@ class IsaacLabBrowserDemo extends HTMLElement {
         references.append(button);
       }
       panel.append(references);
+      const liveHint = document.createElement('small');
+      liveHint.className = 'browser-demo-control-hint';
+      liveHint.textContent = 'Material parameters update while playing.';
+      panel.append(liveHint);
       for (const parameter of this.simulation.manifest.parameters) {
+        if (parameter.binding !== 'material') {
+          this.addSlider(panel, `${parameter.label} · on restart`, parameter.minimum, parameter.maximum, parameter.step,
+            this.simulation.binding(parameter.binding)[parameter.index],
+            (value) => { this.simulation.binding(parameter.binding)[parameter.index] = value; },
+            (value) => `${value.toFixed(1)} m/s`);
+          continue;
+        }
         const logarithmic = parameter.index < 2;
         const physical = (value) => logarithmic ? 10 ** value : value;
         const format = (value) => parameter.index < 2 || parameter.index === 3
@@ -477,13 +495,13 @@ class IsaacLabBrowserDemo extends HTMLElement {
     resetLabel.className = 'browser-demo-button-label';
     resetLabel.textContent = 'Restart';
     reset.append(actionIcon('reset'), resetLabel);
-    reset.title = 'Restart simulation with current settings';
+    reset.title = 'Restart with current settings; keep playback state';
     reset.setAttribute('aria-label', reset.title);
     reset.addEventListener('click', () => this.resetSimulation());
     const state = document.createElement('span');
     state.className = 'browser-demo-playback-state';
     state.setAttribute('aria-hidden', 'true');
-    buttons.append(pause, reset, state);
+    buttons.append(state, pause, reset);
     this.viewport.append(buttons);
     this.canvas.addEventListener('keydown', (event) => {
       if (event.code !== 'Space' || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
@@ -970,6 +988,7 @@ class IsaacLabBrowserDemo extends HTMLElement {
     text.textContent = label;
     const slider = document.createElement('input');
     slider.type = 'range';
+    slider.setAttribute('aria-label', label);
     Object.assign(slider, { min, max, step, value: initial });
     slider.addEventListener('input', () => {
       const number = Number(slider.value);

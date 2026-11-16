@@ -36,9 +36,9 @@ export class StiffnessViewer {
     const cloth = demo.kind === 'cloth_bending';
     const mpm = demo.kind === 'mpm';
     this.minimumAspect = cloth ? 1.25 : 1;
-    this.target = new THREE.Vector3(0, mpm ? 0.35 : cloth ? 0.55 : 0.65, 0);
-    this.orbit = new OrbitCamera(canvas, this.camera, cloth || mpm ? Math.PI / 2 : 1.3,
-      mpm ? 0.32 : cloth ? 0.22 : 0.26, mpm ? 2.5 : cloth ? 4.8 : 3.6);
+    this.target = new THREE.Vector3(...(demo.cameraTarget || [0, mpm ? 0.35 : cloth ? 0.55 : 0.65, 0]));
+    this.orbit = new OrbitCamera(canvas, this.camera, demo.cameraAzimuth ?? (cloth || mpm ? Math.PI / 2 : 1.3),
+      demo.cameraElevation ?? (mpm ? 0.32 : cloth ? 0.22 : 0.26), demo.cameraRadius ?? (mpm ? 2.5 : cloth ? 4.8 : 3.6));
 
     this.scene.add(new THREE.AmbientLight('#ffffff', 0.75));
     this.scene.add(new THREE.HemisphereLight('#ffffff', '#aebbc1', 0.7));
@@ -55,7 +55,7 @@ export class StiffnessViewer {
     key.shadow.bias = -0.0001;
     this.scene.add(key);
 
-    const supports = mpm ? [demo.cylinder] : (demo.supports || []);
+    const supports = mpm ? (demo.cylinder ? [demo.cylinder] : []) : (demo.supports || []);
     this.supports = supports.map((support) => {
       const geometry = new THREE.CylinderGeometry(support.radius, support.radius, support.height, 32);
       const material = new THREE.MeshStandardMaterial({ color: '#a7b7bd', roughness: 0.28, metalness: 0.6 });
@@ -67,6 +67,21 @@ export class StiffnessViewer {
       this.scene.add(mesh);
       return mesh;
     });
+    for (const box of demo.supportBoxes || []) {
+      const geometry = new THREE.BoxGeometry(box.size[0], box.size[2], box.size[1]);
+      const material = new THREE.MeshStandardMaterial({
+        color: box.color || '#45545b', roughness: 0.42, metalness: 0.35,
+      });
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.position.set(box.position[0], box.position[2], -box.position[1]);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      const outline = new THREE.LineSegments(new THREE.EdgesGeometry(geometry),
+        new THREE.LineBasicMaterial({ color: '#82949b', transparent: true, opacity: 0.65 }));
+      mesh.add(outline);
+      this.scene.add(mesh);
+      this.supports.push(mesh, outline);
+    }
     if (mpm && demo.tub) {
       const { halfWidth, halfDepth, height, thickness } = demo.tub;
       const panels = [

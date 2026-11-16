@@ -14,7 +14,14 @@ SPDX-License-Identifier: BSD-3-Clause
   <link rel="stylesheet" href="css/browser-demo.css">
   <link rel="stylesheet" href="css/gallery.css">
   <script>
-    if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.classList.add('embedded');
+    if (new URLSearchParams(location.search).get('embed') === '1') {
+      document.documentElement.classList.add('embedded');
+    } else {
+      let theme;
+      try { theme = localStorage.getItem('isaaclab-demos-theme'); } catch {}
+      document.documentElement.dataset.theme = ['light', 'dark'].includes(theme)
+        ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
   </script>
 </head>
 <body>
@@ -25,27 +32,43 @@ SPDX-License-Identifier: BSD-3-Clause
         <span class="gallery-vendor">NVIDIA</span>
         <span class="gallery-product">Isaac Lab</span>
       </a>
-      <a class="gallery-documentation" href="https://isaac-sim.github.io/IsaacLab/">Documentation <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>
+      <div class="gallery-nav-actions">
+        <a class="gallery-documentation" href="https://isaac-sim.github.io/IsaacLab/">Documentation <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>
+        <button id="theme-toggle" type="button" aria-label="Change color theme" title="Change color theme">
+          <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+          <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 14a8.5 8.5 0 0 1-10.5-10.5A8.5 8.5 0 1 0 20.5 14Z"/></svg>
+        </button>
+      </div>
     </nav>
     <div class="gallery-intro">
-      <h1>Interactive demos</h1>
-      <p id="description">Explore physics, tune materials, and try pretrained policies. Choose a scene to start.</p>
+      <div>
+        <h1>Interactive demos</h1>
+        <p id="description">Explore physics. Tune a material. Put a policy to the test.</p>
+      </div>
+      <p class="gallery-runtime"><span aria-hidden="true"></span>Runs locally in your browser</p>
     </div>
   </header>
   <section id="gallery-controls" hidden aria-label="Filter demos">
+    <div class="gallery-toolbar">
+      <label class="gallery-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <span class="visually-hidden">Search demos</span>
+        <input id="demo-search" type="search" placeholder="Search demos" autocomplete="off" spellcheck="false" aria-controls="content">
+      </label>
+      <div class="results">
+        <span id="result-count" role="status" aria-live="polite"></span>
+        <button type="button" class="clear-filters" hidden>Clear filters</button>
+      </div>
+    </div>
     <div class="filters">
       <div class="filter-row">
-        <span class="filter-label" id="activity-label">Explore</span>
+        <span class="filter-label" id="activity-label">Activity</span>
         <div class="filter-options" id="activity-filters" role="group" aria-labelledby="activity-label"></div>
       </div>
       <div class="filter-row">
         <span class="filter-label" id="physics-label">Physics</span>
         <div class="filter-options" id="physics-filters" role="group" aria-labelledby="physics-label"></div>
       </div>
-    </div>
-    <div class="results">
-      <span id="result-count" role="status" aria-live="polite"></span>
-      <button type="button" class="clear-filters" hidden>Clear filters</button>
     </div>
   </section>
   <section id="inline-player" hidden aria-labelledby="player-title" aria-describedby="player-description" tabindex="-1">
@@ -64,11 +87,14 @@ SPDX-License-Identifier: BSD-3-Clause
   <footer class="gallery-footer">Newton physics and policy inference run locally in your browser.</footer>
   <template id="demo-card">
     <a class="card">
-      <img alt="" loading="lazy" width="480" height="255">
+      <div class="card-preview">
+        <img alt="" loading="lazy" width="480" height="255">
+        <span class="card-launch" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m8 5 6 5-6 5V5Z" fill="currentColor"/></svg></span>
+      </div>
       <div class="card-body">
-        <div class="card-tags"></div>
         <div class="card-title"><strong></strong><span class="card-arrow" aria-hidden="true">&#x2192;</span></div>
         <p></p>
+        <div class="card-tags"></div>
       </div>
     </a>
   </template>
