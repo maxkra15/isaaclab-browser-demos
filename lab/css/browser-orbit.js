@@ -10,6 +10,12 @@ export class OrbitCamera {
     this.azimuth = azimuth;
     this.elevation = elevation;
     this.distance = distance;
+    this.baseFov = camera.fov;
+    this.referenceDistance = distance;
+    this.fitDistance = distance;
+    this.frameRight = [Math.sin(azimuth), 0, -Math.cos(azimuth)];
+    this.frameUp = [-Math.sin(elevation) * Math.cos(azimuth), Math.cos(elevation), -Math.sin(elevation) * Math.sin(azimuth)];
+    this.frameBack = [Math.cos(elevation) * Math.cos(azimuth), Math.sin(elevation), Math.cos(elevation) * Math.sin(azimuth)];
     this.panOffset = camera.position.clone().set(0, 0, 0);
     this.focus = camera.position.clone();
     this.onPointerDown = (event) => {
@@ -29,7 +35,7 @@ export class OrbitCamera {
         this.panOffset.y += scale * (-dx * basis[1] + dy * basis[5]);
         this.panOffset.z += scale * (-dx * basis[2] + dy * basis[6]);
       } else {
-        this.azimuth -= dx * 0.006;
+        this.azimuth += dx * 0.006;
         this.elevation = Math.max(0.05, Math.min(1.25, this.elevation + dy * 0.006));
       }
       this.drag.x = event.clientX;
@@ -38,7 +44,8 @@ export class OrbitCamera {
     this.onPointerUp = (event) => { if (event.pointerId === this.drag?.id) this.drag = null; };
     this.onWheel = (event) => {
       event.preventDefault();
-      this.distance = Math.max(0.35, Math.min(6, this.distance * Math.exp(event.deltaY * 0.001)));
+      const maximum = 6 * this.fitDistance / this.referenceDistance;
+      this.distance = Math.max(0.35, Math.min(maximum, this.distance * Math.exp(event.deltaY * 0.001)));
     };
     this.onContextMenu = (event) => { if (enablePan) event.preventDefault(); };
     this.onDoubleClick = () => { if (enablePan) this.panOffset.set(0, 0, 0); };
@@ -56,6 +63,30 @@ export class OrbitCamera {
     canvas.addEventListener('contextmenu', this.onContextMenu);
     canvas.addEventListener('dblclick', this.onDoubleClick);
     window.addEventListener('blur', this.onBlur);
+  }
+
+  resize(width, height, minimumAspect = 0) {
+    this.camera.aspect = width / height;
+    const scale = minimumAspect > 0 ? Math.min(1, this.camera.aspect / minimumAspect) : 1;
+    this.camera.fov = 2 * Math.atan(Math.tan(this.baseFov * Math.PI / 360) / scale) * 180 / Math.PI;
+    this.camera.updateProjectionMatrix();
+  }
+
+  fit(bounds) {
+    if (bounds.isEmpty()) return;
+    const tangent = Math.tan(this.camera.fov * Math.PI / 360);
+    let distance = this.referenceDistance;
+    // Bounds are relative to the default focus. Keep manual zoom while refitting on resize.
+    for (const x of [bounds.min.x, bounds.max.x]) for (const y of [bounds.min.y, bounds.max.y]) for (const z of [bounds.min.z, bounds.max.z]) {
+      const horizontal = x * this.frameRight[0] + y * this.frameRight[1] + z * this.frameRight[2];
+      const vertical = x * this.frameUp[0] + y * this.frameUp[1] + z * this.frameUp[2];
+      const depth = x * this.frameBack[0] + y * this.frameBack[1] + z * this.frameBack[2];
+      distance = Math.max(distance, depth + this.camera.near,
+        depth + Math.abs(horizontal) / (tangent * this.camera.aspect * .84),
+        depth + Math.abs(vertical) / (tangent * (vertical < 0 ? .76 : .84)));
+    }
+    this.distance *= distance / this.fitDistance;
+    this.fitDistance = distance;
   }
 
   update(target) {

@@ -250,10 +250,7 @@ export class PulleyViewer {
 
   setupControls(host, panel) {
     this.host = host;
-    host.viewport = document.createElement('div');
-    host.viewport.className = 'browser-demo-viewport browser-demo-pulley-viewport';
-    this.canvas.before(host.viewport);
-    host.viewport.append(this.canvas);
+    host.viewport.classList.add('browser-demo-pulley-viewport');
     const motion = document.createElement('section');
     motion.className = 'browser-demo-pulley-motion';
     motion.setAttribute('aria-label', 'Move the load');
@@ -496,7 +493,7 @@ export class PulleyViewer {
     for (const { parameter, slider, toSlider, format } of this.tendonSliders || []) {
       const value = this.simulation.binding(parameter.binding)[parameter.index];
       slider.value = toSlider(value);
-      slider.parentElement.querySelector('output').value = format(value);
+      this.host.refreshSlider(slider, format(value));
       slider.setAttribute('aria-valuetext', format(value));
     }
     this.updateTendonPresets?.();

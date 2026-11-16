@@ -5,87 +5,26 @@
 
 import { demos } from '../demos.js';
 import { loadGroundViewer } from './browser-ground.js';
+import { loadBinaryFiles, loadSimulation } from './browser-simulation.js';
 
-const arrayTypes = {
-  float32: [Float32Array, 'HEAPF32'], float64: [Float64Array, 'HEAPF64'],
-  int32: [Int32Array, 'HEAP32'], uint32: [Uint32Array, 'HEAPU32'],
-};
-
-async function loadBinaryFiles(url, files, label) {
-  return Promise.all(files.map(async (file) => {
-    const response = await fetch(new URL(file, url), { cache: 'no-cache' });
-    if (!response.ok) throw new Error(`${label} request failed (${response.status})`);
-    return response.arrayBuffer();
-  }));
-}
-
-class BrowserSimulation {
-  static async load(source, wasmSource) {
-    const url = new URL(source, document.baseURI);
-    const response = await fetch(url, { cache: 'no-cache' });
-    if (!response.ok) throw new Error(`Manifest request failed (${response.status})`);
-    const manifest = await response.json();
-    if (manifest.bundleVersion !== 1 || manifest.abiVersion !== 1) throw new Error('Unsupported simulation bundle');
-    const moduleUrl = new URL(manifest.module, url);
-    moduleUrl.search = url.search;
-    const factory = (await import(moduleUrl.href)).default;
-    const wasmUrl = new URL(wasmSource || manifest.wasm, url);
-    const options = { locateFile: (name) => name.endsWith('.wasm') ? wasmUrl.href : new URL(name, url).href };
-    const files = wasmSource ? [wasmSource] : (manifest.wasmFiles || [manifest.wasm]);
-    const chunks = await loadBinaryFiles(url, files, 'WebAssembly');
-    let stream = new Blob(chunks).stream();
-    if (manifest.wasm.endsWith('.gz')) {
-      if (!('DecompressionStream' in window)) throw new Error('This browser cannot decompress the simulation bundle');
-      stream = stream.pipeThrough(new DecompressionStream('gzip'));
-    }
-    options.wasmBinary = new Uint8Array(await new Response(stream).arrayBuffer());
-    const module = await factory(options);
-    const simulation = new BrowserSimulation(manifest, module);
-    if (!simulation.init()) {
-      simulation.dispose();
-      throw new Error('Could not initialize WebAssembly simulation');
-    }
-    simulation.url = url;
-    return simulation;
-  }
-
-  constructor(manifest, module) {
-    this.manifest = manifest;
-    this.module = module;
-    this.init = module.cwrap('newton_init', 'number', []);
-    this.stepNative = module.cwrap('newton_step', 'number', []);
-    this.resetNative = module.cwrap('newton_reset', 'number', []);
-    this.disposeNative = module.cwrap('newton_dispose', null, []);
-    this.pointer = module.cwrap('newton_get_param_ptr', 'number', ['string']);
-    this.size = module.cwrap('newton_get_param_size', 'number', ['string']);
-  }
-
-  binding(name) {
-    const metadata = this.manifest.bindings[name];
-    if (!metadata) throw new Error(`Missing binding: ${name}`);
-    const entry = arrayTypes[metadata.dtype];
-    if (!entry) throw new Error(`Unsupported binding type: ${metadata.dtype}`);
-    const [ArrayType, heap] = entry;
-    const pointer = Number(this.pointer(name));
-    if (!pointer || Number(this.size(name)) !== metadata.byteLength) throw new Error(`Invalid binding: ${name}`);
-    return new ArrayType(this.module[heap].buffer, pointer, metadata.byteLength / ArrayType.BYTES_PER_ELEMENT);
-  }
-
-  step() {
-    if (!this.stepNative()) throw new Error('Simulation step failed');
-  }
-
-  set(name, values) {
-    this.binding(name).set(values);
-  }
-
-  reset() {
-    if (!this.resetNative()) throw new Error('Simulation reset failed');
-  }
-
-  dispose() {
-    this.disposeNative();
-  }
+function actionIcon(name) {
+  const paths = {
+    play: '<path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/>',
+    pause: '<path d="M8 5v14M16 5v14" stroke-width="3.5"/>',
+    reset: '<path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/>',
+  };
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.classList.add('browser-demo-icon');
+  svg.dataset.icon = name;
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.8');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = paths[name];
+  return svg;
 }
 
 function rotateInverse(q, v) {
@@ -174,6 +113,7 @@ class IsaacLabBrowserDemo extends HTMLElement {
     this.generation += 1;
     this.policyEpoch += 1;
     this.ready = false;
+    this.loadAbort?.abort();
     this.observer?.disconnect();
     this.observer = null;
     document.removeEventListener('visibilitychange', this.visibilityChanged);
@@ -195,17 +135,21 @@ class IsaacLabBrowserDemo extends HTMLElement {
   }
 
   async load(generation) {
+    this.dataset.state = 'loading';
+    this.loadAbort?.abort();
+    this.loadAbort = new AbortController();
     this.releaseControls?.();
     window.removeEventListener('blur', this.releaseControls);
     this.releaseControls = null;
     this.viewport = null;
     this.ready = false;
     this.failed = false;
-    this.innerHTML = '<section class="browser-demo"><div class="browser-demo-head"><strong>Newton simulation</strong><span role="status">Loading…</span></div><canvas aria-label="Interactive Isaac Lab simulation"></canvas><div class="browser-demo-controls"></div></section>';
+    this.innerHTML = '<section class="browser-demo"><div class="browser-demo-head"><strong>Newton simulation</strong><span role="status">Loading…</span></div><div class="browser-demo-viewport"><canvas aria-label="Interactive Isaac Lab simulation" tabindex="0"></canvas></div><div class="browser-demo-controls"></div></section>';
     this.status = this.querySelector('[role="status"]');
     this.canvas = this.querySelector('canvas');
+    this.viewport = this.querySelector('.browser-demo-viewport');
     try {
-      const simulation = await BrowserSimulation.load(this.getAttribute('src'), this.getAttribute('wasm-src'));
+      const simulation = await loadSimulation(this.getAttribute('src'), this.getAttribute('wasm-src'), { signal: this.loadAbort.signal });
       if (this.generation !== generation) {
         simulation.dispose();
         return;
@@ -237,7 +181,7 @@ class IsaacLabBrowserDemo extends HTMLElement {
         if (this.demo.kind === 'joint_pd') {
           const { JointPdPlot } = await import('./joint-pd-plot.js');
           if (this.generation !== generation) return;
-          this.plot = new JointPdPlot(this.canvas);
+          this.plot = new JointPdPlot(this.viewport);
         }
       } else if (this.demo.kind === 'cartpole') {
         const [{ CartpoleViewer }, policy] = await Promise.all([
@@ -299,10 +243,6 @@ class IsaacLabBrowserDemo extends HTMLElement {
       this.tick = 0;
       this.elapsed = 0;
       if (this.demo.softDrag || this.demo.bodyDrag || this.franka) {
-        this.viewport = document.createElement('div');
-        this.viewport.className = 'browser-demo-viewport';
-        this.canvas.before(this.viewport);
-        this.viewport.append(this.canvas);
         const hint = document.createElement('small');
         hint.className = 'browser-demo-viewer-hint';
         hint.textContent = this.demo.bodyDrag
@@ -328,22 +268,17 @@ class IsaacLabBrowserDemo extends HTMLElement {
         this.append(note);
         this.boundaryNote = note;
       }
-      this.running = !this.demo.startPaused;
+      this.setRunning(!this.demo.startPaused);
       this.previousTime = performance.now();
-      this.status.textContent = this.running ? 'Running in your browser' : 'Choose Open to start';
-      if (!this.running) {
-        const pause = this.querySelector('.browser-demo-pause');
-        pause.textContent = 'Play';
-        pause.title = 'Play simulation';
-        pause.setAttribute('aria-label', pause.title);
-      }
       this.render();
       this.ready = true;
+      this.dataset.state = 'ready';
       this.updateVisibility();
       this.dispatchEvent(new CustomEvent('browser-demo-ready', { bubbles: true }));
     } catch (error) {
       if (this.generation !== generation) return;
       this.failed = true;
+      this.dataset.state = 'error';
       this.plot?.dispose();
       this.plot = null;
       this.viewer?.dispose();
@@ -387,22 +322,20 @@ class IsaacLabBrowserDemo extends HTMLElement {
         button.addEventListener('click', () => {
           if (action.reset) this.resetSimulation();
           else this.simulation.binding(action.binding)[0] = action.value;
-          this.running = true;
-          const pause = this.querySelector('.browser-demo-pause');
-          pause.textContent = 'Pause'; pause.setAttribute('aria-label', 'Pause simulation');
+          this.setRunning(true);
         });
         panel.append(button);
       }
     } else if (this.demo.controls === 'heading') {
       this.addVelocityControls();
-    } else if (this.demo.kind === 'stiffness' || this.demo.kind === 'cloth_bending' || this.demo.kind === 'rigid_friction') {
+    } else if (this.demo.kind === 'stiffness') {
+      this.setupStiffnessControls(panel);
+    } else if (this.demo.kind === 'cloth_bending' || this.demo.kind === 'rigid_friction') {
       const legend = document.createElement('div');
       legend.className = 'browser-demo-legend';
       const references = this.demo.kind === 'cloth_bending'
         ? [['Reference · 0.001 N·m', '#297ad9'], ['Adjustable · 1.00 N·m', '#9154d9'], ['Reference · 10 N·m', '#e37a38']]
-        : this.demo.kind === 'rigid_friction'
-          ? [['Reference · μ 0.05', '#236bdb'], ['Adjustable · μ 0.15', '#8648ce'], ['Reference · μ 0.8', '#e34c31']]
-          : [['Reference · μ = λ = 2 kPa', '#76b900'], ['Adjustable · μ = λ = 20 kPa', '#55880a'], ['Reference · μ = λ = 100 kPa', '#88cc22']];
+        : [['Reference · μ 0.05', '#236bdb'], ['Adjustable · μ 0.15', '#8648ce'], ['Reference · μ 0.8', '#e34c31']];
       for (const [label, color] of references) {
         const item = document.createElement('span');
         const dot = document.createElement('i');
@@ -414,15 +347,14 @@ class IsaacLabBrowserDemo extends HTMLElement {
         if (label.startsWith('Adjustable')) this.middleLegend = value;
       }
       panel.append(legend);
-      const selected = (this.getAttribute('parameters') || (this.demo.kind === 'stiffness'
-        ? 'shear,volume,damping,gravity' : this.demo.kind === 'cloth_bending' ? 'bending,gravity' : 'middle_friction')).split(',');
+      const selected = (this.getAttribute('parameters') || (this.demo.kind === 'cloth_bending'
+        ? 'bending,gravity' : 'middle_friction')).split(',');
       for (const name of selected) {
         const parameter = this.simulation.manifest.parameters.find((item) => item.binding === name);
         if (!parameter) throw new Error(`Unknown simulation parameter: ${name}`);
         const logarithmic = name === 'bending' && this.demo.bendingScale === 'log10';
         const physical = (value) => logarithmic ? 10 ** value : value;
-        const format = ['shear', 'volume'].includes(name) ? (value) => `${(value / 1000).toFixed(0)} kPa`
-          : name === 'bending' ? (value) => `${value < 0.01 ? value.toFixed(3) : value.toFixed(2)} N·m`
+        const format = name === 'bending' ? (value) => `${value < 0.01 ? value.toFixed(3) : value.toFixed(2)} N·m`
             : name === 'middle_friction' ? (value) => `μ ${value.toFixed(2)}`
           : name === 'gravity' ? (value) => `${value.toFixed(1)} m/s²`
             : (value) => value.toFixed(1);
@@ -434,18 +366,14 @@ class IsaacLabBrowserDemo extends HTMLElement {
             : this.simulation.binding(parameter.binding)[parameter.index], (input) => {
             const value = physical(input);
             this.simulation.binding(parameter.binding)[parameter.index] = value;
-            if (['shear', 'volume', 'bending', 'middle_friction'].includes(name)) {
-              this.middleLegend.textContent = this.demo.kind === 'stiffness'
-                ? `Adjustable · μ ${format(this.simulation.binding('shear')[0])} · λ ${format(this.simulation.binding('volume')[0])}`
-                : `Adjustable · ${format(value)}`;
-            }
+            if (name !== 'gravity') this.middleLegend.textContent = `Adjustable · ${format(value)}`;
           }, (value) => format(physical(value)));
       }
     } else if (this.demo.kind === 'mpm') {
       this.pendingMaterial = Float32Array.from(this.simulation.binding('material'));
       const hint = document.createElement('small');
       hint.className = 'browser-demo-material-hint';
-      hint.textContent = `${this.demo.particleCount.toLocaleString()} particles · Qualitative references. Presets reset the drop.`;
+      hint.textContent = `${this.demo.particleCount.toLocaleString()} particles · Qualitative references. Sliders apply live. Presets restart the drop.`;
       panel.append(hint);
       const references = document.createElement('div');
       references.className = 'browser-demo-material-presets';
@@ -463,13 +391,12 @@ class IsaacLabBrowserDemo extends HTMLElement {
           for (const { parameter, slider, logarithmic, format } of sliders) {
             const value = preset.values[parameter.index];
             slider.value = logarithmic ? Math.log10(value) : value;
-            slider.parentElement.querySelector('output').value = format(value);
+            this.refreshSlider(slider, format(value));
           }
           for (const item of presetButtons) item.setAttribute('aria-pressed', String(item === button));
           this.viewer.setParticleColor(preset.color);
           this.resetSimulation();
-          this.running = true;
-          pause.textContent = 'Pause';
+          this.setRunning(true);
         });
         presetButtons.push(button);
         references.append(button);
@@ -526,37 +453,141 @@ class IsaacLabBrowserDemo extends HTMLElement {
     } else if (this.demo.policy?.format !== 'onnx') {
       this.addVelocityControls();
     }
+    if (panel.children.length) {
+      const heading = document.createElement('h3');
+      heading.className = 'browser-demo-settings-title';
+      heading.textContent = ['stiffness', 'mpm'].includes(this.demo.kind) ? 'Material' : 'Controls';
+      panel.prepend(heading);
+    }
     const buttons = document.createElement('div');
-    buttons.className = 'browser-demo-buttons';
+    buttons.className = 'browser-demo-buttons browser-demo-transport';
+    buttons.setAttribute('role', 'group');
+    buttons.setAttribute('aria-label', 'Playback controls');
     const pause = document.createElement('button');
+    pause.type = 'button';
     pause.className = 'browser-demo-pause';
-    pause.textContent = 'Pause';
-    pause.setAttribute('aria-label', 'Pause simulation');
-    pause.title = 'Pause simulation';
-    pause.addEventListener('click', () => {
-      this.running = !this.running;
-      this.policyEpoch += 1;
-      if (!this.running) this.viewer.releasePush?.();
-      if (this.franka && !this.running) this.franka.stop();
-      pause.textContent = this.running ? 'Pause' : 'Play';
-      pause.title = `${pause.textContent} simulation`;
-      pause.setAttribute('aria-label', pause.title);
-      if (!this.failed) this.status.textContent = this.running ? 'Running in your browser' : 'Paused';
-    });
+    const pauseLabel = document.createElement('span');
+    pauseLabel.className = 'browser-demo-button-label';
+    pause.append(actionIcon('pause'), actionIcon('play'), pauseLabel);
+    pause.addEventListener('click', () => this.setRunning(!this.running));
     const reset = document.createElement('button');
+    reset.type = 'button';
     reset.className = 'browser-demo-reset';
-    reset.textContent = this.demo.kind === 'mpm' ? 'Reset & drop' : 'Reset';
-    reset.title = 'Reset simulation';
+    const resetLabel = document.createElement('span');
+    resetLabel.className = 'browser-demo-button-label';
+    resetLabel.textContent = 'Restart';
+    reset.append(actionIcon('reset'), resetLabel);
+    reset.title = 'Restart simulation with current settings';
     reset.setAttribute('aria-label', reset.title);
-    reset.addEventListener('click', () => {
-      this.resetSimulation();
-      if (this.demo.kind === 'mpm') {
-        this.running = true;
-        pause.textContent = 'Pause';
-      }
+    reset.addEventListener('click', () => this.resetSimulation());
+    const state = document.createElement('span');
+    state.className = 'browser-demo-playback-state';
+    state.setAttribute('aria-hidden', 'true');
+    buttons.append(pause, reset, state);
+    this.viewport.append(buttons);
+    this.canvas.addEventListener('keydown', (event) => {
+      if (event.code !== 'Space' || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      this.setRunning(!this.running);
     });
-    buttons.append(pause, reset);
-    (this.viewport || panel).append(buttons);
+  }
+
+  setRunning(running) {
+    this.running = running;
+    this.policyEpoch += 1;
+    if (!running) {
+      this.viewer?.releasePush?.();
+      this.franka?.stop();
+    }
+    const pause = this.querySelector('.browser-demo-pause');
+    pause.dataset.running = String(running);
+    pause.querySelector('.browser-demo-button-label').textContent = running ? 'Pause' : 'Play';
+    for (const icon of pause.querySelectorAll('[data-icon]')) icon.toggleAttribute('hidden', icon.dataset.icon !== (running ? 'pause' : 'play'));
+    pause.title = `${running ? 'Pause' : 'Play'} simulation`;
+    pause.setAttribute('aria-label', pause.title);
+    const state = this.querySelector('.browser-demo-playback-state');
+    state.textContent = running ? 'Running' : 'Paused';
+    state.dataset.running = String(running);
+    if (!this.failed) this.status.textContent = running ? 'Running in your browser' : 'Paused';
+  }
+
+  setupStiffnessControls(panel) {
+    const presets = demos.find((item) => item.id === this.demo.kind).parameterPresets;
+    const hint = document.createElement('p');
+    hint.className = 'browser-demo-material-hint';
+    hint.textContent = 'Tune the middle cube. The side cubes are soft and firm references.';
+    panel.append(hint);
+    const group = document.createElement('div');
+    group.className = 'browser-demo-presets';
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', 'VBD material presets');
+    const title = document.createElement('span');
+    title.className = 'browser-demo-presets-title';
+    title.textContent = 'Presets · replay the drop';
+    group.append(title);
+    const sliders = new Map();
+    const buttons = [];
+    const update = () => {
+      for (const { preset, button } of buttons) {
+        const selected = Object.entries(preset.values).every(([name, value]) =>
+          Math.abs(this.simulation.binding(name)[0] - value) <= Math.max(1, Math.abs(value)) * 1e-6);
+        button.setAttribute('aria-pressed', String(selected));
+      }
+    };
+    for (const preset of presets) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'browser-demo-preset';
+      const label = document.createElement('strong');
+      label.textContent = preset.label;
+      const detail = document.createElement('span');
+      detail.textContent = preset.description;
+      button.append(label, detail);
+      button.addEventListener('click', () => {
+        for (const [name, value] of Object.entries(preset.values)) this.simulation.binding(name)[0] = value;
+        for (const [name, { slider, logarithmic, format }] of sliders) {
+          const value = this.simulation.binding(name)[0];
+          slider.value = logarithmic ? Math.log10(value) : value;
+          this.refreshSlider(slider, format(value));
+        }
+        update();
+        this.resetSimulation();
+        this.setRunning(true);
+      });
+      buttons.push({ preset, button });
+      group.append(button);
+    }
+    panel.append(group);
+    const advanced = document.createElement('details');
+    advanced.className = 'browser-demo-advanced';
+    const summary = document.createElement('summary');
+    summary.textContent = 'Advanced';
+    const fields = document.createElement('div');
+    fields.className = 'browser-demo-advanced-fields';
+    const shared = document.createElement('small');
+    shared.textContent = 'Damping and gravity affect all three cubes.';
+    advanced.append(summary, fields, shared);
+    const selected = (this.getAttribute('parameters') || 'shear,volume,damping,gravity').split(',');
+    for (const name of selected) {
+      const parameter = this.simulation.manifest.parameters.find((item) => item.binding === name);
+      if (!parameter) throw new Error(`Unknown simulation parameter: ${name}`);
+      const logarithmic = name === 'shear' || name === 'volume';
+      const format = (value) => logarithmic ? `${Number((value / 1000).toPrecision(3))} kPa`
+        : name === 'gravity' ? `${value.toFixed(1)} m/s²` : value.toFixed(1);
+      const physical = (value) => logarithmic ? 10 ** value : value;
+      const label = name === 'shear' ? 'Shear stiffness' : name === 'volume' ? 'Volume stiffness'
+        : name === 'damping' ? 'Damping' : 'Gravity';
+      const slider = this.addSlider(logarithmic ? panel : fields, label,
+        logarithmic ? Math.log10(parameter.minimum) : parameter.minimum,
+        logarithmic ? Math.log10(parameter.maximum) : parameter.maximum,
+        logarithmic ? .01 : parameter.step,
+        logarithmic ? Math.log10(this.simulation.binding(name)[0]) : this.simulation.binding(name)[0],
+        (value) => { this.simulation.binding(name)[0] = physical(value); update(); },
+        (value) => format(physical(value)));
+      sliders.set(name, { slider, logarithmic, format });
+    }
+    panel.append(advanced);
+    update();
   }
 
   setupFrankaControls(panel) {
@@ -832,7 +863,7 @@ class IsaacLabBrowserDemo extends HTMLElement {
         const slider = this.gainSliders[name];
         const gain = this.simulation.binding(name)[this.selectedJoint];
         slider.value = gain;
-        slider.parentElement.querySelector('output').value = gain.toFixed(name === 'damping' ? 1 : 0);
+        this.refreshSlider(slider, gain.toFixed(name === 'damping' ? 1 : 0));
       }
       this.resetSimulation();
     });
@@ -871,9 +902,33 @@ class IsaacLabBrowserDemo extends HTMLElement {
 
   resetSimulation() {
     this.policyEpoch += 1;
+    if (this.simulation.disposed) {
+      this.viewer?.dispose();
+      this.viewer = null;
+      this.simulation = null;
+      this.loading = this.load(this.generation);
+      return this.loading;
+    }
     const recovering = this.failed;
     if (this.pendingMaterial) this.simulation.binding('material').set(this.pendingMaterial);
-    this.simulation.reset();
+    const simulation = this.simulation;
+    const reset = simulation.reset();
+    if (simulation.async) {
+      this.tick = 0;
+      this.elapsed = 0;
+      this.status.textContent = 'Resetting…';
+      return reset.then((completed) => {
+        if (!completed || simulation !== this.simulation || !this.isConnected) return;
+        this.finishReset(recovering);
+        this.status.textContent = this.running ? 'Running in your browser' : 'Paused';
+      }).catch((error) => {
+        if (simulation === this.simulation && this.isConnected) this.failFrame(error);
+      });
+    }
+    this.finishReset(recovering);
+  }
+
+  finishReset(recovering) {
     this.policy?.reset?.();
     this.viewer.releasePush?.();
     if (this.demo.policyType === 'microduck') this.command = this.simulation.binding('command');
@@ -899,8 +954,10 @@ class IsaacLabBrowserDemo extends HTMLElement {
     this.render();
     if (recovering) {
       this.failed = false;
+      this.dataset.state = 'ready';
       this.status.classList.remove('browser-demo-error');
-      this.status.textContent = this.running ? 'Running in your browser' : 'Paused';
+      this.querySelector('.browser-demo-pause').disabled = false;
+      this.setRunning(this.running);
       this.updateVisibility();
     }
   }
@@ -911,26 +968,29 @@ class IsaacLabBrowserDemo extends HTMLElement {
     const text = document.createElement('span');
     const value = document.createElement('output');
     text.textContent = label;
-    value.value = formatValue(initial);
     const slider = document.createElement('input');
     slider.type = 'range';
     Object.assign(slider, { min, max, step, value: initial });
     slider.addEventListener('input', () => {
       const number = Number(slider.value);
-      value.value = formatValue(number);
+      this.refreshSlider(slider, formatValue(number));
       onInput(number);
     });
     row.append(text, slider, value);
     panel.append(row);
+    this.refreshSlider(slider, formatValue(initial));
     return slider;
+  }
+
+  refreshSlider(slider, formatted) {
+    const progress = (Number(slider.value) - Number(slider.min)) / (Number(slider.max) - Number(slider.min));
+    slider.style.setProperty('--range-progress', `${100 * progress}%`);
+    slider.setAttribute('aria-valuetext', formatted);
+    slider.parentElement.querySelector('output').value = formatted;
   }
 
   addVelocityControls() {
     this.classList.add('locomotion');
-    this.viewport = document.createElement('div');
-    this.viewport.className = 'browser-demo-viewport';
-    this.canvas.before(this.viewport);
-    this.viewport.append(this.canvas);
     const hint = document.createElement('small');
     hint.className = 'browser-demo-viewer-hint';
     hint.textContent = this.demo.pushMaxForce
@@ -1110,6 +1170,7 @@ class IsaacLabBrowserDemo extends HTMLElement {
   }
 
   applyController() {
+    if (this.pendingMaterial) this.simulation.binding('material').set(this.pendingMaterial);
     if (this.demo.drawerControl && this.controlMode === 'return') this.stepDrawerReturn();
     else if (this.demo.drawerControl && this.controlMode === 'hold') return;
     else if (this.franka && this.controlMode === 'manual') this.franka.step(this.viewer.camera, this.simulation.manifest.timestep);
@@ -1251,7 +1312,36 @@ class IsaacLabBrowserDemo extends HTMLElement {
     }
   }
 
+  frameWorker(time) {
+    this.frameId = 0;
+    if (!this.ready || this.failed || !this.isConnected || !this.visible || document.hidden) return;
+    const simulation = this.simulation;
+    const generation = this.generation;
+    try {
+      const timestep = simulation.manifest.timestep;
+      this.elapsed = this.running ? Math.min(this.elapsed + (time - this.previousTime) / 1000, timestep) : 0;
+      if (this.running && !simulation.busy && this.elapsed >= timestep) {
+        this.elapsed = 0;
+        this.applyController();
+        simulation.step().then((completed) => {
+          if (!completed || generation !== this.generation || simulation !== this.simulation || !this.isConnected) return;
+          this.tick += 1;
+          if (this.demo.cycleSteps && this.tick >= this.demo.cycleSteps) this.resetSimulation();
+        }).catch((error) => {
+          if (generation === this.generation && simulation === this.simulation && this.isConnected) this.failFrame(error);
+        });
+      }
+      if (!this.demo.renderFPS || time - (this.lastRenderTime || 0) >= 1000 / this.demo.renderFPS) {
+        this.render();
+        this.lastRenderTime = time;
+      }
+      this.previousTime = time;
+      this.frameId = requestAnimationFrame((next) => this.frame(next));
+    } catch (error) { this.failFrame(error); }
+  }
+
   frame(time) {
+    if (this.simulation?.async) return this.frameWorker(time);
     if (this.policy?.evaluate) return this.framePolicy(time);
     if (!this.isConnected || !this.visible || document.hidden) {
       this.frameId = 0;
@@ -1309,10 +1399,21 @@ class IsaacLabBrowserDemo extends HTMLElement {
 
   failFrame(error) {
     this.failed = true;
+    this.dataset.state = 'error';
+    cancelAnimationFrame(this.frameId);
     this.frameId = 0;
     this.viewer.releasePush?.();
     this.status.textContent = `Simulation stopped: ${error.message}`;
     this.status.classList.add('browser-demo-error');
+    this.querySelector('.browser-demo-pause').disabled = true;
+    this.querySelector('.browser-demo-playback-state').textContent = 'Stopped';
+    this.querySelector('.browser-demo-playback-state').dataset.running = 'false';
+    if (this.simulation?.disposed) {
+      const retry = this.querySelector('.browser-demo-reset');
+      retry.textContent = 'Retry loading';
+      retry.title = retry.textContent;
+      retry.setAttribute('aria-label', retry.title);
+    }
     this.dispatchEvent(new CustomEvent('browser-demo-error', { bubbles: true, detail: { message: error.message } }));
     console.error(error);
   }

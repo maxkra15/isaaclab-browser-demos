@@ -94,7 +94,7 @@ function standaloneURL(demo, query = new URLSearchParams(location.search)) {
 playerHost.addEventListener('browser-demo-ready', () => { playerStatus.textContent = ''; resize(); });
 playerHost.addEventListener('browser-demo-error', (event) => {
   const message = event.detail?.message || 'Could not start this simulation.';
-  playerStatus.textContent = `${message} Try opening the full view.`;
+  playerStatus.textContent = embedded ? `${message} Try opening the full view.` : message;
   notify('error', { message });
   resize();
 });
@@ -105,16 +105,6 @@ function simulationSource(demo, query) {
     || demo.manifest || `${demo.assetRoot || './demos'}/${demo.id}/manifest.json`;
   const url = new URL(source, new URL('../', import.meta.url));
   return url;
-}
-
-async function showStandalone(demo) {
-  document.title = `${demo.title} · Isaac Lab`;
-  document.querySelector('h1').textContent = demo.title;
-  document.querySelector('#description').textContent = `${demo.description} Drag to orbit, scroll to zoom, and use the controls to pause or reset.`;
-  await import('./browser-demo.js');
-  const widget = document.createElement('isaaclab-browser-demo');
-  widget.setAttribute('src', simulationSource(demo, params));
-  content.append(widget);
 }
 
 function showGallery(pool) {
@@ -131,19 +121,29 @@ function showGallery(pool) {
   let activeDemo = null;
   let highlighted = null;
   let loadGeneration = 0;
+  let galleryPosition = history.state?.isaaclabGallery?.position || { x: 0, y: 0, focus: null };
+  let viewerHistory = history.state;
   const cards = [];
   const sections = [];
   const buttons = [];
   const clear = document.querySelector('.clear-filters');
+  const galleryLink = document.querySelector('#gallery-link');
+  const fullView = document.querySelector('#player-standalone');
+  const back = document.querySelector('#close-player');
+  fullView.hidden = !embedded;
+  if (embedded) back.textContent = 'Close';
+  else history.scrollRestoration = 'manual';
   const matches = (demo, selection = filters) =>
     (selection.activity === 'all' || demo.activity === selection.activity)
     && (selection.physics === 'all' || demo.physics.includes(selection.physics));
 
-  function closePlayer(focus = false) {
+  function closePlayer() {
     loadGeneration += 1;
     playerHost.replaceChildren(); // disconnectedCallback releases WebGL, WASM and input listeners.
     player.hidden = true;
-    if (focus && activeDemo) cards.find(({ item }) => item.id === activeDemo)?.card.focus({ preventScroll: true });
+    document.documentElement.classList.remove('is-viewing');
+    document.querySelector('.skip-link').href = '#content';
+    document.title = 'Isaac Lab interactive demos';
     activeDemo = null;
     for (const { card } of cards) {
       card.classList.remove('is-playing');
@@ -151,7 +151,43 @@ function showGallery(pool) {
     }
     resize();
   }
-  document.querySelector('#close-player').addEventListener('click', () => closePlayer(true));
+
+  function rememberGallery(focus = document.activeElement?.closest('.card')?.dataset.demo) {
+    galleryPosition = { x: scrollX, y: scrollY, focus: focus || null };
+    history.replaceState({ ...history.state, isaaclabGallery: { position: galleryPosition } }, '', location.href);
+  }
+
+  function restoreGallery() {
+    requestAnimationFrame(() => {
+      if (activeDemo) return;
+      const card = cards.find(({ item }) => item.id === galleryPosition.focus)?.card;
+      (card && !card.hidden ? card : content).focus({ preventScroll: true });
+      scrollTo({ left: galleryPosition.x, top: galleryPosition.y, behavior: 'instant' });
+    });
+  }
+
+  function returnToGallery() {
+    if (!activeDemo) return;
+    if (!embedded && viewerHistory?.isaaclabGallery?.fromGallery) {
+      history.back();
+      return;
+    }
+    const selected = activeDemo;
+    const url = new URL(location.href);
+    for (const key of ['demo', 'rope', 'wheels']) url.searchParams.delete(key);
+    if (embedded) history.replaceState(history.state, '', url);
+    else history.pushState({ ...history.state, isaaclabGallery: { position: galleryPosition } }, '', url);
+    closePlayer();
+    if (embedded) cards.find(({ item }) => item.id === selected)?.card.focus({ preventScroll: true });
+    else restoreGallery();
+  }
+
+  back.addEventListener('click', returnToGallery);
+  galleryLink.addEventListener('click', (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !activeDemo) return;
+    event.preventDefault();
+    returnToGallery();
+  });
   playerHost.addEventListener('browser-demo-ready', (event) => {
     const item = pool.find((entry) => entry.id === activeDemo);
     if (!item || event.target !== playerHost.firstElementChild) return;
@@ -161,25 +197,31 @@ function showGallery(pool) {
       url.searchParams.set('rope', event.target.demo.ropeModel || 'tendon');
       url.searchParams.set('wheels', event.target.demo.supportingStrands);
     }
-    history.replaceState(null, '', url);
+    // Pulley variants replace their element and URL; retain this app's return position.
+    history.replaceState(viewerHistory, '', url);
     updateGallery();
-    document.querySelector('#player-standalone').href = standaloneURL(item);
+    fullView.href = standaloneURL(item);
   });
 
-  async function startDemo(item, card) {
-    const selection = new URL(card.href).searchParams;
+  async function startDemo(item, selection) {
     closePlayer();
     activeDemo = item.id;
+    viewerHistory = history.state;
     const generation = loadGeneration;
-    card.classList.add('is-playing');
-    card.setAttribute('aria-current', 'true');
+    const card = cards.find((entry) => entry.item.id === item.id)?.card;
+    card?.classList.add('is-playing');
+    card?.setAttribute('aria-current', 'true');
     document.querySelector('#player-title').textContent = item.title;
     document.querySelector('#player-description').textContent = item.description;
-    document.querySelector('#player-standalone').href = card.href;
+    fullView.href = standaloneURL(item, selection);
     playerStatus.textContent = 'Loading simulation…';
     player.hidden = false;
+    document.documentElement.classList.toggle('is-viewing', !embedded);
+    document.querySelector('.skip-link').href = '#inline-player';
+    document.title = `${item.title} · Isaac Lab`;
     player.focus({ preventScroll: true });
-    player.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (embedded) player.scrollIntoView({ block: 'start', behavior: 'instant' });
+    else scrollTo({ left: 0, top: 0, behavior: 'instant' });
     resize();
     try {
       await import('./browser-demo.js');
@@ -187,15 +229,9 @@ function showGallery(pool) {
       const widget = document.createElement('isaaclab-browser-demo');
       widget.setAttribute('src', simulationSource(item, selection));
       playerHost.append(widget);
-      const url = new URL(location.href);
-      url.searchParams.set('demo', item.id);
-      for (const key of ['rope', 'wheels']) {
-        selection.has(key) ? url.searchParams.set(key, selection.get(key)) : url.searchParams.delete(key);
-      }
-      history.replaceState(null, '', url);
     } catch (error) {
       if (generation !== loadGeneration) return;
-      playerStatus.textContent = `Could not start: ${error.message}. Try opening the full view.`;
+      playerStatus.textContent = `Could not start: ${error.message}.${embedded ? ' Try opening the full view.' : ''}`;
       notify('error', { message: error.message });
       resize();
     }
@@ -225,15 +261,24 @@ function showGallery(pool) {
       card.querySelector('img').src = item.preview || `${item.assetRoot || './demos'}/${item.id}/preview.jpg`;
       card.querySelector('strong').textContent = item.title;
       card.querySelector('p').textContent = item.description;
-      if (embedded) {
-        card.querySelector('.card-arrow').textContent = '\u25B6\uFE0E';
-        card.setAttribute('aria-label', `Run ${item.title}`);
-        card.addEventListener('click', (event) => {
-          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-          event.preventDefault();
-          startDemo(item, card);
-        });
-      }
+      if (embedded) card.querySelector('.card-arrow').textContent = '\u25B6\uFE0E';
+      card.setAttribute('aria-label', `Run ${item.title}`);
+      card.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const selection = new URL(card.href).searchParams;
+        const url = new URL(location.href);
+        url.searchParams.set('demo', item.id);
+        for (const key of ['rope', 'wheels']) {
+          selection.has(key) ? url.searchParams.set(key, selection.get(key)) : url.searchParams.delete(key);
+        }
+        if (embedded) history.replaceState(history.state, '', url);
+        else {
+          rememberGallery(item.id);
+          history.pushState({ ...history.state, isaaclabGallery: { position: galleryPosition, fromGallery: true } }, '', url);
+        }
+        startDemo(item, selection);
+      });
       const tags = [
         { label: activity.label, className: `badge badge-${activity.id}` },
         ...item.physics.map((id) => ({ label: physics.find((value) => value.id === id).label, className: 'badge' })),
@@ -264,6 +309,7 @@ function showGallery(pool) {
     for (const key of Object.keys(choices)) {
       filters[key] === 'all' ? query.delete(key) : query.set(key, filters[key]);
     }
+    galleryLink.href = `?${query}`;
     let count = 0;
     for (const { item, card } of cards) {
       card.hidden = !matches(item);
@@ -292,7 +338,7 @@ function showGallery(pool) {
     document.querySelector('#gallery-controls').hidden = contextual
       && document.querySelector('.filters').hidden && count === pool.length;
     empty.hidden = count > 0;
-    if (activeDemo && !matches(pool.find((item) => item.id === activeDemo))) closePlayer();
+    if (embedded && activeDemo && !matches(pool.find((item) => item.id === activeDemo))) closePlayer();
     resize();
     return query;
   }
@@ -311,8 +357,9 @@ function showGallery(pool) {
       button.append(label);
       button.addEventListener('click', () => {
         if (filters[key] === option.id) return;
+        if (!embedded) rememberGallery();
         filters[key] = option.id;
-        history.pushState(null, '', `?${updateGallery()}`);
+        history.pushState({ ...history.state, isaaclabGallery: { position: galleryPosition } }, '', `?${updateGallery()}`);
       });
       document.querySelector(`#${key}-filters`).append(button);
       buttons.push({ key, option, button, label });
@@ -321,10 +368,23 @@ function showGallery(pool) {
   document.querySelector('.filters').hidden = embedded
     && [...document.querySelectorAll('.filter-row')].every((row) => row.hidden);
   clear.addEventListener('click', () => {
+    if (!embedded) rememberGallery();
     filters = { activity: 'all', physics: 'all' };
-    history.pushState(null, '', `?${updateGallery()}`);
+    history.pushState({ ...history.state, isaaclabGallery: { position: galleryPosition } }, '', `?${updateGallery()}`);
   });
-  window.addEventListener('popstate', () => { filters = readFilters(); updateGallery(); });
+  window.addEventListener('popstate', () => {
+    filters = readFilters();
+    updateGallery();
+    const selection = new URLSearchParams(location.search);
+    const selected = pool.find((item) => item.id === resolveDemo(selection.get('demo')));
+    if (!embedded && selected) startDemo(selected, selection);
+    else {
+      closePlayer();
+      galleryPosition = history.state?.isaaclabGallery?.position || galleryPosition;
+      if (embedded && selected) highlightDemo(selected.id);
+      else if (!embedded) restoreGallery();
+    }
+  });
 
   highlightDemo = (id, scroll = false) => {
     id = resolveDemo(id);
@@ -343,27 +403,24 @@ function showGallery(pool) {
     resize();
   };
   updateGallery();
-  if (embedded && params.has('demo')) highlightDemo(params.get('demo'));
+  const selected = pool.find((item) => item.id === params.get('demo'));
+  if (selected) {
+    if (embedded) highlightDemo(selected.id);
+    else startDemo(selected, params);
+  } else if (!embedded && history.state?.isaaclabGallery?.position) restoreGallery();
 }
 
 try {
-  const galleryQuery = new URLSearchParams(params);
-  for (const key of ['demo', 'rope', 'wheels']) galleryQuery.delete(key);
-  document.querySelector('#gallery-link').href = `?${galleryQuery}`;
-  const selected = demos.find((item) => item.id === params.get('demo'));
-  if (!embedded && selected) await showStandalone(selected);
-  else {
-    let pool = demos;
-    if (embedded && params.has('demos') && params.get('demos') !== 'all') {
-      const ids = new Set(params.get('demos').split(',').map((id) => id.trim()).filter(Boolean));
-      const unknown = [...ids].filter((id) => !demos.some((item) => item.id === id));
-      if (!ids.size || unknown.length) throw new Error(`Unknown demo selection${unknown.length ? `: ${unknown.join(', ')}` : ''}`);
-      pool = demos.filter((demo) => ids.has(demo.id));
-    }
-    showGallery(pool);
-    notify('ready');
-    resize();
+  let pool = demos;
+  if (params.has('demos') && params.get('demos') !== 'all') {
+    const ids = new Set(params.get('demos').split(',').map((id) => id.trim()).filter(Boolean));
+    const unknown = [...ids].filter((id) => !demos.some((item) => item.id === id));
+    if (!ids.size || unknown.length) throw new Error(`Unknown demo selection${unknown.length ? `: ${unknown.join(', ')}` : ''}`);
+    pool = demos.filter((demo) => ids.has(demo.id));
   }
+  showGallery(pool);
+  notify('ready');
+  resize();
 } catch (error) {
   const message = document.createElement('p');
   message.className = 'empty gallery-error';

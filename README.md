@@ -7,7 +7,7 @@ SPDX-License-Identifier: BSD-3-Clause
 
 # Isaac Lab browser demos
 
-Generated previews of 20 Isaac Lab demos. Newton physics runs locally through
+Generated previews of 19 Isaac Lab demos. Newton physics runs locally through
 CPU WebAssembly, policies run in the browser, and Three.js renders the scenes.
 
 [Open the gallery](https://maxkra15.github.io/isaaclab-browser-demos/lab/) ·
@@ -17,7 +17,8 @@ CPU WebAssembly, policies run in the browser, and Three.js renders the scenes.
 The gallery includes tuning, policy inference, and scripted manipulation. Its
 pulley workshop compares massless ropes, VBD cables, and native Newton tendons.
 All three use 200 g wheels and the same ideal static force reference.
-Only the selected simulation loads. Pause, reset, and scene controls stay in the viewer.
+Only the selected simulation loads. Playback and scene controls stay in the viewer;
+MPM material sliders apply during simulation. Use **All demos** to return to the gallery.
 
 AlphaNIST uses the published pretrained actor through ONNX Runtime for three
 simple insertions: one round and two rectangular pegs. All three start loose,

@@ -18,13 +18,20 @@ SPDX-License-Identifier: BSD-3-Clause
   </script>
 </head>
 <body>
-  <nav aria-label="Navigation">
-    <a id="gallery-link" href="./">Demo gallery</a>
-    <a href="https://isaac-sim.github.io/IsaacLab/">Isaac Lab documentation</a>
-
-  </nav>
-  <h1>Isaac Lab interactive demos</h1>
-  <p id="description">Tune physics parameters or test a pretrained policy. Pick a demo to explore it live in your browser. No installation needed.</p>
+  <a class="skip-link" href="#content">Skip to demos</a>
+  <header class="gallery-header">
+    <nav class="gallery-nav" aria-label="Navigation">
+      <a id="gallery-link" class="gallery-brand" href="./" aria-label="Isaac Lab demo gallery">
+        <span class="gallery-vendor">NVIDIA</span>
+        <span class="gallery-product">Isaac Lab</span>
+      </a>
+      <a class="gallery-documentation" href="https://isaac-sim.github.io/IsaacLab/">Documentation <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>
+    </nav>
+    <div class="gallery-intro">
+      <h1>Interactive demos</h1>
+      <p id="description">Explore physics, tune materials, and try pretrained policies. Choose a scene to start.</p>
+    </div>
+  </header>
   <section id="gallery-controls" hidden aria-label="Filter demos">
     <div class="filters">
       <div class="filter-row">
@@ -41,26 +48,26 @@ SPDX-License-Identifier: BSD-3-Clause
       <button type="button" class="clear-filters" hidden>Clear filters</button>
     </div>
   </section>
-  <section id="inline-player" hidden aria-labelledby="player-title" tabindex="-1">
+  <section id="inline-player" hidden aria-labelledby="player-title" aria-describedby="player-description" tabindex="-1">
     <div class="player-heading">
+      <button type="button" id="close-player"><span aria-hidden="true">&#x2190;</span> All demos</button>
       <h2 id="player-title"></h2>
       <div class="player-actions">
-        <a id="player-standalone" target="_blank" rel="noopener">Open full view ↗</a>
-        <button type="button" id="close-player" aria-label="Close simulation">Close ×</button>
+        <a id="player-standalone" target="_blank" rel="noopener">Full view <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>
       </div>
     </div>
     <p id="player-description"></p>
     <div id="player-host"></div>
     <p id="player-status" role="status" aria-live="polite"></p>
   </section>
-  <main id="content"></main>
-  <footer>Experimental preview · Newton physics runs through WebAssembly; policy inference runs locally in your browser.</footer>
+  <main id="content" tabindex="-1"></main>
+  <footer class="gallery-footer">Newton physics and policy inference run locally in your browser.</footer>
   <template id="demo-card">
     <a class="card">
       <img alt="" loading="lazy" width="480" height="255">
       <div class="card-body">
         <div class="card-tags"></div>
-        <div class="card-title"><strong></strong><span class="card-arrow" aria-hidden="true">↗</span></div>
+        <div class="card-title"><strong></strong><span class="card-arrow" aria-hidden="true">&#x2192;</span></div>
         <p></p>
       </div>
     </a>

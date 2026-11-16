@@ -92,9 +92,10 @@ export class CartpoleViewer {
     const height = this.canvas.clientHeight;
     if (width && height && (this.canvas.width !== width || this.canvas.height !== height)) {
       this.renderer.setSize(width, height, false);
-      this.camera.aspect = width / height;
-      this.camera.updateProjectionMatrix();
+      this.orbit.resize(width, height, 1);
     }
+    this.target.x = poses[0];
+    this.target.z = -poses[1];
     this.orbit.update(this.target);
     this.renderer.render(this.scene, this.camera);
   }

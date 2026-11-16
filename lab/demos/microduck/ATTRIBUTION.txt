@@ -1,4 +1,4 @@
-MicroDuck local USD assets
+MicroDuck USD assets
 
 microduck_walk.usd, microduck_allcollisions.usd, and microduck_rollers.usd
 derive from Pollen Robotics' MicroDuck models:
@@ -17,7 +17,8 @@ The fit is from Rhoban BAM revision 62bd8ce12154340be97e06f7f41a0ca8f116d967.
 The unused USD position-drive gains were set to zero. Masses, inertias,
 transforms, geometry, collision settings, armatures and joint limits were preserved.
 
-The files remain local and uncommitted pending asset-server publication.
+The USD assets are published in the Isaac Lab asset library:
+https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/Robots/PollenRobotics/MicroDuck/
 
 The three *_backlash.usd files add the serial gear-play model from the original
 MicroDuck backlash export: fourteen ±1-degree hinges, 0.01 N.m.s/rad passive
@@ -31,8 +32,10 @@ links are inserted. Walking and roller variants have no active collider pairs
 that lose their original adjacency exclusion.
 
 Warehouse scene: MicroDuckWarehouse, authored for Isaac Lab.
-Source: omniverse://isaac-dev.ov.nvidia.com/Isaac/IsaacLab/Environments/MicroDuckWarehouse/microduck_warehouse_static.usdc
-Source SHA-256: 4ac3e17232179a72086a3ff7c5af4d4546694f15a4931a0d21478a4a523da419
+Published source: https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/Environments/MicroDuckWarehouse/microduck_warehouse_static.usdc
+Published source SHA-256: 4bbf1341f45bd07fdc64b11cd01324aa2e9a3fa24722031523dcd6fda427e3db
+Reviewed capture source SHA-256: 4ac3e17232179a72086a3ff7c5af4d4546694f15a4931a0d21478a4a523da419
+The published source updates nine texture URLs; geometry, transforms, colliders and material values match.
 Upstream environment meshes and textures: NVIDIA Isaac Sim Simple Warehouse and material library.
 Warehouse asset license: warehouse.LICENSE.txt (Creative Commons Attribution 4.0).
 YCB benchmark object models: https://www.ycbbenchmarks.com/; supplied through the Isaac Sim asset library.

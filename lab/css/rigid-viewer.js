@@ -147,11 +147,48 @@ export class RigidViewer {
     const height = this.canvas.clientHeight;
     if (!width || !height) return;
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    if (this.canvas.width !== Math.round(width * ratio) || this.canvas.height !== Math.round(height * ratio)) {
+    const resized = this.canvas.width !== Math.round(width * ratio) || this.canvas.height !== Math.round(height * ratio);
+    const firstFrame = !this.frameBounds;
+    if (resized) {
       this.renderer.setPixelRatio(ratio);
       this.renderer.setSize(width, height, false);
-      this.camera.aspect = width / height;
-      this.camera.updateProjectionMatrix();
+    }
+    if (firstFrame) {
+      this.stage.updateMatrixWorld(true);
+      this.frameBounds = new THREE.Box3().setFromObject(this.stage);
+      const demo = this.simulation.manifest.isaacLabDemo;
+      if (demo.kind === 'rigid_friction') {
+        const ground = this.simulation.manifest.visualization.ground;
+        const surface = new THREE.Matrix4().compose(new THREE.Vector3().fromArray(ground.transform),
+          new THREE.Quaternion().fromArray(ground.transform, 3), new THREE.Vector3(1, 1, 1)).premultiply(this.stage.matrixWorld);
+        const course = new THREE.Box3();
+        for (const body of this.bodies) course.expandByObject(body);
+        course.applyMatrix4(surface.clone().invert());
+        // The plane is context; frame the occupied lanes and their downhill runout.
+        course.max.x = Math.max(course.max.x, ground.size[0] / 2 + course.getSize(new THREE.Vector3()).z / 2);
+        course.min.z = Math.min(0, course.min.z);
+        this.frameBounds = course.applyMatrix4(surface);
+        if (!demo.cameraTarget) this.target.x = this.frameBounds.getCenter(new THREE.Vector3()).x;
+      }
+      if (demo.kind === 'dominoes') {
+        // The last slab falls and slides beyond the initially upright row.
+        this.frameBounds.max.x += 2 * Math.max(...this.simulation.manifest.visualization.shapes.map((shape) => shape.size[2]));
+        this.target.x = this.frameBounds.getCenter(new THREE.Vector3()).x;
+      }
+      if (this.targetLinks) {
+        const reach = demo.linkLengths.reduce((sum, length) => sum + length, 0);
+        const target = this.simulation.manifest.parameters.find((parameter) => parameter.binding === 'target_q');
+        const angle = Math.max(Math.abs(target.minimum), Math.abs(target.maximum));
+        const width = reach * Math.sin(Math.min(angle, Math.PI / 2)) + .1;
+        // Only the selected joint is commanded; leave space for its full target sweep.
+        this.frameBounds.expandByPoint(new THREE.Vector3(-width, demo.pivotHeight - reach - .1, -.12));
+        this.frameBounds.expandByPoint(new THREE.Vector3(width, demo.pivotHeight + .1, .12));
+      }
+      this.frameBounds.translate(this.target.clone().negate());
+    }
+    if (firstFrame || resized) {
+      this.orbit.resize(width, height, this.simulation.manifest.isaacLabDemo.kind === 'rigid_friction' ? 1.5 : 1.1);
+      this.orbit.fit(this.frameBounds);
     }
     this.orbit.update(this.target);
     this.renderer.render(this.scene, this.camera);

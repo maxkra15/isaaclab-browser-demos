@@ -25,7 +25,7 @@ export class StiffnessViewer {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.3;
+    this.renderer.toneMappingExposure = simulation.manifest.isaacLabDemo.kind === 'mpm' ? 1.05 : 1.3;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.scene = new THREE.Scene();
@@ -35,9 +35,10 @@ export class StiffnessViewer {
     const demo = simulation.manifest.isaacLabDemo;
     const cloth = demo.kind === 'cloth_bending';
     const mpm = demo.kind === 'mpm';
-    this.target = new THREE.Vector3(0, cloth || mpm ? 0.55 : 0.65, 0);
+    this.minimumAspect = cloth ? 1.25 : 1;
+    this.target = new THREE.Vector3(0, mpm ? 0.35 : cloth ? 0.55 : 0.65, 0);
     this.orbit = new OrbitCamera(canvas, this.camera, cloth || mpm ? Math.PI / 2 : 1.3,
-      mpm ? 0.18 : cloth ? 0.22 : 0.26, mpm ? 2.8 : cloth ? 4.8 : 3.6);
+      mpm ? 0.32 : cloth ? 0.22 : 0.26, mpm ? 2.5 : cloth ? 4.8 : 3.6);
 
     this.scene.add(new THREE.AmbientLight('#ffffff', 0.75));
     this.scene.add(new THREE.HemisphereLight('#ffffff', '#aebbc1', 0.7));
@@ -133,6 +134,16 @@ export class StiffnessViewer {
       return { mesh, particles: description.particles };
     });
     this.particleMatrix = new THREE.Matrix4();
+    const particles = simulation.binding('particle_q');
+    const point = new THREE.Vector3();
+    this.frameBounds = new THREE.Box3();
+    for (let index = 0; index < particles.length; index += 3) {
+      this.frameBounds.expandByPoint(point.set(particles[index], particles[index + 2], -particles[index + 1]));
+    }
+    this.frameBounds.expandByScalar(demo.particleRadius || 0);
+    this.frameBounds.min.y = Math.min(0, this.frameBounds.min.y);
+    for (const support of this.supports) this.frameBounds.expandByObject(support);
+    this.frameBounds.translate(this.target.clone().negate());
   }
 
   setParticleColor(color) {
@@ -147,8 +158,8 @@ export class StiffnessViewer {
     if (this.canvas.width !== Math.round(width * ratio) || this.canvas.height !== Math.round(height * ratio)) {
       this.renderer.setPixelRatio(ratio);
       this.renderer.setSize(width, height, false);
-      this.camera.aspect = width / height;
-      this.camera.updateProjectionMatrix();
+      this.orbit.resize(width, height, this.minimumAspect);
+      this.orbit.fit(this.frameBounds);
     }
     const particles = this.simulation.binding('particle_q');
     for (const { mesh, particles: particleIds } of this.meshes) {

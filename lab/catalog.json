@@ -116,10 +116,52 @@
       "id": "stiffness",
       "title": "VBD material stiffness",
       "group": "Solver and actuator tuning",
-      "description": "Adjust shear, volume stiffness, damping, and gravity on three deformable cubes.",
+      "description": "Compare soft and firm cubes, choose a preset, and tune the middle cube's material response.",
       "activity": "tuning",
       "physics": [
         "vbd"
+      ],
+      "parameterPresets": [
+        {
+          "label": "Soft",
+          "description": "2 kPa \u00b7 more deformation",
+          "values": {
+            "shear": 2000,
+            "volume": 2000,
+            "damping": 10,
+            "gravity": 9.81
+          }
+        },
+        {
+          "label": "Medium",
+          "description": "20 kPa \u00b7 original setup",
+          "values": {
+            "shear": 20000,
+            "volume": 20000,
+            "damping": 10,
+            "gravity": 9.81
+          }
+        },
+        {
+          "label": "Firm",
+          "description": "100 kPa \u00b7 holds its shape",
+          "values": {
+            "shear": 100000,
+            "volume": 100000,
+            "damping": 10,
+            "gravity": 9.81
+          }
+        },
+        {
+          "label": "Low gravity",
+          "description": "20 kPa \u00b7 1.6 m/s\u00b2",
+          "values": {
+            "shear": 20000,
+            "volume": 20000,
+            "damping": 10,
+            "gravity": 1.6
+          }
+        }
       ]
     },
     {

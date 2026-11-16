@@ -379,8 +379,7 @@ export class RobotViewer {
     if (this.canvas.width !== Math.round(width * ratio) || this.canvas.height !== Math.round(height * ratio)) {
       this.renderer.setPixelRatio(ratio);
       this.renderer.setSize(width, height, false);
-      this.camera.aspect = width / height;
-      this.camera.updateProjectionMatrix();
+      this.orbit.resize(width, height, this.isManipulation || this.isAnymal ? 1.1 : 0);
     }
     const pose = this.simulation.binding('body_q');
     for (let index = 0; index < this.bodies.length; index += 1) {
@@ -424,7 +423,7 @@ export class RobotViewer {
           this.goal.position.add(this.bodies[this.demo.rootBody].position);
         }
       }
-    } else this.target.set(pose[root], this.demo.cameraHeight ?? (this.isAnymal ? 0.6 : 0.71), -pose[root + 1]);
+    } else this.target.set(pose[root], this.demo.cameraHeight ?? (this.isAnymal ? 0.35 : 0.71), -pose[root + 1]);
     if (this.pushArrow) this.pushArrow.position.set(pose[root], pose[root + 2] + 0.03, -pose[root + 1]);
     this.key.position.set(pose[root] + 3, 5, -pose[root + 1] + 4);
     this.key.target.position.set(pose[root] + (this.workbench ? 0.45 : 0), 0, -pose[root + 1]);
