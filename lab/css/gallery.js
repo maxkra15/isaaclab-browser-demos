@@ -108,11 +108,16 @@ function standaloneURL(demo, query = new URLSearchParams(location.search)) {
   for (const key of ['embed', 'demos', 'parentOrigin']) url.searchParams.delete(key);
   url.searchParams.set('demo', demo.id);
   if (!demo.ropeModels) for (const key of ['rope', 'wheels']) url.searchParams.delete(key);
+  if (!demo.webgpuScene) url.searchParams.delete('backend');
   return url;
 }
 
 // Variants replace the widget, so observe its bubbling events on the persistent host.
-playerHost.addEventListener('browser-demo-ready', () => { playerStatus.textContent = ''; resize(); });
+playerHost.addEventListener('browser-demo-ready', (event) => {
+  const fallback = event.target.simulation?.backendFallback;
+  playerStatus.textContent = fallback ? `Using CPU WebAssembly. WebGPU unavailable: ${fallback}` : '';
+  resize();
+});
 playerHost.addEventListener('browser-demo-error', (event) => {
   const message = event.detail?.message || 'Could not start this simulation.';
   playerStatus.textContent = embedded ? `${message} Try opening the full view.` : message;
@@ -154,6 +159,8 @@ function showGallery(pool) {
   const search = document.querySelector('#demo-search');
   const galleryLink = document.querySelector('#gallery-link');
   const fullView = document.querySelector('#player-standalone');
+  const backend = document.querySelector('#player-backend');
+  const engine = document.querySelector('#player-engine');
   const back = document.querySelector('#close-player');
   fullView.hidden = !embedded;
   if (embedded) back.textContent = 'Close';
@@ -206,7 +213,7 @@ function showGallery(pool) {
     }
     const selected = activeDemo;
     const url = new URL(location.href);
-    for (const key of ['demo', 'rope', 'wheels']) url.searchParams.delete(key);
+    for (const key of ['demo', 'rope', 'wheels', 'backend']) url.searchParams.delete(key);
     if (embedded) history.replaceState(history.state, '', url);
     else history.pushState({ ...history.state, isaaclabGallery: { position: galleryPosition } }, '', url);
     closePlayer();
@@ -215,6 +222,15 @@ function showGallery(pool) {
   }
 
   back.addEventListener('click', returnToGallery);
+  backend.addEventListener('click', (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const item = pool.find((entry) => entry.id === activeDemo);
+    if (!item?.webgpuScene) return;
+    const url = new URL(backend.href);
+    history.replaceState(viewerHistory, '', url);
+    startDemo(item, url.searchParams);
+  });
   galleryLink.addEventListener('click', (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !activeDemo) return;
     event.preventDefault();
@@ -223,6 +239,9 @@ function showGallery(pool) {
   playerHost.addEventListener('browser-demo-ready', (event) => {
     const item = pool.find((entry) => entry.id === activeDemo);
     if (!item || event.target !== playerHost.firstElementChild) return;
+    const usingWebGPU = event.target.simulation?.backend === 'webgpu';
+    engine.textContent = usingWebGPU ? 'Steel · WebGPU' : 'CPU · WebAssembly';
+    engine.hidden = !item.webgpuScene;
     const url = new URL(location.href);
     url.searchParams.set('demo', item.id);
     if (item.ropeModels) {
@@ -231,6 +250,10 @@ function showGallery(pool) {
     }
     // Pulley variants replace their element and URL; retain this app's return position.
     history.replaceState(viewerHistory, '', url);
+    if (event.target.simulation?.backendFallback) {
+      backend.textContent = 'Retry WebGPU';
+      backend.href = url.href;
+    }
     updateGallery();
     fullView.href = standaloneURL(item);
   });
@@ -240,6 +263,14 @@ function showGallery(pool) {
     activeDemo = item.id;
     viewerHistory = history.state;
     const generation = loadGeneration;
+    const wantsWebGPU = item.webgpuScene && selection.get('backend') === 'webgpu';
+    const switchBackend = new URL(location.href);
+    if (wantsWebGPU) switchBackend.searchParams.delete('backend');
+    else switchBackend.searchParams.set('backend', 'webgpu');
+    backend.href = switchBackend.href;
+    backend.textContent = wantsWebGPU ? 'CPU mode' : 'Try WebGPU';
+    backend.hidden = !item.webgpuScene;
+    engine.hidden = true;
     const card = cards.find((entry) => entry.item.id === item.id)?.card;
     card?.classList.add('is-playing');
     card?.setAttribute('aria-current', 'true');
@@ -260,6 +291,7 @@ function showGallery(pool) {
       if (generation !== loadGeneration) return;
       const widget = document.createElement('isaaclab-browser-demo');
       widget.setAttribute('src', simulationSource(item, selection));
+      if (wantsWebGPU) widget.setAttribute('webgpu-src', new URL(item.webgpuScene, new URL('../', import.meta.url)).href);
       playerHost.append(widget);
     } catch (error) {
       if (generation !== loadGeneration) return;
@@ -301,7 +333,7 @@ function showGallery(pool) {
         const selection = new URL(card.href).searchParams;
         const url = new URL(location.href);
         url.searchParams.set('demo', item.id);
-        for (const key of ['rope', 'wheels']) {
+        for (const key of ['rope', 'wheels', 'backend']) {
           selection.has(key) ? url.searchParams.set(key, selection.get(key)) : url.searchParams.delete(key);
         }
         if (embedded) history.replaceState(history.state, '', url);
@@ -335,7 +367,7 @@ function showGallery(pool) {
   function updateGallery() {
     const selection = new URLSearchParams(location.search);
     const query = new URLSearchParams(selection);
-    for (const key of ['demo', 'rope', 'wheels']) query.delete(key);
+    for (const key of ['demo', 'rope', 'wheels', 'backend']) query.delete(key);
     for (const key of Object.keys(choices)) {
       filters[key] === 'all' ? query.delete(key) : query.set(key, filters[key]);
     }

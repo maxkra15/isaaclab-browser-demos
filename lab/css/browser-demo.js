@@ -149,7 +149,10 @@ class IsaacLabBrowserDemo extends HTMLElement {
     this.canvas = this.querySelector('canvas');
     this.viewport = this.querySelector('.browser-demo-viewport');
     try {
-      const simulation = await loadSimulation(this.getAttribute('src'), this.getAttribute('wasm-src'), { signal: this.loadAbort.signal });
+      const simulation = await loadSimulation(this.getAttribute('src'), this.getAttribute('wasm-src'), {
+        signal: this.loadAbort.signal,
+        webgpuSource: this.getAttribute('webgpu-src'),
+      });
       if (this.generation !== generation) {
         simulation.dispose();
         return;

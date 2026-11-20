@@ -173,11 +173,31 @@ class WorkerSimulation {
   }
 }
 
-export async function loadSimulation(source, wasmSource, { signal } = {}) {
+export async function loadSimulation(source, wasmSource, { signal, webgpuSource } = {}) {
   const url = new URL(source, document.baseURI);
   const response = await fetch(url, { cache: 'no-cache', signal });
   if (!response.ok) throw new Error(`Manifest request failed (${response.status})`);
   const manifest = await response.json();
+  if (webgpuSource && manifest.isaacLabDemo?.kind === 'dominoes') {
+    const timeout = new AbortController();
+    const timer = setTimeout(() => timeout.abort(new Error('WebGPU startup timed out')), 20_000);
+    try {
+      const startup = signal ? AbortSignal.any([signal, timeout.signal]) : timeout.signal;
+      const { SteelDominoSimulation } = await import('./steel-simulation.js');
+      startup.throwIfAborted();
+      return await Promise.race([
+        SteelDominoSimulation.load(webgpuSource, url, manifest, startup),
+        new Promise((_, reject) => startup.addEventListener('abort', () => reject(startup.reason), { once: true })),
+      ]);
+    } catch (error) {
+      signal?.throwIfAborted();
+      const simulation = await BrowserSimulation.load(url, wasmSource, manifest, signal);
+      simulation.backendFallback = error.message;
+      return simulation;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
   if (manifest.isaacLabDemo?.kind === 'mpm' && typeof Worker === 'function'
       && new URL(location.href).searchParams.get('worker') !== '0') {
     try { return await WorkerSimulation.load(url, wasmSource, manifest, signal); }

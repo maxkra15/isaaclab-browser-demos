@@ -9,8 +9,10 @@ SPDX-License-Identifier: BSD-3-Clause
 
 Generated previews of 20 Isaac Lab demos. Newton physics runs locally through
 CPU WebAssembly, policies run in the browser, and Three.js renders the scenes.
+Dominoes also has an experimental Steel WebGPU mode with a CPU fallback.
 
 [Open the gallery](https://maxkra15.github.io/isaaclab-browser-demos/lab/) ·
+[Try Steel WebGPU Dominoes](https://maxkra15.github.io/isaaclab-browser-demos/lab/?demo=dominoes&backend=webgpu) ·
 [Try snowball impact](https://maxkra15.github.io/isaaclab-browser-demos/lab/?demo=mpm_impact) ·
 [Try the pulley workshop](https://maxkra15.github.io/isaaclab-browser-demos/lab/?demo=pulley&rope=newton&wheels=4)
 · [Try AlphaNIST insertions](https://maxkra15.github.io/isaaclab-browser-demos/lab/?demo=alphanist)

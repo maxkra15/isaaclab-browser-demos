@@ -94,6 +94,9 @@ p { color: var(--gallery-muted); }
 .player-actions { display: flex; align-items: center; gap: .6rem; font-size: .78rem; }
 .player-actions:empty { display: none; }
 .player-actions > a { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; }
+#player-engine { color: var(--gallery-muted); white-space: nowrap; }
+#player-backend { padding: 0 .75rem; border: 1px solid var(--gallery-border); border-radius: 8px; background: var(--gallery-surface); font-weight: 600; text-decoration: none; white-space: nowrap; }
+#player-backend:hover { border-color: var(--gallery-accent); }
 #close-player { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .45rem .85rem; border: 1px solid var(--gallery-border); border-radius: 8px; background: var(--gallery-surface); color: var(--gallery-text); font: inherit; font-size: .8rem; font-weight: 550; white-space: nowrap; }
 #close-player:hover { border-color: var(--gallery-accent); background: var(--gallery-muted-surface); }
 #close-player span { font-size: 1rem; }
