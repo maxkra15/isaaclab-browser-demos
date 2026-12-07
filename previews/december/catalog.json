@@ -1,0 +1,328 @@
+{
+  "demos": [
+    {
+      "id": "christmas_microduck",
+      "title": "MicroDuck Christmas Village",
+      "group": "Policy control",
+      "description": "Take a policy-controlled MicroDuck for a walk past the chalet, sleighs, and snowy railway.",
+      "activity": "policy",
+      "physics": [
+        "rigid"
+      ],
+      "wasm": "./wasm/christmas_microduck/manifest.json",
+      "preview": "./wasm/christmas_microduck/preview.jpg"
+    },
+    {
+      "id": "mpm_impact",
+      "title": "Snowball impact",
+      "group": "Particle materials",
+      "description": "Launch a snowball at a fixed plate and compare materials.",
+      "activity": "tuning",
+      "physics": [
+        "mpm"
+      ],
+      "preview": "./previews/snowball.jpg",
+      "wasm": "./wasm/mpm_impact/manifest.json"
+    },
+    {
+      "id": "alphanist",
+      "title": "AlphaNIST simple insertions",
+      "group": "Manipulation",
+      "activity": "policy",
+      "physics": [
+        "rigid"
+      ],
+      "policyRuntime": "onnx",
+      "description": "A pretrained policy inserts three loose pegs on a complete NIST board. Drag a loose peg to perturb its approach.",
+      "wasm": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/alphanist/manifest.json"
+    },
+    {
+      "id": "pulley",
+      "title": "Pulley workshop",
+      "group": "Mechanisms",
+      "activity": "tuning",
+      "physics": [
+        "rigid",
+        "vbd"
+      ],
+      "description": "Pull the cable, change the load, and watch the forces. Compare an ideal rope, a flexible cable, and a frictional tendon.",
+      "ropeModels": [
+        {
+          "id": "tendon",
+          "label": "Massless rope",
+          "description": "An ideal rope with no mass or friction. Explore mechanical advantage.",
+          "sources": {
+            "1": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/pulley_1/manifest.json",
+            "2": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/pulley_2/manifest.json",
+            "4": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/pulley/manifest.json",
+            "6": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/pulley_6/manifest.json"
+          }
+        },
+        {
+          "id": "vbd",
+          "label": "VBD cable",
+          "description": "A physical cable with mass, bending and surface contact.",
+          "sources": {
+            "1": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/pulley_vbd/manifest.json",
+            "2": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/pulley_vbd_2/manifest.json",
+            "4": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/pulley_vbd_4/manifest.json"
+          }
+        },
+        {
+          "id": "newton",
+          "label": "Newton tendon",
+          "description": "A tendon sliding over non-rotating guides. Add friction and stretch.",
+          "sources": {
+            "1": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/pulley_newton/manifest.json",
+            "2": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/pulley_newton_2/manifest.json",
+            "4": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/pulley_newton_4/manifest.json"
+          }
+        }
+      ],
+      "wasm": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/pulley/manifest.json"
+    },
+    {
+      "id": "cable_bending",
+      "title": "VBD cable bending",
+      "group": "Deformable lab",
+      "activity": "tuning",
+      "physics": [
+        "vbd"
+      ],
+      "description": "A shorter clamped cable that settles. Tune stiffness and the tip load.",
+      "wasm": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/cable_bending/manifest.json"
+    },
+    {
+      "id": "franka_cable",
+      "title": "Franka cable policy",
+      "group": "Deformable lab",
+      "activity": "policy",
+      "physics": [
+        "rigid",
+        "vbd"
+      ],
+      "description": "A pretrained policy grasps and lifts a cable through real contacts. Change the target height or take over with keyboard IK.",
+      "manualControl": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/franka_cable/manual-control.json",
+      "wasm": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/franka_cable/manifest.json"
+    },
+    {
+      "id": "franka_soft",
+      "title": "Franka soft-body policy",
+      "group": "Deformable lab",
+      "activity": "policy",
+      "physics": [
+        "rigid",
+        "vbd"
+      ],
+      "description": "A pretrained VBD policy grasps and lifts a flexible beam. Change the target, tune stiffness, or pull the beam.",
+      "manualControl": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/franka_soft/manual-control.json",
+      "wasm": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/franka_soft/manifest.json"
+    },
+    {
+      "id": "franka_cloth",
+      "title": "Franka cloth policy",
+      "group": "Deformable lab",
+      "activity": "policy",
+      "physics": [
+        "rigid",
+        "vbd"
+      ],
+      "description": "A pretrained VBD policy grasps a cloth sheet with real contacts. Change bending or target height and test recovery.",
+      "manualControl": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/franka_cloth/manual-control.json",
+      "wasm": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/franka_cloth/manifest.json"
+    },
+    {
+      "id": "franka_stack",
+      "title": "Franka cube stacking",
+      "group": "Manipulation",
+      "activity": "scripted",
+      "physics": [
+        "rigid"
+      ],
+      "description": "Stack cubes with a scripted controller, or take over the arm with keyboard IK.",
+      "manualControl": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/franka_stack/manual-control.json",
+      "wasm": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/franka_stack/manifest.json"
+    },
+    {
+      "id": "stiffness",
+      "title": "VBD material stiffness",
+      "group": "Solver and actuator tuning",
+      "description": "Adjust shear, volume stiffness, damping, and gravity on three deformable cubes.",
+      "activity": "tuning",
+      "physics": [
+        "vbd"
+      ],
+      "wasm": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/stiffness/manifest.json",
+      "parameterPresets": [
+        {
+          "label": "Soft",
+          "description": "2 kPa \u00b7 more deformation",
+          "values": {
+            "shear": 2000,
+            "volume": 2000,
+            "damping": 10,
+            "gravity": 9.81
+          }
+        },
+        {
+          "label": "Medium",
+          "description": "20 kPa \u00b7 original setup",
+          "values": {
+            "shear": 20000,
+            "volume": 20000,
+            "damping": 10,
+            "gravity": 9.81
+          }
+        },
+        {
+          "label": "Firm",
+          "description": "100 kPa \u00b7 holds its shape",
+          "values": {
+            "shear": 100000,
+            "volume": 100000,
+            "damping": 10,
+            "gravity": 9.81
+          }
+        },
+        {
+          "label": "Low gravity",
+          "description": "20 kPa \u00b7 1.6 m/s\u00b2",
+          "values": {
+            "shear": 20000,
+            "volume": 20000,
+            "damping": 10,
+            "gravity": 1.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "cloth_bending",
+      "title": "VBD cloth bending",
+      "group": "Solver and actuator tuning",
+      "description": "Compare cloth sheets draping over rollers with different bending stiffness.",
+      "activity": "tuning",
+      "physics": [
+        "vbd"
+      ],
+      "wasm": "./wasm/cloth_bending/manifest.json"
+    },
+    {
+      "id": "rigid_friction",
+      "title": "MJWarp sliding friction",
+      "group": "Solver and actuator tuning",
+      "description": "Change friction on an incline and compare sliding motion with fixed references.",
+      "activity": "tuning",
+      "physics": [
+        "rigid"
+      ],
+      "wasm": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/rigid_friction/manifest.json"
+    },
+    {
+      "id": "joint_pd",
+      "title": "Joint PD tuning",
+      "group": "Solver and actuator tuning",
+      "description": "Tune a suspended arm using step and sine commands and a live tracking plot.",
+      "activity": "tuning",
+      "physics": [
+        "rigid"
+      ],
+      "wasm": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/joint_pd/manifest.json"
+    },
+    {
+      "id": "mpm",
+      "title": "MPM material response",
+      "group": "Solver and actuator tuning",
+      "description": "Drop 2,744 fine particles onto a cylinder. Try sand, snow, clay, and water references.",
+      "activity": "tuning",
+      "physics": [
+        "mpm"
+      ],
+      "wasm": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/mpm/manifest.json"
+    },
+    {
+      "id": "cartpole",
+      "title": "Cartpole balancing",
+      "group": "Policy control",
+      "description": "Push a pretrained balancing policy with up to 300 N in either direction.",
+      "activity": "policy",
+      "physics": [
+        "rigid"
+      ],
+      "wasm": "./wasm/cartpole/manifest.json"
+    },
+    {
+      "id": "g1",
+      "title": "G1 velocity control",
+      "group": "Policy control",
+      "description": "Command travel and yaw using the published WBC-AGILE policy.",
+      "activity": "policy",
+      "physics": [
+        "rigid"
+      ],
+      "wasm": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/g1/manifest.json"
+    },
+    {
+      "id": "anymal",
+      "title": "ANYmal-D velocity control",
+      "group": "Policy control",
+      "description": "Drive a published Isaac Lab Newton policy with travel and yaw controls.",
+      "activity": "policy",
+      "physics": [
+        "rigid"
+      ],
+      "wasm": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/anymal/manifest.json"
+    },
+    {
+      "id": "ur10_reach",
+      "aliases": [
+        "franka_reach"
+      ],
+      "policyRuntime": "onnx",
+      "title": "UR10 reach",
+      "group": "Manipulation",
+      "description": "Move the target and watch a pretrained joint-position policy reach for it.",
+      "activity": "policy",
+      "physics": [
+        "rigid"
+      ],
+      "manualControl": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/ur10_reach/manual-control.json",
+      "wasm": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/ur10_reach/manifest.json"
+    },
+    {
+      "id": "franka_lift",
+      "title": "Franka lift",
+      "group": "Manipulation",
+      "description": "Watch a pretrained policy lift a cube and adjust its target position.",
+      "activity": "policy",
+      "physics": [
+        "rigid"
+      ],
+      "manualControl": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/franka_lift/manual-control.json",
+      "wasm": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/franka_lift/manifest.json"
+    },
+    {
+      "id": "microduck",
+      "title": "MicroDuck walking",
+      "group": "Policy control",
+      "description": "Walk through a warehouse using native BAM servos. Steer around its colliders, nudge movable props, or give the robot a gentle mouse push.",
+      "activity": "policy",
+      "physics": [
+        "rigid"
+      ],
+      "wasm": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/microduck/manifest.json"
+    },
+    {
+      "id": "dominoes",
+      "title": "Domino cascade",
+      "group": "Rigid-body dynamics",
+      "description": "Topple 24 slabs with a short push. Change friction and compare the cascade.",
+      "activity": "tuning",
+      "physics": [
+        "rigid"
+      ],
+      "wasm": "./wasm/dominoes/manifest.json",
+      "steel": "./wasm/dominoes/steel/"
+    }
+  ]
+}

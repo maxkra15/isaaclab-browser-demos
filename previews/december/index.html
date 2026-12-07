@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Interactive demos | Isaac Lab</title>
+  <link rel="stylesheet" href="./viewer/css/browser-demo.css">
+  <link rel="stylesheet" href="./preview.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="page-width site-nav">
+      <a class="site-brand" data-gallery-link href="./"><strong>NVIDIA</strong><span>Isaac Lab</span></a>
+      <div class="nav-actions">
+        <a href="https://isaac-sim.github.io/IsaacLab/main/" aria-label="Isaac Lab documentation">Docs <span aria-hidden="true">↗</span></a>
+        <button id="theme-toggle" type="button" class="icon-button" aria-label="Switch to dark theme" title="Switch to dark theme">
+          <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
+          <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1 9 9 0 1 0 20.9 13.2Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="page-width" id="main">
+    <section id="gallery-page" aria-labelledby="gallery-title">
+      <div class="gallery-intro">
+        <div class="gallery-intro-copy">
+          <h1 id="gallery-title" tabindex="-1">Interactive demos</h1>
+          <p>Explore Newton physics, tune solver parameters, and run pretrained robot policies in your browser.</p>
+          <a class="button primary-button" href="?demo=christmas_microduck" data-demo="christmas_microduck">Try Christmas Village <span aria-hidden="true">→</span></a>
+        </div>
+        <a class="featured-scene" href="?demo=christmas_microduck" data-demo="christmas_microduck" aria-label="Open MicroDuck Christmas Village">
+          <img src="./wasm/christmas_microduck/preview.jpg" alt="" width="840" height="490" fetchpriority="high">
+          <span class="featured-label">MicroDuck Christmas Village <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+      <section class="gallery-library" aria-labelledby="library-title">
+        <div class="library-heading">
+          <h2 id="library-title">Browse demos</h2>
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+            <input id="search" type="search" placeholder="Search demos" aria-label="Search demos" autocomplete="off">
+          </label>
+        </div>
+        <div class="gallery-facets">
+          <div id="filters" class="gallery-filters" role="group" aria-label="Filter demos"></div>
+          <p id="catalog-status" role="status">Loading demos…</p>
+        </div>
+        <div class="demo-grid" id="demo-grid"></div>
+        <div class="gallery-empty" id="gallery-empty" hidden><p>No matching demos.</p><button class="button" type="button" id="clear-search">Clear filters</button></div>
+      </section>
+    </section>
+    <section id="player-page" aria-labelledby="title" hidden>
+      <nav class="player-nav" aria-label="Demo navigation">
+        <a class="back-link" data-gallery-link href="./"><span aria-hidden="true">←</span> All demos</a>
+        <label class="scene-picker"><span class="visually-hidden">Change demo</span><select id="scene" disabled></select></label>
+      </nav>
+      <div class="player-heading">
+        <div>
+          <h1 id="title" tabindex="-1"></h1>
+          <p id="scope"></p>
+        </div>
+        <label class="backend-picker"><span>Physics</span><select id="backend"><option value="auto">Automatic</option><option value="webgpu">WebGPU</option><option value="wasm">CPU · WASM</option></select></label>
+      </div>
+      <div id="gpu-host" class="browser-demo" hidden>
+        <div class="browser-demo-stage">
+          <div class="browser-demo-viewport">
+            <canvas tabindex="0" aria-label="Simulation. Drag to orbit, scroll to zoom."></canvas>
+          </div>
+          <span class="browser-demo-playback-state" id="playback-state" data-playback="paused" role="status">Paused</span>
+        </div>
+        <aside class="browser-demo-controls">
+          <strong class="browser-demo-settings-title">Controls</strong>
+          <div id="controls"></div>
+          <div class="preview-readout">
+            <p id="configuration"></p>
+            <p id="adapter"></p>
+            <p>Frame <span id="frame">0</span> · <span id="time">0.000</span> s</p>
+          </div>
+        </aside>
+      </div>
+      <div id="cpu-host" hidden></div>
+      <div class="preview-feedback"><p id="status" role="status"></p><button id="use-cpu" class="button" type="button" hidden>Use CPU instead</button></div>
+    </section>
+  </main>
+  <script type="module" src="./preview.js"></script>
+</body>
+</html>

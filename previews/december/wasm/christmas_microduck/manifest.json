@@ -1,0 +1,6594 @@
+{
+  "bundleVersion": 1,
+  "abiVersion": 1,
+  "timestep": 0.02,
+  "module": "simulation.mjs",
+  "wasm": "simulation.wasm.gz",
+  "bindings": {
+    "body_q": {
+      "dtype": "float32",
+      "shape": [
+        15,
+        7
+      ],
+      "byteLength": 420
+    },
+    "body_qd": {
+      "dtype": "float32",
+      "shape": [
+        15,
+        6
+      ],
+      "byteLength": 360
+    },
+    "joint_q": {
+      "dtype": "float32",
+      "shape": [
+        21
+      ],
+      "byteLength": 84
+    },
+    "joint_qd": {
+      "dtype": "float32",
+      "shape": [
+        20
+      ],
+      "byteLength": 80
+    },
+    "action": {
+      "dtype": "float32",
+      "shape": [
+        14
+      ],
+      "byteLength": 56
+    },
+    "command": {
+      "dtype": "float32",
+      "shape": [
+        13
+      ],
+      "byteLength": 52
+    },
+    "force": {
+      "dtype": "float32",
+      "shape": [
+        2
+      ],
+      "byteLength": 8
+    },
+    "observation": {
+      "dtype": "float32",
+      "shape": [
+        61
+      ],
+      "byteLength": 244
+    }
+  },
+  "inputs": [
+    "body_q",
+    "body_qd",
+    "joint_q",
+    "joint_qd",
+    "action",
+    "command",
+    "force",
+    "observation"
+  ],
+  "outputs": [
+    "body_q",
+    "body_qd",
+    "joint_q",
+    "joint_qd",
+    "observation"
+  ],
+  "parameters": [],
+  "visualization": {
+    "upAxis": "Z",
+    "bodyCount": 15,
+    "bodyBinding": "body_q",
+    "particleCount": 0,
+    "particleBinding": null,
+    "ground": {
+      "type": "plane",
+      "size": [
+        8.0,
+        8.0
+      ],
+      "transform": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "shapes": [],
+    "softMeshes": [],
+    "particleClouds": []
+  },
+  "build": {
+    "warp": "1.17.0",
+    "isaacLabWeb": {
+      "profile": "raw",
+      "versions": {
+        "isaaclab-web": "0.1.0",
+        "newton": "1.7.0.dev0",
+        "warp-lang": "1.17.0",
+        "mujoco-warp": "3.14.0"
+      }
+    }
+  },
+  "isaacLabDemo": {
+    "kind": "christmas_microduck",
+    "title": "MicroDuck Christmas Village",
+    "task": "IsaacContrib-Velocity-Flat-MicroDuck",
+    "policyType": "microduck",
+    "policy": {
+      "file": "policy.bin",
+      "layers": [
+        {
+          "rows": 512,
+          "columns": 61,
+          "offset": 0
+        },
+        {
+          "rows": 256,
+          "columns": 512,
+          "offset": 31744
+        },
+        {
+          "rows": 128,
+          "columns": 256,
+          "offset": 163072
+        },
+        {
+          "rows": 14,
+          "columns": 128,
+          "offset": 195968
+        }
+      ],
+      "source": "https://huggingface.co/pollen-robotics/microduck-policies/resolve/v5/velstand.onnx",
+      "sha256": "1c659be55da94bc5753b707de5c6a3e7c49931e05ca3b6991615cef1a8ba9a45"
+    },
+    "visuals": [
+      {
+        "file": "visuals.bin.gz",
+        "byteLength": 9434064,
+        "meshes": [
+          {
+            "body": 14,
+            "name": "sole_left",
+            "color": [
+              0.250158429145813,
+              0.7011021375656128,
+              0.6514056921005249
+            ],
+            "vertexOffset": 0,
+            "vertexCount": 7896,
+            "indexOffset": 94752,
+            "indexCount": 47364
+          },
+          {
+            "body": 14,
+            "name": "foot_left",
+            "color": [
+              0.9559729695320129,
+              0.467783123254776,
+              0.0003035270783584565
+            ],
+            "vertexOffset": 189480,
+            "vertexCount": 9939,
+            "indexOffset": 308748,
+            "indexCount": 59766
+          },
+          {
+            "body": 14,
+            "name": "seeed_bearing__configuration_default",
+            "color": [
+              0.467783123254776,
+              0.5394790172576904,
+              0.6038274168968201
+            ],
+            "vertexOffset": 428280,
+            "vertexCount": 10441,
+            "indexOffset": 553572,
+            "indexCount": 62910
+          },
+          {
+            "body": 14,
+            "name": "ankle_left",
+            "color": [
+              0.9559729695320129,
+              0.467783123254776,
+              0.0003035270783584565
+            ],
+            "vertexOffset": 679392,
+            "vertexCount": 2477,
+            "indexOffset": 709116,
+            "indexCount": 14934
+          },
+          {
+            "body": 13,
+            "name": "leg",
+            "color": [
+              0.6239610314369202,
+              0.7083767652511597,
+              0.7835373878479004
+            ],
+            "vertexOffset": 738984,
+            "vertexCount": 7374,
+            "indexOffset": 827472,
+            "indexCount": 44328
+          },
+          {
+            "body": 13,
+            "name": "xl330",
+            "color": [
+              0.06662617623806,
+              0.06662617623806,
+              0.06662617623806
+            ],
+            "vertexOffset": 916128,
+            "vertexCount": 1950,
+            "indexOffset": 939528,
+            "indexCount": 11736
+          },
+          {
+            "body": 12,
+            "name": "upper_leg_left",
+            "color": [
+              0.7230557203292847,
+              0.7230557203292847,
+              0.7230557203292847
+            ],
+            "vertexOffset": 963000,
+            "vertexCount": 6123,
+            "indexOffset": 1036476,
+            "indexCount": 36750
+          },
+          {
+            "body": 12,
+            "name": "xl330",
+            "color": [
+              0.06662617623806,
+              0.06662617623806,
+              0.06662617623806
+            ],
+            "vertexOffset": 1109976,
+            "vertexCount": 1950,
+            "indexOffset": 1133376,
+            "indexCount": 11736
+          },
+          {
+            "body": 12,
+            "name": "upper_leg_rigidity_plate",
+            "color": [
+              0.250158429145813,
+              0.7011021375656128,
+              0.6514056921005249
+            ],
+            "vertexOffset": 1156848,
+            "vertexCount": 1784,
+            "indexOffset": 1178256,
+            "indexCount": 10800
+          },
+          {
+            "body": 12,
+            "name": "seeed_bearing__configuration__22x16x4",
+            "color": [
+              0.467783123254776,
+              0.5394790172576904,
+              0.6038274168968201
+            ],
+            "vertexOffset": 1199856,
+            "vertexCount": 10441,
+            "indexOffset": 1325148,
+            "indexCount": 62910
+          },
+          {
+            "body": 12,
+            "name": "xl330",
+            "color": [
+              0.06662617623806,
+              0.06662617623806,
+              0.06662617623806
+            ],
+            "vertexOffset": 1450968,
+            "vertexCount": 1950,
+            "indexOffset": 1474368,
+            "indexCount": 11736
+          },
+          {
+            "body": 11,
+            "name": "seeed_bearing__configuration__22x16x4",
+            "color": [
+              0.467783123254776,
+              0.5394790172576904,
+              0.6038274168968201
+            ],
+            "vertexOffset": 1497840,
+            "vertexCount": 10441,
+            "indexOffset": 1623132,
+            "indexCount": 62910
+          },
+          {
+            "body": 11,
+            "name": "hip_l",
+            "color": [
+              0.7912985682487488,
+              0.7912985682487488,
+              0.7912985682487488
+            ],
+            "vertexOffset": 1748952,
+            "vertexCount": 10471,
+            "indexOffset": 1874604,
+            "indexCount": 62910
+          },
+          {
+            "body": 10,
+            "name": "yaw2roll",
+            "color": [
+              0.37626245617866516,
+              0.37626245617866516,
+              0.37626245617866516
+            ],
+            "vertexOffset": 2000424,
+            "vertexCount": 6186,
+            "indexOffset": 2074656,
+            "indexCount": 37212
+          },
+          {
+            "body": 10,
+            "name": "xl330",
+            "color": [
+              0.06662617623806,
+              0.06662617623806,
+              0.06662617623806
+            ],
+            "vertexOffset": 2149080,
+            "vertexCount": 1950,
+            "indexOffset": 2172480,
+            "indexCount": 11736
+          },
+          {
+            "body": 10,
+            "name": "seeed_bearing__configuration__22x16x4",
+            "color": [
+              0.467783123254776,
+              0.5394790172576904,
+              0.6038274168968201
+            ],
+            "vertexOffset": 2195952,
+            "vertexCount": 10441,
+            "indexOffset": 2321244,
+            "indexCount": 62910
+          },
+          {
+            "body": 10,
+            "name": "bearing_roll",
+            "color": [
+              0.056128453463315964,
+              0.06480330973863602,
+              0.07421369105577469
+            ],
+            "vertexOffset": 2447064,
+            "vertexCount": 1202,
+            "indexOffset": 2461488,
+            "indexCount": 7260
+          },
+          {
+            "body": 9,
+            "name": "lens",
+            "color": [
+              0.056128453463315964,
+              0.06480330973863602,
+              0.07421369105577469
+            ],
+            "vertexOffset": 2476008,
+            "vertexCount": 802,
+            "indexOffset": 2485632,
+            "indexCount": 4800
+          },
+          {
+            "body": 9,
+            "name": "face_part",
+            "color": [
+              0.09989896416664124,
+              0.116970956325531,
+              0.13286833465099335
+            ],
+            "vertexOffset": 2495232,
+            "vertexCount": 5698,
+            "indexOffset": 2563608,
+            "indexCount": 34236
+          },
+          {
+            "body": 9,
+            "name": "xl330",
+            "color": [
+              0.06662617623806,
+              0.06662617623806,
+              0.06662617623806
+            ],
+            "vertexOffset": 2632080,
+            "vertexCount": 1950,
+            "indexOffset": 2655480,
+            "indexCount": 11736
+          },
+          {
+            "body": 9,
+            "name": "jaw_soft",
+            "color": [
+              0.6938710808753967,
+              0.5332767963409424,
+              0.7230557203292847
+            ],
+            "vertexOffset": 2678952,
+            "vertexCount": 3365,
+            "indexOffset": 2719332,
+            "indexCount": 20178
+          },
+          {
+            "body": 9,
+            "name": "motor_support",
+            "color": [
+              0.056128453463315964,
+              0.06480330973863602,
+              0.07421369105577469
+            ],
+            "vertexOffset": 2759688,
+            "vertexCount": 1800,
+            "indexOffset": 2781288,
+            "indexCount": 10848
+          },
+          {
+            "body": 9,
+            "name": "top_head_shell",
+            "color": [
+              0.7912985682487488,
+              0.7912985682487488,
+              0.7912985682487488
+            ],
+            "vertexOffset": 2802984,
+            "vertexCount": 8062,
+            "indexOffset": 2899728,
+            "indexCount": 48360
+          },
+          {
+            "body": 9,
+            "name": "xl330",
+            "color": [
+              0.06662617623806,
+              0.06662617623806,
+              0.06662617623806
+            ],
+            "vertexOffset": 2996448,
+            "vertexCount": 1950,
+            "indexOffset": 3019848,
+            "indexCount": 11736
+          },
+          {
+            "body": 9,
+            "name": "seeed_bearing__configuration_default",
+            "color": [
+              0.467783123254776,
+              0.5394790172576904,
+              0.6038274168968201
+            ],
+            "vertexOffset": 3043320,
+            "vertexCount": 10441,
+            "indexOffset": 3168612,
+            "indexCount": 62910
+          },
+          {
+            "body": 9,
+            "name": "elec_rpi_robot_hat_pcb",
+            "color": [
+              0.080219566822052,
+              0.20155668258666992,
+              0.14126352965831757
+            ],
+            "vertexOffset": 3294432,
+            "vertexCount": 9308,
+            "indexOffset": 3406128,
+            "indexCount": 56568
+          },
+          {
+            "body": 9,
+            "name": "soft_mouth_top",
+            "color": [
+              0.6938710808753967,
+              0.5332767963409424,
+              0.7230557203292847
+            ],
+            "vertexOffset": 3519264,
+            "vertexCount": 1003,
+            "indexOffset": 3531300,
+            "indexCount": 6006
+          },
+          {
+            "body": 9,
+            "name": "noenoeil",
+            "color": [
+              0.056128453463315964,
+              0.06480330973863602,
+              0.07421369105577469
+            ],
+            "vertexOffset": 3543312,
+            "vertexCount": 492,
+            "indexOffset": 3549216,
+            "indexCount": 2952
+          },
+          {
+            "body": 9,
+            "name": "jaw",
+            "color": [
+              0.9559729695320129,
+              0.467783123254776,
+              0.0003035270783584565
+            ],
+            "vertexOffset": 3555120,
+            "vertexCount": 4949,
+            "indexOffset": 3614508,
+            "indexCount": 29754
+          },
+          {
+            "body": 9,
+            "name": "bottom_head_shell",
+            "color": [
+              0.9559729695320129,
+              0.467783123254776,
+              0.0003035270783584565
+            ],
+            "vertexOffset": 3674016,
+            "vertexCount": 10477,
+            "indexOffset": 3799740,
+            "indexCount": 62910
+          },
+          {
+            "body": 9,
+            "name": "m12_lens_holder",
+            "color": [
+              0.056128453463315964,
+              0.06480330973863602,
+              0.07421369105577469
+            ],
+            "vertexOffset": 3925560,
+            "vertexCount": 5490,
+            "indexOffset": 3991440,
+            "indexCount": 32976
+          },
+          {
+            "body": 9,
+            "name": "pcb__raspberry_pi_zero_2_w",
+            "color": [
+              0.2122306078672409,
+              0.2122306078672409,
+              0.2122306078672409
+            ],
+            "vertexOffset": 4057392,
+            "vertexCount": 10399,
+            "indexOffset": 4182180,
+            "indexCount": 62910
+          },
+          {
+            "body": 9,
+            "name": "speaker",
+            "color": [
+              0.07036025822162628,
+              0.06847813725471497,
+              0.06847813725471497
+            ],
+            "vertexOffset": 4308000,
+            "vertexCount": 8,
+            "indexOffset": 4308096,
+            "indexCount": 36
+          },
+          {
+            "body": 8,
+            "name": "yaw_roll_motion",
+            "color": [
+              0.552010715007782,
+              0.7605254650115967,
+              0.8962691426277161
+            ],
+            "vertexOffset": 4308168,
+            "vertexCount": 2887,
+            "indexOffset": 4342812,
+            "indexCount": 17442
+          },
+          {
+            "body": 8,
+            "name": "xl330",
+            "color": [
+              0.06662617623806,
+              0.06662617623806,
+              0.06662617623806
+            ],
+            "vertexOffset": 4377696,
+            "vertexCount": 1950,
+            "indexOffset": 4401096,
+            "indexCount": 11736
+          },
+          {
+            "body": 8,
+            "name": "seeed_bearing__configuration__22x16x4",
+            "color": [
+              0.467783123254776,
+              0.5394790172576904,
+              0.6038274168968201
+            ],
+            "vertexOffset": 4424568,
+            "vertexCount": 10441,
+            "indexOffset": 4549860,
+            "indexCount": 62910
+          },
+          {
+            "body": 8,
+            "name": "seeed_bearing__configuration__22x16x4",
+            "color": [
+              0.467783123254776,
+              0.5394790172576904,
+              0.6038274168968201
+            ],
+            "vertexOffset": 4675680,
+            "vertexCount": 10441,
+            "indexOffset": 4800972,
+            "indexCount": 62910
+          },
+          {
+            "body": 7,
+            "name": "neck_pitch",
+            "color": [
+              0.09989896416664124,
+              0.116970956325531,
+              0.13286833465099335
+            ],
+            "vertexOffset": 4926792,
+            "vertexCount": 3532,
+            "indexOffset": 4969176,
+            "indexCount": 21360
+          },
+          {
+            "body": 7,
+            "name": "seeed_bearing__configuration__22x16x4",
+            "color": [
+              0.467783123254776,
+              0.5394790172576904,
+              0.6038274168968201
+            ],
+            "vertexOffset": 5011896,
+            "vertexCount": 10441,
+            "indexOffset": 5137188,
+            "indexCount": 62910
+          },
+          {
+            "body": 6,
+            "name": "neck",
+            "color": [
+              0.6038274168968201,
+              0.6038274168968201,
+              0.6038274168968201
+            ],
+            "vertexOffset": 5263008,
+            "vertexCount": 728,
+            "indexOffset": 5271744,
+            "indexCount": 4404
+          },
+          {
+            "body": 6,
+            "name": "xl330",
+            "color": [
+              0.06662617623806,
+              0.06662617623806,
+              0.06662617623806
+            ],
+            "vertexOffset": 5280552,
+            "vertexCount": 1950,
+            "indexOffset": 5303952,
+            "indexCount": 11736
+          },
+          {
+            "body": 6,
+            "name": "xl330",
+            "color": [
+              0.06662617623806,
+              0.06662617623806,
+              0.06662617623806
+            ],
+            "vertexOffset": 5327424,
+            "vertexCount": 1950,
+            "indexOffset": 5350824,
+            "indexCount": 11736
+          },
+          {
+            "body": 6,
+            "name": "neck",
+            "color": [
+              0.6038274168968201,
+              0.6038274168968201,
+              0.6038274168968201
+            ],
+            "vertexOffset": 5374296,
+            "vertexCount": 728,
+            "indexOffset": 5383032,
+            "indexCount": 4404
+          },
+          {
+            "body": 5,
+            "name": "ankle_right",
+            "color": [
+              0.9559729695320129,
+              0.467783123254776,
+              0.0003035270783584565
+            ],
+            "vertexOffset": 5391840,
+            "vertexCount": 2476,
+            "indexOffset": 5421552,
+            "indexCount": 14928
+          },
+          {
+            "body": 5,
+            "name": "sole_right",
+            "color": [
+              0.250158429145813,
+              0.7011021375656128,
+              0.6514056921005249
+            ],
+            "vertexOffset": 5451408,
+            "vertexCount": 7946,
+            "indexOffset": 5546760,
+            "indexCount": 47664
+          },
+          {
+            "body": 5,
+            "name": "seeed_bearing__configuration_default",
+            "color": [
+              0.467783123254776,
+              0.5394790172576904,
+              0.6038274168968201
+            ],
+            "vertexOffset": 5642088,
+            "vertexCount": 10441,
+            "indexOffset": 5767380,
+            "indexCount": 62910
+          },
+          {
+            "body": 5,
+            "name": "foot_right",
+            "color": [
+              0.9559729695320129,
+              0.467783123254776,
+              0.0003035270783584565
+            ],
+            "vertexOffset": 5893200,
+            "vertexCount": 9935,
+            "indexOffset": 6012420,
+            "indexCount": 59742
+          },
+          {
+            "body": 4,
+            "name": "xl330",
+            "color": [
+              0.06662617623806,
+              0.06662617623806,
+              0.06662617623806
+            ],
+            "vertexOffset": 6131904,
+            "vertexCount": 1950,
+            "indexOffset": 6155304,
+            "indexCount": 11736
+          },
+          {
+            "body": 4,
+            "name": "leg",
+            "color": [
+              0.6239610314369202,
+              0.7083767652511597,
+              0.7835373878479004
+            ],
+            "vertexOffset": 6178776,
+            "vertexCount": 7374,
+            "indexOffset": 6267264,
+            "indexCount": 44328
+          },
+          {
+            "body": 3,
+            "name": "xl330",
+            "color": [
+              0.06662617623806,
+              0.06662617623806,
+              0.06662617623806
+            ],
+            "vertexOffset": 6355920,
+            "vertexCount": 1950,
+            "indexOffset": 6379320,
+            "indexCount": 11736
+          },
+          {
+            "body": 3,
+            "name": "seeed_bearing__configuration__22x16x4",
+            "color": [
+              0.467783123254776,
+              0.5394790172576904,
+              0.6038274168968201
+            ],
+            "vertexOffset": 6402792,
+            "vertexCount": 10441,
+            "indexOffset": 6528084,
+            "indexCount": 62910
+          },
+          {
+            "body": 3,
+            "name": "upper_leg_rigidity_plate",
+            "color": [
+              0.250158429145813,
+              0.7011021375656128,
+              0.6514056921005249
+            ],
+            "vertexOffset": 6653904,
+            "vertexCount": 1784,
+            "indexOffset": 6675312,
+            "indexCount": 10800
+          },
+          {
+            "body": 3,
+            "name": "upper_leg_right",
+            "color": [
+              0.7230557203292847,
+              0.7230557203292847,
+              0.7230557203292847
+            ],
+            "vertexOffset": 6696912,
+            "vertexCount": 6123,
+            "indexOffset": 6770388,
+            "indexCount": 36750
+          },
+          {
+            "body": 3,
+            "name": "xl330",
+            "color": [
+              0.06662617623806,
+              0.06662617623806,
+              0.06662617623806
+            ],
+            "vertexOffset": 6843888,
+            "vertexCount": 1950,
+            "indexOffset": 6867288,
+            "indexCount": 11736
+          },
+          {
+            "body": 2,
+            "name": "hip_l",
+            "color": [
+              0.7912985682487488,
+              0.7912985682487488,
+              0.7912985682487488
+            ],
+            "vertexOffset": 6890760,
+            "vertexCount": 10471,
+            "indexOffset": 7016412,
+            "indexCount": 62910
+          },
+          {
+            "body": 2,
+            "name": "seeed_bearing__configuration__22x16x4",
+            "color": [
+              0.467783123254776,
+              0.5394790172576904,
+              0.6038274168968201
+            ],
+            "vertexOffset": 7142232,
+            "vertexCount": 10441,
+            "indexOffset": 7267524,
+            "indexCount": 62910
+          },
+          {
+            "body": 1,
+            "name": "yaw2roll",
+            "color": [
+              0.37626245617866516,
+              0.37626245617866516,
+              0.37626245617866516
+            ],
+            "vertexOffset": 7393344,
+            "vertexCount": 6186,
+            "indexOffset": 7467576,
+            "indexCount": 37212
+          },
+          {
+            "body": 1,
+            "name": "xl330",
+            "color": [
+              0.06662617623806,
+              0.06662617623806,
+              0.06662617623806
+            ],
+            "vertexOffset": 7542000,
+            "vertexCount": 1950,
+            "indexOffset": 7565400,
+            "indexCount": 11736
+          },
+          {
+            "body": 1,
+            "name": "bearing_roll",
+            "color": [
+              0.056128453463315964,
+              0.06480330973863602,
+              0.07421369105577469
+            ],
+            "vertexOffset": 7588872,
+            "vertexCount": 1202,
+            "indexOffset": 7603296,
+            "indexCount": 7260
+          },
+          {
+            "body": 1,
+            "name": "seeed_bearing__configuration__22x16x4",
+            "color": [
+              0.467783123254776,
+              0.5394790172576904,
+              0.6038274168968201
+            ],
+            "vertexOffset": 7617816,
+            "vertexCount": 10441,
+            "indexOffset": 7743108,
+            "indexCount": 62910
+          },
+          {
+            "body": 0,
+            "name": "seeed_bearing__configuration__22x16x4",
+            "color": [
+              0.467783123254776,
+              0.5394790172576904,
+              0.6038274168968201
+            ],
+            "vertexOffset": 7868928,
+            "vertexCount": 10441,
+            "indexOffset": 7994220,
+            "indexCount": 62910
+          },
+          {
+            "body": 0,
+            "name": "right_shell",
+            "color": [
+              0.6038274168968201,
+              0.6038274168968201,
+              0.6038274168968201
+            ],
+            "vertexOffset": 8120040,
+            "vertexCount": 10475,
+            "indexOffset": 8245740,
+            "indexCount": 62910
+          },
+          {
+            "body": 0,
+            "name": "banana_pcb_locker",
+            "color": [
+              0.37626245617866516,
+              0.37626245617866516,
+              0.37626245617866516
+            ],
+            "vertexOffset": 8371560,
+            "vertexCount": 692,
+            "indexOffset": 8379864,
+            "indexCount": 4164
+          },
+          {
+            "body": 0,
+            "name": "trunk_base",
+            "color": [
+              0.09989896416664124,
+              0.116970956325531,
+              0.13286833465099335
+            ],
+            "vertexOffset": 8388192,
+            "vertexCount": 1837,
+            "indexOffset": 8410236,
+            "indexCount": 11094
+          },
+          {
+            "body": 0,
+            "name": "xl330",
+            "color": [
+              0.06662617623806,
+              0.06662617623806,
+              0.06662617623806
+            ],
+            "vertexOffset": 8432424,
+            "vertexCount": 1950,
+            "indexOffset": 8455824,
+            "indexCount": 11736
+          },
+          {
+            "body": 0,
+            "name": "power_support",
+            "color": [
+              0.7912985682487488,
+              0.7912985682487488,
+              0.7912985682487488
+            ],
+            "vertexOffset": 8479296,
+            "vertexCount": 6384,
+            "indexOffset": 8555904,
+            "indexCount": 38496
+          },
+          {
+            "body": 0,
+            "name": "np_f970",
+            "color": [
+              0.7912985682487488,
+              0.7912985682487488,
+              0.7912985682487488
+            ],
+            "vertexOffset": 8632896,
+            "vertexCount": 10487,
+            "indexOffset": 8758740,
+            "indexCount": 62910
+          },
+          {
+            "body": 0,
+            "name": "xl330",
+            "color": [
+              0.06662617623806,
+              0.06662617623806,
+              0.06662617623806
+            ],
+            "vertexOffset": 8884560,
+            "vertexCount": 1950,
+            "indexOffset": 8907960,
+            "indexCount": 11736
+          },
+          {
+            "body": 0,
+            "name": "left_shell",
+            "color": [
+              0.6038274168968201,
+              0.6038274168968201,
+              0.6038274168968201
+            ],
+            "vertexOffset": 8931432,
+            "vertexCount": 10475,
+            "indexOffset": 9057132,
+            "indexCount": 62910
+          },
+          {
+            "body": 0,
+            "name": "seeed_bearing__configuration__22x16x4",
+            "color": [
+              0.467783123254776,
+              0.5394790172576904,
+              0.6038274168968201
+            ],
+            "vertexOffset": 9182952,
+            "vertexCount": 10441,
+            "indexOffset": 9308244,
+            "indexCount": 62910
+          }
+        ],
+        "files": [
+          "visuals.bin-0.gz",
+          "visuals.bin-1.gz",
+          "visuals.bin-2.gz",
+          "visuals.bin-3.gz"
+        ]
+      },
+      {
+        "file": "village.bin.gz",
+        "files": [
+          "village.bin.gz"
+        ],
+        "byteLength": 15151440,
+        "meshes": [
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village0",
+            "color": [
+              0.9399999976158142,
+              0.9559999704360962,
+              0.9729999899864197
+            ],
+            "roughness": 0.8600000143051147,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "opacity": 1.0,
+            "normalTexture": "village-011cd414d8d02e.webp",
+            "flatShading": false,
+            "vertexOffset": 0,
+            "vertexCount": 11838,
+            "normalOffset": 142056,
+            "uvOffset": 284112,
+            "indexOffset": 378816,
+            "indexCount": 61782,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village1",
+            "color": [
+              0.9399999976158142,
+              0.9559999704360962,
+              0.9729999899864197
+            ],
+            "roughness": 0.8600000143051147,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "opacity": 1.0,
+            "flatShading": false,
+            "vertexOffset": 625944,
+            "vertexCount": 15235,
+            "normalOffset": 808764,
+            "indexOffset": 991584,
+            "indexCount": 72471,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village2",
+            "color": [
+              0.20000000298023224,
+              0.07500000298023224,
+              0.03500000014901161
+            ],
+            "roughness": 0.6499999761581421,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 1281468,
+            "vertexCount": 204,
+            "normalOffset": 1283916,
+            "indexOffset": 1286364,
+            "indexCount": 1152,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village3",
+            "color": [
+              0.017999999225139618,
+              0.10999999940395355,
+              0.06499999761581421
+            ],
+            "roughness": 0.6499999761581421,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 1290972,
+            "vertexCount": 2430,
+            "normalOffset": 1320132,
+            "indexOffset": 1349292,
+            "indexCount": 10800,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village4",
+            "color": [
+              0.9399999976158142,
+              0.9559999704360962,
+              0.9729999899864197
+            ],
+            "roughness": 0.8600000143051147,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "opacity": 1.0,
+            "flatShading": false,
+            "vertexOffset": 1392492,
+            "vertexCount": 7169,
+            "normalOffset": 1478520,
+            "indexOffset": 1564548,
+            "indexCount": 33528,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village5",
+            "color": [
+              0.20000000298023224,
+              0.07500000298023224,
+              0.03500000014901161
+            ],
+            "roughness": 0.6499999761581421,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 1698660,
+            "vertexCount": 825,
+            "normalOffset": 1708560,
+            "indexOffset": 1718460,
+            "indexCount": 2304,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village6",
+            "color": [
+              0.017999999225139618,
+              0.10999999940395355,
+              0.06499999761581421
+            ],
+            "roughness": 0.6499999761581421,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 1727676,
+            "vertexCount": 20689,
+            "normalOffset": 1975944,
+            "indexOffset": 2224212,
+            "indexCount": 120312,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village7",
+            "color": [
+              0.9399999976158142,
+              0.9559999704360962,
+              0.9729999899864197
+            ],
+            "roughness": 0.8600000143051147,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "opacity": 1.0,
+            "flatShading": false,
+            "vertexOffset": 2705460,
+            "vertexCount": 9225,
+            "normalOffset": 2816160,
+            "indexOffset": 2926860,
+            "indexCount": 42528,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village8",
+            "color": [
+              0.20000000298023224,
+              0.23000000417232513,
+              0.25
+            ],
+            "roughness": 0.9200000166893005,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 3096972,
+            "vertexCount": 40,
+            "normalOffset": 3097452,
+            "indexOffset": 3097932,
+            "indexCount": 216,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village9",
+            "color": [
+              0.3199999928474426,
+              0.3499999940395355,
+              0.36000001430511475
+            ],
+            "roughness": 0.9200000166893005,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 3098796,
+            "vertexCount": 80,
+            "normalOffset": 3099756,
+            "indexOffset": 3100716,
+            "indexCount": 432,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village10",
+            "color": [
+              0.3199999928474426,
+              0.3499999940395355,
+              0.36000001430511475
+            ],
+            "roughness": 0.9200000166893005,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 3102444,
+            "vertexCount": 444,
+            "normalOffset": 3107772,
+            "indexOffset": 3113100,
+            "indexCount": 900,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village11",
+            "color": [
+              0.20000000298023224,
+              0.23000000417232513,
+              0.25
+            ],
+            "roughness": 0.9200000166893005,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 3116700,
+            "vertexCount": 428,
+            "normalOffset": 3121836,
+            "indexOffset": 3126972,
+            "indexCount": 720,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village12",
+            "color": [
+              0.20000000298023224,
+              0.07500000298023224,
+              0.03500000014901161
+            ],
+            "roughness": 0.6499999761581421,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 3129852,
+            "vertexCount": 186,
+            "normalOffset": 3132084,
+            "indexOffset": 3134316,
+            "indexCount": 1008,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village13",
+            "color": [
+              0.017999999225139618,
+              0.10999999940395355,
+              0.06499999761581421
+            ],
+            "roughness": 0.6499999761581421,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 3138348,
+            "vertexCount": 1932,
+            "normalOffset": 3161532,
+            "indexOffset": 3184716,
+            "indexCount": 9000,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village14",
+            "color": [
+              0.6499999761581421,
+              0.02500000037252903,
+              0.04500000178813934
+            ],
+            "roughness": 0.27000001072883606,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 3220716,
+            "vertexCount": 1056,
+            "normalOffset": 3233388,
+            "indexOffset": 3246060,
+            "indexCount": 5832,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village15",
+            "color": [
+              1.0,
+              0.6399999856948853,
+              0.20000000298023224
+            ],
+            "roughness": 0.25,
+            "metalness": 0.0,
+            "emissive": [
+              5.0,
+              3.1999998092651367,
+              1.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 3269388,
+            "vertexCount": 1944,
+            "normalOffset": 3292716,
+            "indexOffset": 3316044,
+            "indexCount": 11100,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village16",
+            "color": [
+              0.20000000298023224,
+              0.07500000298023224,
+              0.03500000014901161
+            ],
+            "roughness": 0.6499999761581421,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 3360444,
+            "vertexCount": 34,
+            "normalOffset": 3360852,
+            "indexOffset": 3361260,
+            "indexCount": 192,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village17",
+            "color": [
+              0.017999999225139618,
+              0.10999999940395355,
+              0.06499999761581421
+            ],
+            "roughness": 0.6499999761581421,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 3362028,
+            "vertexCount": 405,
+            "normalOffset": 3366888,
+            "indexOffset": 3371748,
+            "indexCount": 1800,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village18",
+            "color": [
+              0.9399999976158142,
+              0.9559999704360962,
+              0.9729999899864197
+            ],
+            "roughness": 0.8600000143051147,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "opacity": 1.0,
+            "flatShading": false,
+            "vertexOffset": 3378948,
+            "vertexCount": 4404,
+            "normalOffset": 3431796,
+            "indexOffset": 3484644,
+            "indexCount": 20112,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village19",
+            "color": [
+              0.20000000298023224,
+              0.07500000298023224,
+              0.03500000014901161
+            ],
+            "roughness": 0.6499999761581421,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 3565092,
+            "vertexCount": 34,
+            "normalOffset": 3565500,
+            "indexOffset": 3565908,
+            "indexCount": 192,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village20",
+            "color": [
+              0.017999999225139618,
+              0.10999999940395355,
+              0.06499999761581421
+            ],
+            "roughness": 0.6499999761581421,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 3566676,
+            "vertexCount": 405,
+            "normalOffset": 3571536,
+            "indexOffset": 3576396,
+            "indexCount": 1800,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village21",
+            "color": [
+              0.9399999976158142,
+              0.9559999704360962,
+              0.9729999899864197
+            ],
+            "roughness": 0.8600000143051147,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "opacity": 1.0,
+            "flatShading": false,
+            "vertexOffset": 3583596,
+            "vertexCount": 3189,
+            "normalOffset": 3621864,
+            "indexOffset": 3660132,
+            "indexCount": 14712,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village22",
+            "color": [
+              0.20000000298023224,
+              0.07500000298023224,
+              0.03500000014901161
+            ],
+            "roughness": 0.6499999761581421,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 3718980,
+            "vertexCount": 34,
+            "normalOffset": 3719388,
+            "indexOffset": 3719796,
+            "indexCount": 192,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village23",
+            "color": [
+              0.017999999225139618,
+              0.10999999940395355,
+              0.06499999761581421
+            ],
+            "roughness": 0.6499999761581421,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 3720564,
+            "vertexCount": 405,
+            "normalOffset": 3725424,
+            "indexOffset": 3730284,
+            "indexCount": 1800,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village24",
+            "color": [
+              0.9399999976158142,
+              0.9559999704360962,
+              0.9729999899864197
+            ],
+            "roughness": 0.8600000143051147,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "opacity": 1.0,
+            "flatShading": false,
+            "vertexOffset": 3737484,
+            "vertexCount": 1845,
+            "normalOffset": 3759624,
+            "indexOffset": 3781764,
+            "indexCount": 10284,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village25",
+            "color": [
+              0.2460000067949295,
+              0.11890000104904175,
+              0.045099999755620956
+            ],
+            "roughness": 0.47999998927116394,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 3822900,
+            "vertexCount": 328,
+            "normalOffset": 3826836,
+            "indexOffset": 3830772,
+            "indexCount": 540,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village26",
+            "color": [
+              0.12999999523162842,
+              0.054999999701976776,
+              0.017999999225139618
+            ],
+            "roughness": 0.6000000238418579,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 3832932,
+            "vertexCount": 21264,
+            "normalOffset": 4088100,
+            "indexOffset": 4343268,
+            "indexCount": 59616,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village27",
+            "color": [
+              0.265500009059906,
+              0.12832500040531158,
+              0.04867500066757202
+            ],
+            "roughness": 0.47999998927116394,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4581732,
+            "vertexCount": 312,
+            "normalOffset": 4585476,
+            "indexOffset": 4589220,
+            "indexCount": 540,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village28",
+            "color": [
+              0.2849999964237213,
+              0.13774999976158142,
+              0.05225000157952309
+            ],
+            "roughness": 0.47999998927116394,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4591380,
+            "vertexCount": 336,
+            "normalOffset": 4595412,
+            "indexOffset": 4599444,
+            "indexCount": 576,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village29",
+            "color": [
+              0.304500013589859,
+              0.14717499911785126,
+              0.05582499876618385
+            ],
+            "roughness": 0.47999998927116394,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4601748,
+            "vertexCount": 516,
+            "normalOffset": 4607940,
+            "indexOffset": 4614132,
+            "indexCount": 1692,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village30",
+            "color": [
+              0.3240000009536743,
+              0.1565999984741211,
+              0.05939999967813492
+            ],
+            "roughness": 0.47999998927116394,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4620900,
+            "vertexCount": 360,
+            "normalOffset": 4625220,
+            "indexOffset": 4629540,
+            "indexCount": 612,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village31",
+            "color": [
+              0.3434999883174896,
+              0.16602499783039093,
+              0.06297499686479568
+            ],
+            "roughness": 0.47999998927116394,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4631988,
+            "vertexCount": 280,
+            "normalOffset": 4635348,
+            "indexOffset": 4638708,
+            "indexCount": 468,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village32",
+            "color": [
+              0.02500000037252903,
+              0.03999999910593033,
+              0.054999999701976776
+            ],
+            "roughness": 0.4000000059604645,
+            "metalness": 0.6499999761581421,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4640580,
+            "vertexCount": 750,
+            "normalOffset": 4649580,
+            "indexOffset": 4658580,
+            "indexCount": 3240,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village33",
+            "color": [
+              0.2460000067949295,
+              0.11890000104904175,
+              0.045099999755620956
+            ],
+            "roughness": 0.47999998927116394,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4671540,
+            "vertexCount": 8,
+            "normalOffset": 4671636,
+            "indexOffset": 4671732,
+            "indexCount": 12,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village34",
+            "color": [
+              0.12999999523162842,
+              0.054999999701976776,
+              0.017999999225139618
+            ],
+            "roughness": 0.6000000238418579,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4671780,
+            "vertexCount": 624,
+            "normalOffset": 4679268,
+            "indexOffset": 4686756,
+            "indexCount": 1728,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village35",
+            "color": [
+              0.265500009059906,
+              0.12832500040531158,
+              0.04867500066757202
+            ],
+            "roughness": 0.47999998927116394,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4693668,
+            "vertexCount": 8,
+            "normalOffset": 4693764,
+            "indexOffset": 4693860,
+            "indexCount": 12,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village36",
+            "color": [
+              0.2849999964237213,
+              0.13774999976158142,
+              0.05225000157952309
+            ],
+            "roughness": 0.47999998927116394,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4693908,
+            "vertexCount": 4,
+            "normalOffset": 4693956,
+            "indexOffset": 4694004,
+            "indexCount": 6,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village37",
+            "color": [
+              0.304500013589859,
+              0.14717499911785126,
+              0.05582499876618385
+            ],
+            "roughness": 0.47999998927116394,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4694028,
+            "vertexCount": 4,
+            "normalOffset": 4694076,
+            "indexOffset": 4694124,
+            "indexCount": 6,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village38",
+            "color": [
+              0.3240000009536743,
+              0.1565999984741211,
+              0.05939999967813492
+            ],
+            "roughness": 0.47999998927116394,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4694148,
+            "vertexCount": 4,
+            "normalOffset": 4694196,
+            "indexOffset": 4694244,
+            "indexCount": 6,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village39",
+            "color": [
+              0.3434999883174896,
+              0.16602499783039093,
+              0.06297499686479568
+            ],
+            "roughness": 0.47999998927116394,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4694268,
+            "vertexCount": 4,
+            "normalOffset": 4694316,
+            "indexOffset": 4694364,
+            "indexCount": 6,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village40",
+            "color": [
+              0.11999999731779099,
+              0.04500000178813934,
+              0.02500000037252903
+            ],
+            "roughness": 0.6499999761581421,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4694388,
+            "vertexCount": 48,
+            "normalOffset": 4694964,
+            "indexOffset": 4695540,
+            "indexCount": 72,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village41",
+            "color": [
+              0.6499999761581421,
+              0.8199999928474426,
+              0.9800000190734863
+            ],
+            "roughness": 0.18000000715255737,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4695828,
+            "vertexCount": 168,
+            "normalOffset": 4697844,
+            "indexOffset": 4699860,
+            "indexCount": 864,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village42",
+            "color": [
+              0.3799999952316284,
+              0.017999999225139618,
+              0.02800000086426735
+            ],
+            "roughness": 0.9800000190734863,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4703316,
+            "vertexCount": 924,
+            "normalOffset": 4714404,
+            "indexOffset": 4725492,
+            "indexCount": 4548,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village43",
+            "color": [
+              0.8500000238418579,
+              0.47999998927116394,
+              0.07999999821186066
+            ],
+            "roughness": 0.23999999463558197,
+            "metalness": 0.699999988079071,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4743684,
+            "vertexCount": 1028,
+            "normalOffset": 4756020,
+            "indexOffset": 4768356,
+            "indexCount": 2424,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village44",
+            "color": [
+              0.75,
+              0.6000000238418579,
+              0.3799999952316284
+            ],
+            "roughness": 0.800000011920929,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4778052,
+            "vertexCount": 432,
+            "normalOffset": 4783236,
+            "indexOffset": 4788420,
+            "indexCount": 648,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village45",
+            "color": [
+              0.017999999225139618,
+              0.25999999046325684,
+              0.23999999463558197
+            ],
+            "roughness": 0.30000001192092896,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4791012,
+            "vertexCount": 48,
+            "normalOffset": 4791588,
+            "indexOffset": 4792164,
+            "indexCount": 72,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village46",
+            "color": [
+              0.6499999761581421,
+              0.02500000037252903,
+              0.04500000178813934
+            ],
+            "roughness": 0.27000001072883606,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4792452,
+            "vertexCount": 1188,
+            "normalOffset": 4806708,
+            "indexOffset": 4820964,
+            "indexCount": 6384,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village47",
+            "color": [
+              0.75,
+              0.6000000238418579,
+              0.3799999952316284
+            ],
+            "roughness": 0.800000011920929,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4846500,
+            "vertexCount": 978,
+            "normalOffset": 4858236,
+            "indexOffset": 4869972,
+            "indexCount": 5052,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village48",
+            "color": [
+              0.017999999225139618,
+              0.1599999964237213,
+              0.14000000059604645
+            ],
+            "roughness": 0.9800000190734863,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4890180,
+            "vertexCount": 1192,
+            "normalOffset": 4904484,
+            "indexOffset": 4918788,
+            "indexCount": 6672,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village49",
+            "color": [
+              1.0,
+              0.6399999856948853,
+              0.20000000298023224
+            ],
+            "roughness": 0.25,
+            "metalness": 0.0,
+            "emissive": [
+              5.0,
+              3.1999998092651367,
+              1.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 4945476,
+            "vertexCount": 1746,
+            "normalOffset": 4966428,
+            "indexOffset": 4987380,
+            "indexCount": 10236,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village50",
+            "color": [
+              0.07500000298023224,
+              0.03500000014901161,
+              0.017999999225139618
+            ],
+            "roughness": 0.9800000190734863,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 5028324,
+            "vertexCount": 102,
+            "normalOffset": 5029548,
+            "indexOffset": 5030772,
+            "indexCount": 576,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village51",
+            "color": [
+              0.07500000298023224,
+              0.03500000014901161,
+              0.017999999225139618
+            ],
+            "roughness": 0.9800000190734863,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 5033076,
+            "vertexCount": 864,
+            "normalOffset": 5043444,
+            "indexOffset": 5053812,
+            "indexCount": 2592,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village52",
+            "color": [
+              1.0,
+              0.5,
+              0.07000000029802322
+            ],
+            "roughness": 0.5,
+            "metalness": 0.0,
+            "emissive": [
+              2.200000047683716,
+              1.100000023841858,
+              0.15399999916553497
+            ],
+            "flatShading": false,
+            "vertexOffset": 5064180,
+            "vertexCount": 5116,
+            "normalOffset": 5125572,
+            "indexOffset": 5186964,
+            "indexCount": 30336,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village53",
+            "color": [
+              1.0,
+              0.11999999731779099,
+              0.00800000037997961
+            ],
+            "roughness": 0.5,
+            "metalness": 0.0,
+            "emissive": [
+              1.7000000476837158,
+              0.20399999618530273,
+              0.013600001111626625
+            ],
+            "flatShading": false,
+            "vertexOffset": 5308308,
+            "vertexCount": 120,
+            "normalOffset": 5309748,
+            "indexOffset": 5311188,
+            "indexCount": 576,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village54",
+            "color": [
+              0.8500000238418579,
+              0.47999998927116394,
+              0.07999999821186066
+            ],
+            "roughness": 0.23999999463558197,
+            "metalness": 0.699999988079071,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 5313492,
+            "vertexCount": 384,
+            "normalOffset": 5318100,
+            "indexOffset": 5322708,
+            "indexCount": 576,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village55",
+            "color": [
+              0.017999999225139618,
+              0.25999999046325684,
+              0.23999999463558197
+            ],
+            "roughness": 0.30000001192092896,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 5325012,
+            "vertexCount": 48,
+            "normalOffset": 5325588,
+            "indexOffset": 5326164,
+            "indexCount": 72,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village56",
+            "color": [
+              0.02500000037252903,
+              0.03999999910593033,
+              0.054999999701976776
+            ],
+            "roughness": 0.4000000059604645,
+            "metalness": 0.6499999761581421,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 5326452,
+            "vertexCount": 1002,
+            "normalOffset": 5338476,
+            "indexOffset": 5350500,
+            "indexCount": 5760,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village57",
+            "color": [
+              0.18119999766349792,
+              0.48510000109672546,
+              0.0
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              0.23555999994277954,
+              0.6306300163269043,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 5373540,
+            "vertexCount": 1770,
+            "normalOffset": 5394780,
+            "indexOffset": 5416020,
+            "indexCount": 10560,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village58",
+            "color": [
+              1.0,
+              0.6700000166893005,
+              0.2199999988079071
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              1.100000023841858,
+              0.737000048160553,
+              0.24199999868869781
+            ],
+            "flatShading": false,
+            "vertexOffset": 5458260,
+            "vertexCount": 3540,
+            "normalOffset": 5500740,
+            "indexOffset": 5543220,
+            "indexCount": 21120,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village59",
+            "color": [
+              0.18119999766349792,
+              0.48510000109672546,
+              0.0
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              0.23555999994277954,
+              0.6306300163269043,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 5627700,
+            "vertexCount": 2124,
+            "normalOffset": 5653188,
+            "indexOffset": 5678676,
+            "indexCount": 12672,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village60",
+            "color": [
+              1.0,
+              0.6700000166893005,
+              0.2199999988079071
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              1.100000023841858,
+              0.737000048160553,
+              0.24199999868869781
+            ],
+            "flatShading": false,
+            "vertexOffset": 5729364,
+            "vertexCount": 4248,
+            "normalOffset": 5780340,
+            "indexOffset": 5831316,
+            "indexCount": 25344,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village61",
+            "color": [
+              0.23999999463558197,
+              0.22499999403953552,
+              0.20999999344348907
+            ],
+            "roughness": 0.9399999976158142,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 5932692,
+            "vertexCount": 1520,
+            "normalOffset": 5950932,
+            "indexOffset": 5969172,
+            "indexCount": 6840,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village62",
+            "color": [
+              0.20000000298023224,
+              0.0820000022649765,
+              0.029999999329447746
+            ],
+            "roughness": 0.75,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 5996532,
+            "vertexCount": 2592,
+            "normalOffset": 6027636,
+            "indexOffset": 6058740,
+            "indexCount": 7272,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village63",
+            "color": [
+              0.20000000298023224,
+              0.0820000022649765,
+              0.029999999329447746
+            ],
+            "roughness": 0.75,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 6087828,
+            "vertexCount": 2776,
+            "normalOffset": 6121140,
+            "indexOffset": 6154452,
+            "indexCount": 6420,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village64",
+            "color": [
+              0.20000000298023224,
+              0.0820000022649765,
+              0.029999999329447746
+            ],
+            "roughness": 0.75,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 6180132,
+            "vertexCount": 2514,
+            "normalOffset": 6210300,
+            "indexOffset": 6240468,
+            "indexCount": 5040,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village65",
+            "color": [
+              0.20000000298023224,
+              0.0820000022649765,
+              0.029999999329447746
+            ],
+            "roughness": 0.75,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 6260628,
+            "vertexCount": 912,
+            "normalOffset": 6271572,
+            "indexOffset": 6282516,
+            "indexCount": 1368,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village66",
+            "color": [
+              0.5799999833106995,
+              0.6399999856948853,
+              0.6700000166893005
+            ],
+            "roughness": 0.3100000023841858,
+            "metalness": 0.7200000286102295,
+            "flatShading": false,
+            "vertexOffset": 6287988,
+            "vertexCount": 5814,
+            "normalOffset": 6357756,
+            "indexOffset": 6427524,
+            "indexCount": 32832,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village67",
+            "color": [
+              0.5799999833106995,
+              0.6399999856948853,
+              0.6700000166893005
+            ],
+            "roughness": 0.3100000023841858,
+            "metalness": 0.7200000286102295,
+            "flatShading": false,
+            "vertexOffset": 6558852,
+            "vertexCount": 7344,
+            "normalOffset": 6646980,
+            "indexOffset": 6735108,
+            "indexCount": 41472,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village68",
+            "color": [
+              0.5799999833106995,
+              0.6399999856948853,
+              0.6700000166893005
+            ],
+            "roughness": 0.3100000023841858,
+            "metalness": 0.7200000286102295,
+            "flatShading": false,
+            "vertexOffset": 6900996,
+            "vertexCount": 7208,
+            "normalOffset": 6987492,
+            "indexOffset": 7073988,
+            "indexCount": 40704,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village69",
+            "color": [
+              0.5799999833106995,
+              0.6399999856948853,
+              0.6700000166893005
+            ],
+            "roughness": 0.3100000023841858,
+            "metalness": 0.7200000286102295,
+            "flatShading": false,
+            "vertexOffset": 7236804,
+            "vertexCount": 3194,
+            "normalOffset": 7275132,
+            "indexOffset": 7313460,
+            "indexCount": 17340,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village70",
+            "color": [
+              0.2409999966621399,
+              0.11900000274181366,
+              0.0560000017285347
+            ],
+            "roughness": 0.800000011920929,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 7382820,
+            "vertexCount": 140,
+            "normalOffset": 7384500,
+            "indexOffset": 7386180,
+            "indexCount": 660,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village71",
+            "color": [
+              0.2930000126361847,
+              0.15800000727176666,
+              0.07900000363588333
+            ],
+            "roughness": 0.800000011920929,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 7388820,
+            "vertexCount": 140,
+            "normalOffset": 7390500,
+            "indexOffset": 7392180,
+            "indexCount": 660,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village72",
+            "color": [
+              0.2669999897480011,
+              0.13899999856948853,
+              0.06400000303983688
+            ],
+            "roughness": 0.800000011920929,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 7394820,
+            "vertexCount": 140,
+            "normalOffset": 7396500,
+            "indexOffset": 7398180,
+            "indexCount": 660,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village73",
+            "color": [
+              0.15000000596046448,
+              0.1899999976158142,
+              0.22499999403953552
+            ],
+            "roughness": 0.9200000166893005,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 7400820,
+            "vertexCount": 957,
+            "normalOffset": 7412304,
+            "indexOffset": 7423788,
+            "indexCount": 5376,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village74",
+            "color": [
+              0.20999999344348907,
+              0.25,
+              0.30000001192092896
+            ],
+            "roughness": 0.9700000286102295,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 7445292,
+            "vertexCount": 464,
+            "normalOffset": 7450860,
+            "indexOffset": 7456428,
+            "indexCount": 2352,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village75",
+            "color": [
+              0.20999999344348907,
+              0.25,
+              0.30000001192092896
+            ],
+            "roughness": 0.9700000286102295,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 7465836,
+            "vertexCount": 1770,
+            "normalOffset": 7487076,
+            "indexOffset": 7508316,
+            "indexCount": 10560,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village76",
+            "color": [
+              0.20999999344348907,
+              0.25,
+              0.30000001192092896
+            ],
+            "roughness": 0.9700000286102295,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 7550556,
+            "vertexCount": 1062,
+            "normalOffset": 7563300,
+            "indexOffset": 7576044,
+            "indexCount": 6336,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village77",
+            "color": [
+              0.019999999552965164,
+              0.12999999523162842,
+              0.054999999701976776
+            ],
+            "roughness": 0.8799999952316284,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 7601388,
+            "vertexCount": 6480,
+            "normalOffset": 7679148,
+            "indexOffset": 7756908,
+            "indexCount": 28800,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village78",
+            "color": [
+              0.9399999976158142,
+              0.9559999704360962,
+              0.9729999899864197
+            ],
+            "roughness": 0.8600000143051147,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "opacity": 1.0,
+            "normalTexture": "village-011cd414d8d02e.webp",
+            "flatShading": false,
+            "vertexOffset": 7872108,
+            "vertexCount": 1620,
+            "normalOffset": 7891548,
+            "uvOffset": 7910988,
+            "indexOffset": 7923948,
+            "indexCount": 7200,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village79",
+            "color": [
+              0.20000000298023224,
+              0.0820000022649765,
+              0.029999999329447746
+            ],
+            "roughness": 0.75,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 7952748,
+            "vertexCount": 34,
+            "normalOffset": 7953156,
+            "indexOffset": 7953564,
+            "indexCount": 192,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village80",
+            "color": [
+              0.019999999552965164,
+              0.12999999523162842,
+              0.054999999701976776
+            ],
+            "roughness": 0.8799999952316284,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 7954332,
+            "vertexCount": 405,
+            "normalOffset": 7959192,
+            "indexOffset": 7964052,
+            "indexCount": 1800,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village81",
+            "color": [
+              0.9399999976158142,
+              0.9559999704360962,
+              0.9729999899864197
+            ],
+            "roughness": 0.8600000143051147,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "opacity": 1.0,
+            "normalTexture": "village-011cd414d8d02e.webp",
+            "flatShading": false,
+            "vertexOffset": 7971252,
+            "vertexCount": 405,
+            "normalOffset": 7976112,
+            "uvOffset": 7980972,
+            "indexOffset": 7984212,
+            "indexCount": 1800,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village82",
+            "color": [
+              0.11500000208616257,
+              0.13899999856948853,
+              0.15800000727176666
+            ],
+            "roughness": 0.9399999976158142,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 7991412,
+            "vertexCount": 116,
+            "normalOffset": 7992804,
+            "indexOffset": 7994196,
+            "indexCount": 336,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village83",
+            "color": [
+              0.2199999988079071,
+              0.25,
+              0.2800000011920929
+            ],
+            "roughness": 0.8999999761581421,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 7995540,
+            "vertexCount": 112,
+            "normalOffset": 7996884,
+            "indexOffset": 7998228,
+            "indexCount": 504,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village84",
+            "color": [
+              0.28999999165534973,
+              0.3100000023841858,
+              0.3400000035762787
+            ],
+            "roughness": 0.8700000047683716,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 8000244,
+            "vertexCount": 336,
+            "normalOffset": 8004276,
+            "indexOffset": 8008308,
+            "indexCount": 1512,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village85",
+            "color": [
+              0.012000000104308128,
+              0.01899999938905239,
+              0.02500000037252903
+            ],
+            "roughness": 0.3799999952316284,
+            "metalness": 0.550000011920929,
+            "flatShading": false,
+            "vertexOffset": 8014356,
+            "vertexCount": 240,
+            "normalOffset": 8017236,
+            "indexOffset": 8020116,
+            "indexCount": 360,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village86",
+            "color": [
+              1.0,
+              0.6600000262260437,
+              0.25999999046325684
+            ],
+            "roughness": 0.36000001430511475,
+            "metalness": 0.0,
+            "emissive": [
+              4.0,
+              2.640000104904175,
+              1.0399999618530273
+            ],
+            "flatShading": false,
+            "vertexOffset": 8021556,
+            "vertexCount": 240,
+            "normalOffset": 8024436,
+            "indexOffset": 8027316,
+            "indexCount": 360,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village87",
+            "color": [
+              0.7799999713897705,
+              0.4399999976158142,
+              0.10000000149011612
+            ],
+            "roughness": 0.27000001072883606,
+            "metalness": 0.7799999713897705,
+            "flatShading": false,
+            "vertexOffset": 8028756,
+            "vertexCount": 480,
+            "normalOffset": 8034516,
+            "indexOffset": 8040276,
+            "indexCount": 720,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village88",
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "roughness": 0.7699999809265137,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "texture": "village-8165ed2548596f.webp",
+            "flatShading": false,
+            "vertexOffset": 8043156,
+            "vertexCount": 2310,
+            "normalOffset": 8070876,
+            "uvOffset": 8098596,
+            "indexOffset": 8117076,
+            "indexCount": 13728,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village89",
+            "color": [
+              0.012000000104308128,
+              0.01899999938905239,
+              0.02500000037252903
+            ],
+            "roughness": 0.3799999952316284,
+            "metalness": 0.550000011920929,
+            "flatShading": false,
+            "vertexOffset": 8171988,
+            "vertexCount": 3752,
+            "normalOffset": 8217012,
+            "indexOffset": 8262036,
+            "indexCount": 21096,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village90",
+            "color": [
+              1.0,
+              0.7300000190734863,
+              0.30000001192092896
+            ],
+            "roughness": 0.23999999463558197,
+            "metalness": 0.0,
+            "emissive": [
+              3.0,
+              2.190000057220459,
+              0.9000000357627869
+            ],
+            "flatShading": false,
+            "vertexOffset": 8346420,
+            "vertexCount": 1440,
+            "normalOffset": 8363700,
+            "indexOffset": 8380980,
+            "indexCount": 8484,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village91",
+            "color": [
+              0.1809999942779541,
+              0.48500001430511475,
+              0.0
+            ],
+            "roughness": 0.3100000023841858,
+            "metalness": 0.2199999988079071,
+            "flatShading": false,
+            "vertexOffset": 8414916,
+            "vertexCount": 480,
+            "normalOffset": 8420676,
+            "indexOffset": 8426436,
+            "indexCount": 2412,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village92",
+            "color": [
+              0.9200000166893005,
+              0.949999988079071,
+              0.9800000190734863
+            ],
+            "roughness": 0.9399999976158142,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 8436084,
+            "vertexCount": 402,
+            "normalOffset": 8440908,
+            "indexOffset": 8445732,
+            "indexCount": 2184,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village93",
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "roughness": 0.7699999809265137,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "texture": "village-662465dd8d1b39.webp",
+            "flatShading": false,
+            "vertexOffset": 8454468,
+            "vertexCount": 552,
+            "normalOffset": 8461092,
+            "uvOffset": 8467716,
+            "indexOffset": 8472132,
+            "indexCount": 2484,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village94",
+            "color": [
+              0.019999999552965164,
+              0.12999999523162842,
+              0.054999999701976776
+            ],
+            "roughness": 0.8799999952316284,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 8482068,
+            "vertexCount": 9369,
+            "normalOffset": 8594496,
+            "indexOffset": 8706924,
+            "indexCount": 41688,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village95",
+            "color": [
+              0.9200000166893005,
+              0.949999988079071,
+              0.9800000190734863
+            ],
+            "roughness": 0.9399999976158142,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 8873676,
+            "vertexCount": 54,
+            "normalOffset": 8874324,
+            "indexOffset": 8874972,
+            "indexCount": 288,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village96",
+            "color": [
+              1.0,
+              0.7300000190734863,
+              0.30000001192092896
+            ],
+            "roughness": 0.23999999463558197,
+            "metalness": 0.0,
+            "emissive": [
+              3.0,
+              2.190000057220459,
+              0.9000000357627869
+            ],
+            "flatShading": false,
+            "vertexOffset": 8876124,
+            "vertexCount": 906,
+            "normalOffset": 8886996,
+            "indexOffset": 8897868,
+            "indexCount": 5076,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village97",
+            "color": [
+              0.7799999713897705,
+              0.4399999976158142,
+              0.10000000149011612
+            ],
+            "roughness": 0.27000001072883606,
+            "metalness": 0.7799999713897705,
+            "flatShading": false,
+            "vertexOffset": 8918172,
+            "vertexCount": 378,
+            "normalOffset": 8922708,
+            "indexOffset": 8927244,
+            "indexCount": 2148,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village98",
+            "color": [
+              0.7799999713897705,
+              0.4399999976158142,
+              0.10000000149011612
+            ],
+            "roughness": 0.27000001072883606,
+            "metalness": 0.7799999713897705,
+            "flatShading": false,
+            "vertexOffset": 8935836,
+            "vertexCount": 9830,
+            "normalOffset": 9053796,
+            "indexOffset": 9171756,
+            "indexCount": 51588,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village99",
+            "color": [
+              0.019999999552965164,
+              0.12999999523162842,
+              0.054999999701976776
+            ],
+            "roughness": 0.8799999952316284,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 9378108,
+            "vertexCount": 24,
+            "normalOffset": 9378396,
+            "indexOffset": 9378684,
+            "indexCount": 36,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village100",
+            "color": [
+              0.17000000178813934,
+              0.20000000298023224,
+              0.2199999988079071
+            ],
+            "roughness": 0.9100000262260437,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 9378828,
+            "vertexCount": 3130,
+            "normalOffset": 9416388,
+            "indexOffset": 9453948,
+            "indexCount": 17484,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village101",
+            "color": [
+              0.17000000178813934,
+              0.20000000298023224,
+              0.2199999988079071
+            ],
+            "roughness": 0.9100000262260437,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 9523884,
+            "vertexCount": 412,
+            "normalOffset": 9528828,
+            "indexOffset": 9533772,
+            "indexCount": 2340,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village102",
+            "color": [
+              0.17000000178813934,
+              0.20000000298023224,
+              0.2199999988079071
+            ],
+            "roughness": 0.9100000262260437,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 9543132,
+            "vertexCount": 360,
+            "normalOffset": 9547452,
+            "indexOffset": 9551772,
+            "indexCount": 540,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village103",
+            "color": [
+              0.20000000298023224,
+              0.0820000022649765,
+              0.029999999329447746
+            ],
+            "roughness": 0.75,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 9553932,
+            "vertexCount": 204,
+            "normalOffset": 9556380,
+            "indexOffset": 9558828,
+            "indexCount": 1152,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village104",
+            "color": [
+              0.019999999552965164,
+              0.12999999523162842,
+              0.054999999701976776
+            ],
+            "roughness": 0.8799999952316284,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 9563436,
+            "vertexCount": 2430,
+            "normalOffset": 9592596,
+            "indexOffset": 9621756,
+            "indexCount": 10800,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village105",
+            "color": [
+              0.20000000298023224,
+              0.0820000022649765,
+              0.029999999329447746
+            ],
+            "roughness": 0.75,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 9664956,
+            "vertexCount": 306,
+            "normalOffset": 9668628,
+            "indexOffset": 9672300,
+            "indexCount": 1728,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village106",
+            "color": [
+              0.019999999552965164,
+              0.12999999523162842,
+              0.054999999701976776
+            ],
+            "roughness": 0.8799999952316284,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 9679212,
+            "vertexCount": 3645,
+            "normalOffset": 9722952,
+            "indexOffset": 9766692,
+            "indexCount": 16200,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village107",
+            "color": [
+              0.20000000298023224,
+              0.0820000022649765,
+              0.029999999329447746
+            ],
+            "roughness": 0.75,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 9831492,
+            "vertexCount": 272,
+            "normalOffset": 9834756,
+            "indexOffset": 9838020,
+            "indexCount": 1536,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village108",
+            "color": [
+              0.019999999552965164,
+              0.12999999523162842,
+              0.054999999701976776
+            ],
+            "roughness": 0.8799999952316284,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 9844164,
+            "vertexCount": 3240,
+            "normalOffset": 9883044,
+            "indexOffset": 9921924,
+            "indexCount": 14400,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village109",
+            "color": [
+              0.9399999976158142,
+              0.9559999704360962,
+              0.9729999899864197
+            ],
+            "roughness": 0.8600000143051147,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "opacity": 1.0,
+            "flatShading": false,
+            "vertexOffset": 9979524,
+            "vertexCount": 3240,
+            "normalOffset": 10018404,
+            "indexOffset": 10057284,
+            "indexCount": 14400,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village110",
+            "color": [
+              0.019999999552965164,
+              0.12999999523162842,
+              0.054999999701976776
+            ],
+            "roughness": 0.8799999952316284,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 10114884,
+            "vertexCount": 3645,
+            "normalOffset": 10158624,
+            "indexOffset": 10202364,
+            "indexCount": 16200,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village111",
+            "color": [
+              0.012000000104308128,
+              0.01899999938905239,
+              0.02500000037252903
+            ],
+            "roughness": 0.3799999952316284,
+            "metalness": 0.550000011920929,
+            "flatShading": false,
+            "vertexOffset": 10267164,
+            "vertexCount": 194,
+            "normalOffset": 10269492,
+            "indexOffset": 10271820,
+            "indexCount": 996,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village112",
+            "color": [
+              0.2460000067949295,
+              0.11890000104904175,
+              0.045099999755620956
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10275804,
+            "vertexCount": 24,
+            "normalOffset": 10276092,
+            "indexOffset": 10276380,
+            "indexCount": 36,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village113",
+            "color": [
+              0.10999999940395355,
+              0.041999999433755875,
+              0.01600000075995922
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10276524,
+            "vertexCount": 240,
+            "normalOffset": 10279404,
+            "indexOffset": 10282284,
+            "indexCount": 672,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village114",
+            "color": [
+              0.014999999664723873,
+              0.019999999552965164,
+              0.02500000037252903
+            ],
+            "roughness": 0.41999998688697815,
+            "metalness": 0.25,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10284972,
+            "vertexCount": 184,
+            "normalOffset": 10287180,
+            "indexOffset": 10289388,
+            "indexCount": 840,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village115",
+            "color": [
+              0.7200000286102295,
+              0.4000000059604645,
+              0.07500000298023224
+            ],
+            "roughness": 0.41999998688697815,
+            "metalness": 0.7200000286102295,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10292748,
+            "vertexCount": 872,
+            "normalOffset": 10303212,
+            "indexOffset": 10313676,
+            "indexCount": 4548,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village116",
+            "color": [
+              0.25,
+              0.10499999672174454,
+              0.041999999433755875
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10331868,
+            "vertexCount": 48,
+            "normalOffset": 10332444,
+            "indexOffset": 10333020,
+            "indexCount": 72,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village117",
+            "color": [
+              1.0,
+              0.6700000166893005,
+              0.2199999988079071
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              1.100000023841858,
+              0.737000048160553,
+              0.24199999868869781
+            ],
+            "flatShading": false,
+            "vertexOffset": 10333308,
+            "vertexCount": 954,
+            "normalOffset": 10344756,
+            "indexOffset": 10356204,
+            "indexCount": 5532,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village118",
+            "color": [
+              0.47999998927116394,
+              0.017999999225139618,
+              0.03500000014901161
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10378332,
+            "vertexCount": 600,
+            "normalOffset": 10385532,
+            "indexOffset": 10392732,
+            "indexCount": 3456,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village119",
+            "color": [
+              0.47999998927116394,
+              0.017999999225139618,
+              0.03500000014901161
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10406556,
+            "vertexCount": 174,
+            "normalOffset": 10408644,
+            "indexOffset": 10410732,
+            "indexCount": 792,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village120",
+            "color": [
+              0.265500009059906,
+              0.12832500040531158,
+              0.04867500066757202
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10413900,
+            "vertexCount": 24,
+            "normalOffset": 10414188,
+            "indexOffset": 10414476,
+            "indexCount": 36,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village121",
+            "color": [
+              0.10999999940395355,
+              0.041999999433755875,
+              0.01600000075995922
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10414620,
+            "vertexCount": 240,
+            "normalOffset": 10417500,
+            "indexOffset": 10420380,
+            "indexCount": 672,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village122",
+            "color": [
+              0.014999999664723873,
+              0.019999999552965164,
+              0.02500000037252903
+            ],
+            "roughness": 0.41999998688697815,
+            "metalness": 0.25,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10423068,
+            "vertexCount": 280,
+            "normalOffset": 10426428,
+            "indexOffset": 10429788,
+            "indexCount": 984,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village123",
+            "color": [
+              0.7200000286102295,
+              0.4000000059604645,
+              0.07500000298023224
+            ],
+            "roughness": 0.41999998688697815,
+            "metalness": 0.7200000286102295,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10433724,
+            "vertexCount": 988,
+            "normalOffset": 10445580,
+            "indexOffset": 10457436,
+            "indexCount": 4404,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village124",
+            "color": [
+              0.25,
+              0.10499999672174454,
+              0.041999999433755875
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10475052,
+            "vertexCount": 24,
+            "normalOffset": 10475340,
+            "indexOffset": 10475628,
+            "indexCount": 36,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village125",
+            "color": [
+              1.0,
+              0.6700000166893005,
+              0.2199999988079071
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              1.100000023841858,
+              0.737000048160553,
+              0.24199999868869781
+            ],
+            "flatShading": false,
+            "vertexOffset": 10475772,
+            "vertexCount": 900,
+            "normalOffset": 10486572,
+            "indexOffset": 10497372,
+            "indexCount": 5232,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village126",
+            "color": [
+              0.47999998927116394,
+              0.017999999225139618,
+              0.03500000014901161
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10518300,
+            "vertexCount": 174,
+            "normalOffset": 10520388,
+            "indexOffset": 10522476,
+            "indexCount": 792,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village127",
+            "color": [
+              0.25,
+              0.10499999672174454,
+              0.041999999433755875
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10525644,
+            "vertexCount": 780,
+            "normalOffset": 10535004,
+            "indexOffset": 10544364,
+            "indexCount": 4608,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village128",
+            "color": [
+              0.7200000286102295,
+              0.4000000059604645,
+              0.07500000298023224
+            ],
+            "roughness": 0.41999998688697815,
+            "metalness": 0.7200000286102295,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10562796,
+            "vertexCount": 870,
+            "normalOffset": 10573236,
+            "indexOffset": 10583676,
+            "indexCount": 4464,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village129",
+            "color": [
+              0.014000000432133675,
+              0.06499999761581421,
+              0.03799999877810478
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10601532,
+            "vertexCount": 534,
+            "normalOffset": 10607940,
+            "indexOffset": 10614348,
+            "indexCount": 3168,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village130",
+            "color": [
+              0.02800000086426735,
+              0.12999999523162842,
+              0.06800000369548798
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10627020,
+            "vertexCount": 712,
+            "normalOffset": 10635564,
+            "indexOffset": 10644108,
+            "indexCount": 1068,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village131",
+            "color": [
+              0.18119999766349792,
+              0.48510000109672546,
+              0.0
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              0.23555999994277954,
+              0.6306300163269043,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10648380,
+            "vertexCount": 126,
+            "normalOffset": 10649892,
+            "indexOffset": 10651404,
+            "indexCount": 720,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village132",
+            "color": [
+              0.18119999766349792,
+              0.48510000109672546,
+              0.0
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              0.23555999994277954,
+              0.6306300163269043,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10654284,
+            "vertexCount": 126,
+            "normalOffset": 10655796,
+            "indexOffset": 10657308,
+            "indexCount": 720,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village133",
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "texture": "village-a30acc905d8058.webp",
+            "alphaTest": 0.4,
+            "flatShading": false,
+            "vertexOffset": 10660188,
+            "vertexCount": 4,
+            "normalOffset": 10660236,
+            "uvOffset": 10660284,
+            "indexOffset": 10660316,
+            "indexCount": 6,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village134",
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "texture": "village-0d2df8636bfb91.webp",
+            "flatShading": false,
+            "vertexOffset": 10660340,
+            "vertexCount": 4,
+            "normalOffset": 10660388,
+            "uvOffset": 10660436,
+            "indexOffset": 10660468,
+            "indexCount": 6,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village135",
+            "color": [
+              0.18119999766349792,
+              0.48510000109672546,
+              0.0
+            ],
+            "roughness": 0.41999998688697815,
+            "metalness": 0.15000000596046448,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10660492,
+            "vertexCount": 120,
+            "normalOffset": 10661932,
+            "indexOffset": 10663372,
+            "indexCount": 180,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village136",
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "roughness": 0.6399999856948853,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "texture": "village-0208264d67ca8c.webp",
+            "flatShading": false,
+            "vertexOffset": 10664092,
+            "vertexCount": 4,
+            "normalOffset": 10664140,
+            "uvOffset": 10664188,
+            "indexOffset": 10664220,
+            "indexCount": 6,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village137",
+            "color": [
+              0.23999999463558197,
+              0.10499999672174454,
+              0.041999999433755875
+            ],
+            "roughness": 0.8299999833106995,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10664244,
+            "vertexCount": 48,
+            "normalOffset": 10664820,
+            "indexOffset": 10665396,
+            "indexCount": 72,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village138",
+            "color": [
+              0.20999999344348907,
+              0.2800000011920929,
+              0.33000001311302185
+            ],
+            "roughness": 0.9700000286102295,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10665684,
+            "vertexCount": 48,
+            "normalOffset": 10666260,
+            "indexOffset": 10666836,
+            "indexCount": 72,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village139",
+            "color": [
+              0.8700000047683716,
+              0.5299999713897705,
+              0.10000000149011612
+            ],
+            "roughness": 0.4399999976158142,
+            "metalness": 0.3199999928474426,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10667124,
+            "vertexCount": 48,
+            "normalOffset": 10667700,
+            "indexOffset": 10668276,
+            "indexCount": 72,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village140",
+            "color": [
+              1.0,
+              0.6399999856948853,
+              0.2199999988079071
+            ],
+            "roughness": 0.20999999344348907,
+            "metalness": 0.0,
+            "emissive": [
+              4.800000190734863,
+              3.072000026702881,
+              1.055999994277954
+            ],
+            "flatShading": false,
+            "vertexOffset": 10668564,
+            "vertexCount": 708,
+            "normalOffset": 10677060,
+            "indexOffset": 10685556,
+            "indexCount": 4224,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village141",
+            "color": [
+              0.6200000047683716,
+              0.03500000014901161,
+              0.04100000113248825
+            ],
+            "roughness": 0.5799999833106995,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10702452,
+            "vertexCount": 48,
+            "normalOffset": 10703028,
+            "indexOffset": 10703604,
+            "indexCount": 72,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village142",
+            "color": [
+              0.23999999463558197,
+              0.10499999672174454,
+              0.041999999433755875
+            ],
+            "roughness": 0.8299999833106995,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10703892,
+            "vertexCount": 408,
+            "normalOffset": 10708788,
+            "indexOffset": 10713684,
+            "indexCount": 2304,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village143",
+            "color": [
+              0.03400000184774399,
+              0.13500000536441803,
+              0.09200000017881393
+            ],
+            "roughness": 0.9399999976158142,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 10722900,
+            "vertexCount": 4860,
+            "normalOffset": 10781220,
+            "indexOffset": 10839540,
+            "indexCount": 21600,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village144",
+            "color": [
+              0.9399999976158142,
+              0.9559999704360962,
+              0.9729999899864197
+            ],
+            "roughness": 0.8600000143051147,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "opacity": 1.0,
+            "normalTexture": "village-011cd414d8d02e.webp",
+            "flatShading": false,
+            "vertexOffset": 10925940,
+            "vertexCount": 6276,
+            "normalOffset": 11001252,
+            "uvOffset": 11076564,
+            "indexOffset": 11126772,
+            "indexCount": 30048,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village145",
+            "color": [
+              0.23999999463558197,
+              0.10499999672174454,
+              0.041999999433755875
+            ],
+            "roughness": 0.8299999833106995,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 11246964,
+            "vertexCount": 238,
+            "normalOffset": 11249820,
+            "indexOffset": 11252676,
+            "indexCount": 1344,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village146",
+            "color": [
+              0.03400000184774399,
+              0.13500000536441803,
+              0.09200000017881393
+            ],
+            "roughness": 0.9399999976158142,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 11258052,
+            "vertexCount": 2835,
+            "normalOffset": 11292072,
+            "indexOffset": 11326092,
+            "indexCount": 12600,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village147",
+            "color": [
+              0.9399999976158142,
+              0.9559999704360962,
+              0.9729999899864197
+            ],
+            "roughness": 0.8600000143051147,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "opacity": 1.0,
+            "normalTexture": "village-011cd414d8d02e.webp",
+            "flatShading": false,
+            "vertexOffset": 11376492,
+            "vertexCount": 3543,
+            "normalOffset": 11419008,
+            "uvOffset": 11461524,
+            "indexOffset": 11489868,
+            "indexCount": 16824,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village148",
+            "color": [
+              0.23999999463558197,
+              0.10499999672174454,
+              0.041999999433755875
+            ],
+            "roughness": 0.8299999833106995,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 11557164,
+            "vertexCount": 102,
+            "normalOffset": 11558388,
+            "indexOffset": 11559612,
+            "indexCount": 576,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village149",
+            "color": [
+              0.03400000184774399,
+              0.13500000536441803,
+              0.09200000017881393
+            ],
+            "roughness": 0.9399999976158142,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 11561916,
+            "vertexCount": 1215,
+            "normalOffset": 11576496,
+            "indexOffset": 11591076,
+            "indexCount": 5400,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village150",
+            "color": [
+              0.9399999976158142,
+              0.9559999704360962,
+              0.9729999899864197
+            ],
+            "roughness": 0.8600000143051147,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "opacity": 1.0,
+            "normalTexture": "village-011cd414d8d02e.webp",
+            "flatShading": false,
+            "vertexOffset": 11612676,
+            "vertexCount": 1569,
+            "normalOffset": 11631504,
+            "uvOffset": 11650332,
+            "indexOffset": 11662884,
+            "indexCount": 7512,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village151",
+            "color": [
+              0.20999999344348907,
+              0.2800000011920929,
+              0.33000001311302185
+            ],
+            "roughness": 0.9700000286102295,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 11692932,
+            "vertexCount": 1416,
+            "normalOffset": 11709924,
+            "indexOffset": 11726916,
+            "indexCount": 8448,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village152",
+            "color": [
+              0.20999999344348907,
+              0.2800000011920929,
+              0.33000001311302185
+            ],
+            "roughness": 0.9700000286102295,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 11760708,
+            "vertexCount": 708,
+            "normalOffset": 11769204,
+            "indexOffset": 11777700,
+            "indexCount": 4224,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village153",
+            "color": [
+              0.20999999344348907,
+              0.2800000011920929,
+              0.33000001311302185
+            ],
+            "roughness": 0.9700000286102295,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 11794596,
+            "vertexCount": 354,
+            "normalOffset": 11798844,
+            "indexOffset": 11803092,
+            "indexCount": 2112,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village154",
+            "color": [
+              0.1899999976158142,
+              0.054999999701976776,
+              0.02500000037252903
+            ],
+            "roughness": 0.47999998927116394,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 11811540,
+            "vertexCount": 24,
+            "normalOffset": 11811828,
+            "indexOffset": 11812116,
+            "indexCount": 36,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village155",
+            "color": [
+              0.27000001072883606,
+              0.09000000357627869,
+              0.03500000014901161
+            ],
+            "roughness": 0.47999998927116394,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 11812260,
+            "vertexCount": 48,
+            "normalOffset": 11812836,
+            "indexOffset": 11813412,
+            "indexCount": 72,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village156",
+            "color": [
+              0.7200000286102295,
+              0.4000000059604645,
+              0.07999999821186066
+            ],
+            "roughness": 0.47999998927116394,
+            "metalness": 0.699999988079071,
+            "flatShading": false,
+            "vertexOffset": 11813700,
+            "vertexCount": 24,
+            "normalOffset": 11813988,
+            "indexOffset": 11814276,
+            "indexCount": 36,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village157",
+            "color": [
+              0.013000000268220901,
+              0.11699999868869781,
+              0.06199999898672104
+            ],
+            "roughness": 0.2800000011920929,
+            "metalness": 0.10000000149011612,
+            "flatShading": false,
+            "vertexOffset": 11814420,
+            "vertexCount": 1122,
+            "normalOffset": 11827884,
+            "indexOffset": 11841348,
+            "indexCount": 2976,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village158",
+            "color": [
+              0.054999999701976776,
+              0.06499999761581421,
+              0.0729999989271164
+            ],
+            "roughness": 0.3100000023841858,
+            "metalness": 0.7200000286102295,
+            "flatShading": false,
+            "vertexOffset": 11853252,
+            "vertexCount": 10840,
+            "normalOffset": 11983332,
+            "indexOffset": 12113412,
+            "indexCount": 57084,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village159",
+            "color": [
+              0.25,
+              0.02500000037252903,
+              0.01600000075995922
+            ],
+            "roughness": 0.33000001311302185,
+            "metalness": 0.14000000059604645,
+            "flatShading": false,
+            "vertexOffset": 12341748,
+            "vertexCount": 1816,
+            "normalOffset": 12363540,
+            "indexOffset": 12385332,
+            "indexCount": 3288,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village160",
+            "color": [
+              0.49000000953674316,
+              0.01899999938905239,
+              0.02800000086426735
+            ],
+            "roughness": 0.3799999952316284,
+            "metalness": 0.0,
+            "flatShading": false,
+            "vertexOffset": 12398484,
+            "vertexCount": 48,
+            "normalOffset": 12399060,
+            "indexOffset": 12399636,
+            "indexCount": 72,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village161",
+            "color": [
+              0.23999999463558197,
+              0.30000001192092896,
+              0.3700000047683716
+            ],
+            "roughness": 0.2800000011920929,
+            "metalness": 0.7599999904632568,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 12399924,
+            "vertexCount": 528,
+            "normalOffset": 12406260,
+            "indexOffset": 12412596,
+            "indexCount": 792,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village162",
+            "color": [
+              0.28999999165534973,
+              0.12999999523162842,
+              0.05999999865889549
+            ],
+            "roughness": 0.5899999737739563,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 12415764,
+            "vertexCount": 480,
+            "normalOffset": 12421524,
+            "indexOffset": 12427284,
+            "indexCount": 720,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village163",
+            "color": [
+              0.550000011920929,
+              0.01899999938905239,
+              0.03200000151991844
+            ],
+            "roughness": 0.3400000035762787,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 12430164,
+            "vertexCount": 80,
+            "normalOffset": 12431124,
+            "indexOffset": 12432084,
+            "indexCount": 144,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village164",
+            "color": [
+              0.8799999952316284,
+              0.5099999904632568,
+              0.10999999940395355
+            ],
+            "roughness": 0.33000001311302185,
+            "metalness": 0.6499999761581421,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 12432660,
+            "vertexCount": 528,
+            "normalOffset": 12438996,
+            "indexOffset": 12445332,
+            "indexCount": 792,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village165",
+            "color": [
+              0.10000000149011612,
+              0.27000001072883606,
+              0.15000000596046448
+            ],
+            "roughness": 0.8700000047683716,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 12448500,
+            "vertexCount": 72,
+            "normalOffset": 12449364,
+            "indexOffset": 12450228,
+            "indexCount": 108,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village166",
+            "color": [
+              0.7599999904632568,
+              0.7599999904632568,
+              0.7200000286102295
+            ],
+            "roughness": 0.44999998807907104,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 12450660,
+            "vertexCount": 13349,
+            "normalOffset": 12610848,
+            "indexOffset": 12771036,
+            "indexCount": 84696,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village167",
+            "color": [
+              0.054999999701976776,
+              0.07000000029802322,
+              0.09000000357627869
+            ],
+            "roughness": 0.4699999988079071,
+            "metalness": 0.2199999988079071,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 13109820,
+            "vertexCount": 13595,
+            "normalOffset": 13272960,
+            "indexOffset": 13436100,
+            "indexCount": 89097,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village168",
+            "color": [
+              0.6399999856948853,
+              0.017999999225139618,
+              0.03200000151991844
+            ],
+            "roughness": 0.7400000095367432,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 13792488,
+            "vertexCount": 350,
+            "normalOffset": 13796688,
+            "indexOffset": 13800888,
+            "indexCount": 3339,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village169",
+            "color": [
+              0.8999999761581421,
+              0.8500000238418579,
+              0.7699999809265137
+            ],
+            "roughness": 0.9100000262260437,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 13814244,
+            "vertexCount": 62,
+            "normalOffset": 13814988,
+            "indexOffset": 13815732,
+            "indexCount": 348,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village170",
+            "color": [
+              0.8500000238418579,
+              0.47999998927116394,
+              0.05999999865889549
+            ],
+            "roughness": 0.44999998807907104,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 13817124,
+            "vertexCount": 1255,
+            "normalOffset": 13832184,
+            "indexOffset": 13847244,
+            "indexCount": 8517,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village171",
+            "color": [
+              0.5899999737739563,
+              0.2800000011920929,
+              0.07500000298023224
+            ],
+            "roughness": 0.7799999713897705,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 13881312,
+            "vertexCount": 422,
+            "normalOffset": 13886376,
+            "indexOffset": 13891440,
+            "indexCount": 2589,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village172",
+            "color": [
+              0.949999988079071,
+              0.8799999952316284,
+              0.7400000095367432
+            ],
+            "roughness": 0.9100000262260437,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 13901796,
+            "vertexCount": 276,
+            "normalOffset": 13905108,
+            "indexOffset": 13908420,
+            "indexCount": 1356,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village173",
+            "color": [
+              0.8600000143051147,
+              0.5099999904632568,
+              0.11999999731779099
+            ],
+            "roughness": 0.5799999833106995,
+            "metalness": 0.11999999731779099,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 13913844,
+            "vertexCount": 126,
+            "normalOffset": 13915356,
+            "indexOffset": 13916868,
+            "indexCount": 600,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village174",
+            "color": [
+              0.07500000298023224,
+              0.1850000023841858,
+              0.3400000035762787
+            ],
+            "roughness": 0.7799999713897705,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 13919268,
+            "vertexCount": 422,
+            "normalOffset": 13924332,
+            "indexOffset": 13929396,
+            "indexCount": 2586,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village175",
+            "color": [
+              0.8500000238418579,
+              0.47999998927116394,
+              0.05999999865889549
+            ],
+            "roughness": 0.44999998807907104,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 13939740,
+            "vertexCount": 565,
+            "instances": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -0.23999999463558197,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -0.6000000238418579,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -0.9599999785423279,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -1.3200000524520874,
+                0.0,
+                1.0
+              ],
+              [
+                0.9997624754905701,
+                -0.021794602274894714,
+                0.0,
+                0.0,
+                0.021794602274894714,
+                0.9997624754905701,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                1.0740000009536743,
+                -0.7459999918937683,
+                0.15299999713897705,
+                1.0
+              ]
+            ],
+            "normalOffset": 13946520,
+            "indexOffset": 13953300,
+            "indexCount": 3711,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village176",
+            "color": [
+              0.054999999701976776,
+              0.07000000029802322,
+              0.09000000357627869
+            ],
+            "roughness": 0.4699999988079071,
+            "metalness": 0.2199999988079071,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 13968144,
+            "vertexCount": 4843,
+            "instances": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -0.23999999463558197,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -0.6000000238418579,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -0.9599999785423279,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -1.3200000524520874,
+                0.0,
+                1.0
+              ],
+              [
+                0.9997624754905701,
+                -0.021794602274894714,
+                0.0,
+                0.0,
+                0.021794602274894714,
+                0.9997624754905701,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                1.0740000009536743,
+                -0.7459999918937683,
+                0.15299999713897705,
+                1.0
+              ]
+            ],
+            "normalOffset": 14026260,
+            "indexOffset": 14084376,
+            "indexCount": 31791,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village177",
+            "color": [
+              0.7599999904632568,
+              0.7599999904632568,
+              0.7200000286102295
+            ],
+            "roughness": 0.44999998807907104,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 14211540,
+            "vertexCount": 6285,
+            "instances": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -0.23999999463558197,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -0.6000000238418579,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -0.9599999785423279,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -1.3200000524520874,
+                0.0,
+                1.0
+              ],
+              [
+                0.9997624754905701,
+                -0.021794602274894714,
+                0.0,
+                0.0,
+                0.021794602274894714,
+                0.9997624754905701,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                1.0740000009536743,
+                -0.7459999918937683,
+                0.15299999713897705,
+                1.0
+              ]
+            ],
+            "normalOffset": 14286960,
+            "indexOffset": 14362380,
+            "indexCount": 38499,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village178",
+            "color": [
+              0.5899999737739563,
+              0.02199999988079071,
+              0.06700000166893005
+            ],
+            "roughness": 0.8100000023841858,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 14516376,
+            "vertexCount": 422,
+            "instances": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -0.23999999463558197,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -0.6000000238418579,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -0.9599999785423279,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -1.3200000524520874,
+                0.0,
+                1.0
+              ],
+              [
+                0.9997624754905701,
+                -0.021794602274894714,
+                0.0,
+                0.0,
+                0.021794602274894714,
+                0.9997624754905701,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                1.0740000009536743,
+                -0.7459999918937683,
+                0.15299999713897705,
+                1.0
+              ]
+            ],
+            "normalOffset": 14521440,
+            "indexOffset": 14526504,
+            "indexCount": 2589,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village179",
+            "color": [
+              0.949999988079071,
+              0.8799999952316284,
+              0.7400000095367432
+            ],
+            "roughness": 0.9100000262260437,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 14536860,
+            "vertexCount": 106,
+            "instances": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -0.23999999463558197,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -0.6000000238418579,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -0.9599999785423279,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -1.3200000524520874,
+                0.0,
+                1.0
+              ],
+              [
+                0.9997624754905701,
+                -0.021794602274894714,
+                0.0,
+                0.0,
+                0.021794602274894714,
+                0.9997624754905701,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                1.0740000009536743,
+                -0.7459999918937683,
+                0.15299999713897705,
+                1.0
+              ]
+            ],
+            "normalOffset": 14538132,
+            "indexOffset": 14539404,
+            "indexCount": 492,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village180",
+            "color": [
+              0.8600000143051147,
+              0.5099999904632568,
+              0.11999999731779099
+            ],
+            "roughness": 0.5799999833106995,
+            "metalness": 0.11999999731779099,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 14541372,
+            "vertexCount": 20,
+            "instances": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -0.23999999463558197,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -0.6000000238418579,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -0.9599999785423279,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.6799999475479126,
+                -1.3200000524520874,
+                0.0,
+                1.0
+              ],
+              [
+                0.9997624754905701,
+                -0.021794602274894714,
+                0.0,
+                0.0,
+                0.021794602274894714,
+                0.9997624754905701,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                1.0740000009536743,
+                -0.7459999918937683,
+                0.15299999713897705,
+                1.0
+              ]
+            ],
+            "normalOffset": 14541612,
+            "indexOffset": 14541852,
+            "indexCount": 108,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village181",
+            "color": [
+              0.8500000238418579,
+              0.47999998927116394,
+              0.05999999865889549
+            ],
+            "roughness": 0.44999998807907104,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 14542284,
+            "vertexCount": 565,
+            "instances": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -0.23999999463558197,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -0.6000000238418579,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -0.9599999785423279,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -1.3200000524520874,
+                0.0,
+                1.0
+              ],
+              [
+                0.9997624754905701,
+                -0.021794602274894714,
+                0.0,
+                0.0,
+                0.021794602274894714,
+                0.9997624754905701,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                1.2400000095367432,
+                -0.75,
+                0.15299999713897705,
+                1.0
+              ]
+            ],
+            "normalOffset": 14549064,
+            "indexOffset": 14555844,
+            "indexCount": 3711,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village182",
+            "color": [
+              0.054999999701976776,
+              0.07000000029802322,
+              0.09000000357627869
+            ],
+            "roughness": 0.4699999988079071,
+            "metalness": 0.2199999988079071,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 14570688,
+            "vertexCount": 4843,
+            "instances": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -0.23999999463558197,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -0.6000000238418579,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -0.9599999785423279,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -1.3200000524520874,
+                0.0,
+                1.0
+              ],
+              [
+                0.9997624754905701,
+                -0.021794602274894714,
+                0.0,
+                0.0,
+                0.021794602274894714,
+                0.9997624754905701,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                1.2400000095367432,
+                -0.75,
+                0.15299999713897705,
+                1.0
+              ]
+            ],
+            "normalOffset": 14628804,
+            "indexOffset": 14686920,
+            "indexCount": 31791,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village183",
+            "color": [
+              0.7599999904632568,
+              0.7599999904632568,
+              0.7200000286102295
+            ],
+            "roughness": 0.44999998807907104,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 14814084,
+            "vertexCount": 6285,
+            "instances": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -0.23999999463558197,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -0.6000000238418579,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -0.9599999785423279,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -1.3200000524520874,
+                0.0,
+                1.0
+              ],
+              [
+                0.9997624754905701,
+                -0.021794602274894714,
+                0.0,
+                0.0,
+                0.021794602274894714,
+                0.9997624754905701,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                1.2400000095367432,
+                -0.75,
+                0.15299999713897705,
+                1.0
+              ]
+            ],
+            "normalOffset": 14889504,
+            "indexOffset": 14964924,
+            "indexCount": 38499,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village184",
+            "color": [
+              0.017999999225139618,
+              0.3199999928474426,
+              0.11800000071525574
+            ],
+            "roughness": 0.8100000023841858,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 15118920,
+            "vertexCount": 422,
+            "instances": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -0.23999999463558197,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -0.6000000238418579,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -0.9599999785423279,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -1.3200000524520874,
+                0.0,
+                1.0
+              ],
+              [
+                0.9997624754905701,
+                -0.021794602274894714,
+                0.0,
+                0.0,
+                0.021794602274894714,
+                0.9997624754905701,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                1.2400000095367432,
+                -0.75,
+                0.15299999713897705,
+                1.0
+              ]
+            ],
+            "normalOffset": 15123984,
+            "indexOffset": 15129048,
+            "indexCount": 2586,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village185",
+            "color": [
+              0.8600000143051147,
+              0.5099999904632568,
+              0.11999999731779099
+            ],
+            "roughness": 0.5799999833106995,
+            "metalness": 0.11999999731779099,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 15139392,
+            "vertexCount": 106,
+            "instances": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -0.23999999463558197,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -0.6000000238418579,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -0.9599999785423279,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -1.3200000524520874,
+                0.0,
+                1.0
+              ],
+              [
+                0.9997624754905701,
+                -0.021794602274894714,
+                0.0,
+                0.0,
+                0.021794602274894714,
+                0.9997624754905701,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                1.2400000095367432,
+                -0.75,
+                0.15299999713897705,
+                1.0
+              ]
+            ],
+            "normalOffset": 15140664,
+            "indexOffset": 15141936,
+            "indexCount": 492,
+            "indexType": "uint32"
+          },
+          {
+            "body": -1,
+            "environment": true,
+            "name": "Village186",
+            "color": [
+              0.949999988079071,
+              0.8799999952316284,
+              0.7400000095367432
+            ],
+            "roughness": 0.9100000262260437,
+            "metalness": 0.0,
+            "emissive": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flatShading": false,
+            "vertexOffset": 15143904,
+            "vertexCount": 170,
+            "instances": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -0.23999999463558197,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -0.6000000238418579,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -0.9599999785423279,
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                -1.2799999713897705,
+                -1.3200000524520874,
+                0.0,
+                1.0
+              ],
+              [
+                0.9997624754905701,
+                -0.021794602274894714,
+                0.0,
+                0.0,
+                0.021794602274894714,
+                0.9997624754905701,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                1.2400000095367432,
+                -0.75,
+                0.15299999713897705,
+                1.0
+              ]
+            ],
+            "normalOffset": 15145944,
+            "indexOffset": 15147984,
+            "indexCount": 864,
+            "indexType": "uint32"
+          }
+        ],
+        "bounds": [
+          [
+            -11.999999046325684,
+            -13.100000381469727,
+            -0.20000000298023224
+          ],
+          [
+            11.999999046325684,
+            11.999999046325684,
+            6.458010196685791
+          ]
+        ]
+      }
+    ],
+    "rootBody": 0,
+    "jointNames": [
+      "left_hip_yaw",
+      "left_hip_roll",
+      "left_hip_pitch",
+      "left_knee",
+      "left_ankle",
+      "neck_pitch",
+      "head_pitch",
+      "head_yaw",
+      "head_roll",
+      "right_hip_yaw",
+      "right_hip_roll",
+      "right_hip_pitch",
+      "right_knee",
+      "right_ankle"
+    ],
+    "decimation": 1,
+    "cameraRadius": 1.32,
+    "cameraHeight": 0.13,
+    "scene": "christmas",
+    "christmasFixtures": 152,
+    "turnForwardSpeed": 0.0,
+    "warehouse": null,
+    "velocityScale": [
+      0.4,
+      0.3,
+      1.0
+    ],
+    "pushMaxForce": 2.0,
+    "maxStepsPerFrame": 32,
+    "physicsDt": 0.005,
+    "physicsDecimation": 4,
+    "actuator": "native BAM",
+    "contacts": "MuJoCo Warp",
+    "cameraAzimuth": 1.13,
+    "source": {
+      "isaacLabRevision": "c47ef303990cfc117a9e0053a1a5e6864b46a513",
+      "policy": "https://huggingface.co/pollen-robotics/microduck-policies/resolve/v5/velstand.onnx",
+      "fixturesSha256": "c9c7205d3e2cd7c026abb908ac06344e9698fb1316cb86cf6ed38d4847ae6875",
+      "asset": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/Robots/PollenRobotics/MicroDuck/microduck_allcollisions.usd",
+      "assetSha256": "e29fad565239d748086b96ba87441fb13071932ab9445d8f38dca1c176c6760c",
+      "versions": {
+        "newton": "1.7.0.dev0",
+        "warp-lang": "1.17.0",
+        "mujoco-warp": "3.14.0",
+        "isaaclab-web": "0.1.0"
+      }
+    },
+    "cameraElevation": 0.37
+  }
+}

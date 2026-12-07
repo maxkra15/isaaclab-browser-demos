@@ -1,0 +1,125 @@
+/* Copyright (c) 2026, The Isaac Lab Project Developers (https://github.com/isaac-sim/IsaacLab/blob/main/CONTRIBUTORS.md).
+ * All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+@import url("./browser-demo-base.css");
+
+.browser-demo-boundary-note { display: block; margin-top: .5rem; color: var(--demo-muted); font-size: .72rem; }
+.browser-demo-assembly-progress { position: absolute; top: 14px; right: 14px; padding: .5rem .7rem; border: 1px solid var(--demo-overlay-border); border-radius: 9px; background: var(--demo-overlay); color: var(--demo-overlay-text); font-size: .72rem; font-weight: 500; font-variant-numeric: tabular-nums; backdrop-filter: blur(12px); pointer-events: none; }
+.browser-demo-assembly-progress[data-complete="true"] { color: var(--demo-accent); }
+.browser-demo-alphanist .browser-demo-viewer-hint { max-width: calc(100% - 156px); }
+
+/* Arm controls stay inside the viewport; parameter settings use the common panel. */
+.browser-demo-franka-mode { position: absolute; top: 14px; left: 14px; z-index: 2; display: flex; gap: 3px; padding: 4px; border: 1px solid var(--demo-overlay-border); border-radius: 11px; background: var(--demo-overlay); box-shadow: 0 2px 10px #182e3510; backdrop-filter: blur(12px); }
+.browser-demo-franka-mode button { min-width: 72px; min-height: 40px; padding: .45rem .8rem; border: 0; border-radius: 7px; background: transparent; color: var(--demo-overlay-muted); font-size: .77rem; }
+.browser-demo-franka-mode button[aria-pressed="true"] { background: var(--demo-highlight); color: var(--demo-accent); font-weight: 600; box-shadow: 0 1px 3px #15273115; }
+.browser-demo-franka-help { position: absolute; top: 76px; left: 14px; max-width: calc(100% - 28px); color: #40565e; font-size: .68rem; text-shadow: 0 1px 3px #fff; pointer-events: none; }
+.browser-demo .browser-demo-franka-grip { position: absolute; right: 12px; bottom: 12px; min-height: 44px; padding: .5rem .8rem; border: 1px solid var(--demo-overlay-border); border-radius: 9px; background: var(--demo-overlay); color: var(--demo-overlay-text); font-size: .76rem; backdrop-filter: blur(12px); }
+.browser-demo-franka-shortcut { margin-left: .6rem; padding: .1rem .3rem; border: 1px solid #24495725; border-radius: 4px; font: inherit; font-size: .7rem; }
+.browser-demo-franka-pad { display: none; }
+.browser-demo-franka-settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); align-items: start; gap: .6rem 1.25rem; width: 100%; }
+.browser-demo-franka-settings > strong { grid-column: 1 / -1; color: var(--demo-muted); font-size: .74rem; font-weight: 550; }
+.browser-demo-franka-material { width: 100%; padding-top: .3rem; border-top: 1px solid var(--demo-border); font-size: .8rem; }
+.browser-demo-franka-material summary { display: flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--demo-muted); cursor: pointer; list-style: none; }
+.browser-demo-franka-material summary::before { content: '›'; color: var(--demo-muted); font-size: 1.1rem; }
+.browser-demo-franka-material[open] summary::before { transform: rotate(90deg); }
+.browser-demo-franka-material > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: .6rem 1.25rem; padding-top: .3rem; }
+
+/* Pulley scenes use a responsive side panel without adding nested control cards. */
+.browser-demo-pulley { display: grid; grid-template-columns: minmax(0, 1fr) 300px; }
+.browser-demo-pulley > .browser-demo-head { grid-column: 1 / -1; }
+.browser-demo-pulley > .browser-demo-stage { grid-column: 1; grid-row: 2; }
+.browser-demo-pulley-viewport { background: #e9eff0; }
+.browser-demo-pulley .browser-demo-pulley-viewport > canvas { height: clamp(400px, 52vh, 620px); min-height: 0; }
+.is-viewing .browser-demo-pulley .browser-demo-pulley-viewport > canvas { height: clamp(360px, calc(100dvh - 330px), 700px); }
+.embedded .browser-demo-pulley .browser-demo-pulley-viewport > canvas { height: clamp(360px, 62vw, 600px); }
+.browser-demo-pulley > .browser-demo-controls { grid-column: 2; grid-row: 2; display: flex; flex-direction: column; align-items: stretch; gap: 1rem; padding: 1.25rem; border-top: 0; border-left: 1px solid var(--demo-border); }
+.is-viewing .browser-demo-pulley > .browser-demo-controls { max-height: clamp(360px, calc(100dvh - 330px), 700px); }
+.browser-demo-pulley-motion, .browser-demo-pulley-setup { display: grid; gap: .5rem; }
+.browser-demo-pulley-motion { padding-bottom: .8rem; border-bottom: 1px solid var(--demo-border); }
+.browser-demo-pulley-section-title { color: var(--demo-text); font-size: .79rem; font-weight: 600; letter-spacing: -.01em; }
+.browser-demo-pulley .browser-demo-slider { flex: none; font-size: .76rem; }
+.browser-demo-pulley .browser-demo-pulley-pull-slider output { color: var(--demo-accent); font-size: .8rem; font-weight: 600; }
+.browser-demo-pulley-pull-slider input::-webkit-slider-runnable-track { background: linear-gradient(to right, #76b900 var(--range-fill, 0%), var(--demo-track) var(--range-fill, 0%)); }
+.browser-demo-pulley-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.browser-demo-pulley-actions button { min-height: 44px; font-weight: 600; }
+.browser-demo-pulley-actions button:first-child { border-color: #76b900; background: #76b900; color: #17210b; }
+.browser-demo-pulley-actions button:first-child:hover:not(:disabled) { border-color: #6ca700; background: #6ca700; }
+.browser-demo-pulley-pause-hint, .browser-demo-pulley-model-description { margin: 0; color: var(--demo-muted); font-size: .73rem; line-height: 1.5; }
+.browser-demo-pulley-about, .browser-demo-tendon-advanced { color: var(--demo-muted); font-size: .75rem; }
+.browser-demo-pulley-about summary, .browser-demo-tendon-advanced summary { min-height: 44px; line-height: 44px; cursor: pointer; }
+.browser-demo-pulley-about .browser-demo-boundary-note { margin-top: .3rem; font-size: .72rem; }
+.browser-demo-pulley-heading { position: absolute; top: 16px; left: 16px; display: grid; gap: 3px; padding: .75rem .9rem; border: 1px solid var(--demo-overlay-border); border-radius: 10px; background: var(--demo-overlay); box-shadow: 0 2px 10px #182e3510; backdrop-filter: blur(12px); pointer-events: none; }
+.browser-demo-pulley-heading small { color: var(--demo-overlay-muted); font-size: .6rem; font-weight: 650; letter-spacing: .1em; }
+.browser-demo-pulley-heading strong { color: var(--demo-overlay-text); font-size: 1.8rem; font-weight: 600; letter-spacing: -.04em; line-height: 1.2; }
+.browser-demo-pulley-heading span { color: var(--demo-overlay-muted); font-size: .7rem; }
+.browser-demo-pulley-configurations { display: flex; flex-wrap: wrap; gap: .35rem; width: 100%; }
+.browser-demo-pulley-configurations button { flex: 1; min-width: 0; min-height: 44px; padding: .4rem .25rem; font-size: .72rem; }
+.browser-demo-pulley-models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 4px; border: 1px solid var(--demo-border); border-radius: 9px; background: var(--demo-panel); }
+.browser-demo-pulley-models button { min-width: 0; padding: .4rem .2rem; border: 1px solid transparent; background: transparent; font-size: .71rem; line-height: 1.35; }
+.browser-demo-pulley-models button[aria-pressed="true"] { border-color: var(--demo-border); background: var(--demo-surface); color: var(--demo-accent); box-shadow: 0 1px 3px #15273110; }
+.browser-demo-tendon-settings { width: 100%; padding-top: .8rem; border-top: 1px solid var(--demo-border); }
+.browser-demo-tendon-heading { display: flex; align-items: center; justify-content: space-between; gap: .6rem; color: var(--demo-text); font-size: .78rem; }
+.browser-demo-tendon-heading > span { padding: .15rem .4rem; border-radius: 4px; background: var(--demo-panel); color: var(--demo-muted); font-size: .66rem; }
+.browser-demo-tendon-presets { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0; }
+.browser-demo-tendon-presets button { flex: 1; min-height: 44px; padding: .35rem .25rem; font-size: .71rem; }
+.browser-demo-tendon-sliders { display: grid; gap: .8rem; }
+.browser-demo-tendon-sliders .browser-demo-slider { font-size: .74rem; }
+.browser-demo-tendon-settings > small { display: block; margin: .3rem 0; color: var(--demo-muted); font-size: .72rem; line-height: 1.5; }
+.browser-demo-pulley-plot { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: .4rem 1.25rem; padding: .65rem .85rem; border-top: 1px solid var(--demo-border); background: var(--demo-panel); pointer-events: none; }
+.browser-demo-pulley-plot-heading { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.browser-demo-pulley-plot-heading strong { font-size: .77rem; }
+.browser-demo-pulley-plot-heading small { color: var(--demo-muted); font-size: .7rem; }
+.browser-demo-pulley-legend { display: grid; align-content: center; gap: .6rem; }
+.browser-demo-pulley-legend > div { display: grid; gap: .1rem; }
+.browser-demo-pulley-legend span { color: var(--demo-muted); font-size: .72rem; }
+.browser-demo-pulley-legend span::before { content: ''; display: inline-block; width: .65rem; height: 3px; margin-right: .35rem; vertical-align: middle; }
+.browser-demo-pulley-ideal span::before { background: #609000; }
+.browser-demo-pulley-measured span::before { background: #168bb1; }
+.browser-demo-pulley-legend output { font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.browser-demo-pulley-measured output { color: #167a9c; font-size: 1.55rem; letter-spacing: -.03em; }
+.browser-demo .browser-demo-pulley-plot canvas { grid-column: 2; grid-row: 2; width: 100%; height: 105px; min-height: 0; cursor: default; touch-action: auto; }
+.browser-demo-pulley-label { position: absolute; transform: translate(-50%, -50%); padding: .25rem .5rem; border: 1px solid var(--demo-overlay-border); border-radius: 6px; background: var(--demo-overlay); color: var(--demo-overlay-text); font-size: .65rem; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+.browser-demo-pulley-viewport > canvas.browser-demo-pushing ~ .browser-demo-pulley-pull,
+.browser-demo-pulley-viewport > canvas.browser-demo-handle-hover ~ .browser-demo-pulley-pull { border-color: #76b900; background: #e9f3dc; color: #355600; }
+.browser-demo-pulley-viewport > canvas.browser-demo-handle-hover { cursor: grab; }
+.browser-demo-pulley-hint { position: absolute; top: 14px; right: 14px; max-width: calc(100% - 190px); color: #425f6d; font-size: .67rem; text-align: right; text-shadow: 0 1px 3px #fff; pointer-events: none; }
+.browser-demo-pulley-note { display: block; width: 100%; margin-top: .3rem; color: var(--demo-muted); font-size: .73rem; line-height: 1.5; }
+
+@media (max-width: 999px) {
+  .browser-demo-pulley { grid-template-columns: minmax(0, 1fr); }
+  .browser-demo-pulley > .browser-demo-controls { grid-column: 1; grid-row: 3; display: grid; grid-template-columns: 1fr 1fr; align-items: start; border-top: 1px solid var(--demo-border); border-left: 0; }
+  .browser-demo-pulley .browser-demo-pulley-viewport > canvas { height: 460px; min-height: 0; }
+  .is-viewing .browser-demo-pulley > .browser-demo-controls { max-height: none; overflow: visible; }
+  .browser-demo-pulley-plot { grid-row: 4; }
+  .browser-demo-pulley-about, .browser-demo-tendon-settings { grid-column: 1 / -1; }
+}
+@media (max-width: 650px) {
+  .browser-demo-pulley .browser-demo-pulley-viewport > canvas { height: 390px; min-height: 0; }
+  .embedded .browser-demo-pulley .browser-demo-pulley-viewport > canvas { height: clamp(320px, 84vw, 420px); }
+  .browser-demo-pulley > .browser-demo-controls { display: flex; align-items: stretch; gap: .8rem; padding: .9rem; }
+  .browser-demo-pulley-heading { top: 12px; left: 12px; padding: .5rem .65rem; }
+  .browser-demo-pulley-heading strong { font-size: 1.45rem; }
+  .browser-demo-pulley-heading span { display: none; }
+  .browser-demo-pulley-plot { grid-template-columns: minmax(0, 1fr); }
+  .browser-demo-pulley-legend { grid-template-columns: 1fr 1fr; }
+  .browser-demo .browser-demo-pulley-plot canvas { grid-column: 1; grid-row: 3; height: 115px; }
+  .browser-demo-pulley-plot-heading small { font-size: .65rem; }
+  .browser-demo-pulley-hint { max-width: 150px; font-size: .63rem; }
+}
+@media (max-width: 600px) {
+  [data-control-mode="manual"] .browser-demo-franka-help { display: none; }
+  .browser-demo-franka-pad { position: absolute; bottom: 12px; left: 12px; display: grid; grid-template-columns: repeat(4, 44px); gap: 4px; }
+  .browser-demo-franka-pad button { min-width: 44px; min-height: 44px; padding: 0; border: 1px solid var(--demo-overlay-border); border-radius: 8px; background: var(--demo-overlay); color: var(--demo-overlay-text); font-size: .8rem; touch-action: none; }
+  .browser-demo-franka-mode button { min-height: 44px; }
+  .browser-demo-franka-shortcut { display: none; }
+  .browser-demo-franka-pad [data-key="KeyA"] { grid-area: 2 / 1; }
+  .browser-demo-franka-pad [data-key="KeyW"] { grid-area: 1 / 2; }
+  .browser-demo-franka-pad [data-key="KeyD"] { grid-area: 2 / 3; }
+  .browser-demo-franka-pad [data-key="KeyS"] { grid-area: 2 / 2; }
+  .browser-demo-franka-pad [data-key="KeyR"] { grid-area: 1 / 4; }
+  .browser-demo-franka-pad [data-key="KeyF"] { grid-area: 2 / 4; }
+}
+@media (max-width: 370px) { .browser-demo .browser-demo-franka-grip { bottom: 116px; } }
