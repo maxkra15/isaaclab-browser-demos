@@ -310,7 +310,7 @@
       "physics": [
         "rigid"
       ],
-      "wasm": "https://isaac-sim.github.io/IsaacLab-Web-Demos/demos/microduck/manifest.json"
+      "wasm": "../../lab/demos/microduck/manifest.json"
     },
     {
       "id": "dominoes",

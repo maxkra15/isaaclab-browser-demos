@@ -457,6 +457,7 @@ export class RobotViewer {
     this.key.position.set(pose[root] + 3, 5, -pose[root + 1] + 4);
     this.key.target.position.set(pose[root] + (this.workbench ? 0.45 : 0), 0, -pose[root + 1]);
     this.key.target.updateMatrixWorld();
+    this.updateHeading?.(pose, root, this.orbit);
     this.orbit.update(this.target);
     this.bodyDrag?.render();
     this.atmosphere?.update(this.target, this.camera);

@@ -25,11 +25,26 @@ Search or filter the gallery, and choose a light or dark theme. Only the selecte
 simulation loads. Playback and scene controls stay in the viewer; MPM material
 sliders apply during simulation. Use **All demos** to return to the gallery.
 
-In **MicroDuck Christmas Village**, click the scene and follow the boardwalk.
-Use W/S to walk, A/D to sidestep, Q/E to turn, F by the chalet door and R to
-restart. The duck and the hinged door share a WebAssembly contact solver.
-The scenery uses 373 static collision shapes. Snowfall is visual. The viewer
-uses WebGPU when available with a WebGL 2 fallback.
+In **MicroDuck Christmas Village**, follow the boardwalk and use F near the
+chalet door. Both the village and warehouse run Pollen Robotics' pretrained
+walking, recovery, sitting and trick policies with WebAssembly physics.
+The village has 373 static collision shapes and a hinged door. Snowfall is visual.
+
+Click the scene before using the keyboard. On touchscreens use the sticks,
+the **Sit** button and the **Moves** menu.
+
+| Keys | Action |
+| --- | --- |
+| W / S, A / D | Walk forward or backward, sidestep left or right |
+| Q / E or left / right arrows | Turn |
+| Shift | Move faster |
+| X | Sit or stand |
+| 1 / 2, 3, 4 | Kick left or right, roll, reach down |
+| I / K, J / L, U / O, N / M | Tilt, turn or roll the head and move the neck |
+| T / G, V / B | Lean while standing |
+| C | Toggle the follow camera. Drag to orbit. |
+| F | Open or close the chalet door |
+| R, Space | Restart or pause |
 
 Snowball impact uses 2,176 particles and Newton's implicit MPM solver on CPU.
 Snow, packed snow, clay and sand presets are qualitative material references.

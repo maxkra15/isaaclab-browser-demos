@@ -11,9 +11,31 @@
 .browser-demo-assembly-progress[data-complete="true"] { color: var(--demo-accent); }
 .browser-demo-alphanist .browser-demo-viewer-hint { max-width: calc(100% - 156px); }
 
-.browser-demo-scene-christmas .browser-demo-viewer-hint {
-  color: var(--demo-overlay-text); background: var(--demo-overlay); padding: .45rem .7rem;
-  border-radius: .5rem; text-shadow: none;
+.duck-actions {
+  position: absolute; display: flex; gap: 6px; align-items: center; top: 14px; left: 14px;
+  color: var(--demo-overlay-text); font-size: .77rem; z-index: 2;
+}
+.browser-demo .duck-actions button, .duck-actions summary, .duck-actions details div,
+.duck-actions span:not(:empty),
+.browser-demo .browser-demo-viewer-hint:has(~ .duck-actions) {
+  background: var(--demo-overlay); border: 1px solid var(--demo-overlay-border); border-radius: 9px;
+  color: var(--demo-overlay-text); text-shadow: none; backdrop-filter: blur(10px);
+}
+.duck-actions summary, .duck-actions span:not(:empty) { min-height: 44px; padding: 0 12px; line-height: 42px; }
+.duck-actions summary { cursor: pointer; }
+.duck-actions details div {
+  display: grid; position: absolute; top: calc(100% + 5px); left: 0; width: min(252px, 90vw);
+  padding: 6px; grid-template-columns: 1fr 1fr; gap: 5px;
+}
+.browser-demo .duck-actions details button { padding: 4px; font-size: .75rem; }
+.duck-actions small { color: inherit; padding: 4px; grid-column: 1 / -1; white-space: pre-line; line-height: 1.45; font-size: .74rem; }
+.browser-demo .duck-actions button:hover:enabled, .duck-actions summary:hover { border-color: #76b900; }
+.browser-demo .duck-actions button[aria-pressed="true"] { background: #76b900; color: #17210b; }
+.browser-demo .browser-demo-viewer-hint:has(~ .duck-actions) {
+  top: 14px; left: 50%; transform: translateX(-50%); padding: .5rem .75rem; white-space: nowrap;
+}
+@media (max-width: 980px) {
+  .browser-demo .browser-demo-viewer-hint:has(~ .duck-actions) { display: none; }
 }
 .browser-demo button.browser-demo-chalet-door {
   position: absolute; top: 14px; right: 14px; border-color: var(--demo-overlay-border);

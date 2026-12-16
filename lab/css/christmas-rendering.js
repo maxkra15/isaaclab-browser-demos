@@ -185,7 +185,7 @@ export class ChristmasAtmosphere {
     const dy = y - door.center[1];
     const nearby = Math.hypot(dx, dy) < 0.95;
     const home = Math.hypot(x - this.hearth.position.x, y + this.hearth.position.z) < 0.88;
-    const hint = home ? 'Home by the fire! · R for another walk' : this.controls;
+    const hint = home ? 'Home by the fire! · X sit / stand · R restart' : this.controls;
     if (this.hint.textContent !== hint) this.hint.textContent = hint;
     if (button.hidden === nearby) button.hidden = !nearby;
     if (!nearby) return;

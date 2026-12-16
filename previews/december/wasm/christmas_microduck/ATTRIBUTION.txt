@@ -15,10 +15,11 @@ converted for Three.js and the parked figures wear procedurally modeled outfits.
 See visuals.LICENSE.txt (Apache-2.0).
 https://github.com/pollen-robotics/microduck_rl
 
-The active MicroDuck runs Pollen Robotics' velstand actor from the public v5
-policy revision. Its dense weights are packed for browser inference.
+The active MicroDuck uses Pollen Robotics' velstand, alpha_sitstand,
+ball_kick_left, ball_kick_right, roulade and alpha_ground_pick policies.
+The browser weights fold ONNX input normalization into the first dense layer.
 See policy.LICENSE.txt (Apache-2.0).
-https://huggingface.co/pollen-robotics/microduck-policies/tree/v5
+https://huggingface.co/pollen-robotics/microduck-policies/tree/665ae4eb20bfe13bca1ef4ea6d4bb6b4a096e448
 
 The static sleigh rider uses Unitree G1 mesh geometry from the Isaac Lab asset
 library. The pose, mesh simplification, materials, and outfit are authored for

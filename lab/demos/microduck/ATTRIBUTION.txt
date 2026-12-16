@@ -43,4 +43,10 @@ Modifications: Factory subset, visual mesh reduction, instancing, base-color mat
 512-pixel textures, convex fixture collisions, four containment walls, and 12 free floor props.
 The source is static; free props use nominal 250 kg/m³ density and calculated mass/inertia.
 Planar collision panels receive 5 mm thickness. Shelf loads, fixtures, and 30 other floor props remain fixed.
-The original captured robot, policy weights, and CAD surfaces are retained.
+The original captured robot and CAD surfaces are retained.
+
+The active MicroDuck uses Pollen Robotics' velstand, alpha_sitstand,
+ball_kick_left, ball_kick_right, roulade and alpha_ground_pick policies.
+The browser weights fold ONNX input normalization into the first dense layer.
+See policy.LICENSE.txt (Apache-2.0).
+https://huggingface.co/pollen-robotics/microduck-policies/tree/665ae4eb20bfe13bca1ef4ea6d4bb6b4a096e448

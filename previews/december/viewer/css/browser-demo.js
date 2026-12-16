@@ -158,7 +158,9 @@ class IsaacLabBrowserDemo extends HTMLElement {
         const description = this.demo.policy;
         const policy = description?.format === 'onnx'
           ? await import('../policy.js').then(({ Policy }) => Policy.load(description, simulation.url, simulation))
-          : description ? await DensePolicy.load(simulation.url, description) : null;
+          : this.demo.policyType === 'microduck'
+            ? await import('./microduck-control.js').then(({ MicroDuckControl }) => MicroDuckControl.load(simulation, DensePolicy))
+            : description ? await DensePolicy.load(simulation.url, description) : null;
         if (this.generation !== generation) {
           await policy?.dispose?.();
           return;
@@ -955,9 +957,7 @@ class IsaacLabBrowserDemo extends HTMLElement {
     this.classList.add('locomotion');
     const hint = document.createElement('small');
     hint.className = 'browser-demo-viewer-hint';
-    hint.textContent = this.demo.scene === 'christmas'
-      ? 'W/S walk · A/D strafe · Q/E turn · F door · R restart · Drag to orbit'
-      : this.demo.pushMaxForce
+    hint.textContent = this.demo.pushMaxForce
       ? 'Drag robot to push · Drag scene to rotate'
       : 'Drag scene to rotate · Scroll to zoom';
     this.viewport.append(hint);
@@ -987,15 +987,20 @@ class IsaacLabBrowserDemo extends HTMLElement {
         this.command[2] = requested[2];
         const scale = this.demo.velocityScale || (this.demo.policyType === 'wbc_agile_g1'
           ? [this.command[0] >= 0 ? 0.8 : 0.6, 0.5, 1] : [1, 1, 1]);
-        linear?.show(-this.command[1] / scale[1], -this.command[0] / scale[0]);
-        if (travelReadout) travelReadout.value = assist ? `${assist.toFixed(2)} m/s · assist`
+        const radius = Math.max(1, Math.hypot(this.command[1] / scale[1], this.command[0] / scale[0]));
+        linear?.show(-this.command[1] / scale[1] / radius, -this.command[0] / scale[0] / radius);
+        if (travelReadout && this.demo.policyType === 'microduck') {
+          const effort = Math.max(Math.abs(requested[0] / scale[0]), Math.abs(requested[1] / scale[1]));
+          travelReadout.value = effort ? Math.round(100 * effort) + '% input' : 'Edge locks · pull back';
+        } else if (travelReadout) travelReadout.value = assist ? `${assist.toFixed(2)} m/s · assist`
           : requested[0] || requested[1] ? `${Math.hypot(requested[0], requested[1]).toFixed(2)} m/s` : 'Edge locks · pull back';
       };
       linear = this.addStick(controls, 'Move', 'Forward / back · left / right', true,
         (x, y, readout) => {
           const scale = this.demo.velocityScale || (this.demo.policyType === 'wbc_agile_g1' ? [y < 0 ? 0.8 : 0.6, 0.5, 1] : [1, 1, 1]);
           requested[0] = -y * scale[0];
-          requested[1] = -x * scale[1];
+          requested[1] = this.demo.policyType === 'microduck'
+            ? this.policy.lateralCommand(-x) : -x * scale[1];
           travelReadout = readout;
           updateCommand();
         });
@@ -1008,40 +1013,16 @@ class IsaacLabBrowserDemo extends HTMLElement {
       this.resetSticks = () => { linear.reset(); yaw.reset(); };
       this.setVelocityCommand = ([x, y, turn]) => {
         const scale = this.demo.velocityScale || [1, 1, 1];
-        linear.move(-y / scale[1], -x / scale[0]);
+        // A keyboard diagonal is two independent commands. Only the drawn knob
+        // should be clipped to the stick's circle.
+        requested[0] = x;
+        requested[1] = y;
         yaw.move(-turn / scale[2], 0);
       };
     }
     this.viewport.append(controls);
-    const keys = new Set();
-    this.releaseControls = () => { keys.clear(); this.resetSticks(); };
-    if (this.demo.scene === 'christmas') {
-      this.viewer.atmosphere.addDoorControl(this.viewport, this.canvas, hint);
-      const walkingKeys = new Set(['KeyW', 'KeyS', 'KeyA', 'KeyD', 'KeyQ', 'KeyE']);
-      const update = (event) => {
-        if (event.ctrlKey || event.metaKey || event.altKey) return;
-        if (event.code === 'KeyR' && event.type === 'keydown' && !event.repeat) {
-          event.preventDefault();
-          this.releaseControls();
-          this.resetSimulation();
-          return;
-        }
-        if (!walkingKeys.has(event.code) || event.repeat) return;
-        event.preventDefault();
-        if (event.type === 'keydown') keys.add(event.code);
-        else keys.delete(event.code);
-        const axis = (positive, negative) => Number(keys.has(positive)) - Number(keys.has(negative));
-        this.setVelocityCommand([
-          0.30 * axis('KeyW', 'KeyS'),
-          0.22 * axis('KeyA', 'KeyD'),
-          0.65 * axis('KeyQ', 'KeyE'),
-        ]);
-      };
-      this.canvas.addEventListener('pointerdown', () => this.canvas.focus({ preventScroll: true }), { capture: true });
-      this.canvas.addEventListener('keydown', update);
-      this.canvas.addEventListener('keyup', update);
-      this.canvas.addEventListener('blur', () => { if (keys.size) this.releaseControls(); });
-    }
+    this.releaseControls = this.demo.policyType === 'microduck'
+      ? this.policy.connect(this, hint) : () => this.resetSticks();
     this.canvas.tabIndex = 0;
     this.viewport.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
