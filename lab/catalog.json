@@ -1,6 +1,16 @@
 {
   "demos": [
     {
+      "id": "christmas_microduck",
+      "title": "MicroDuck Christmas Village",
+      "group": "Policy control",
+      "description": "Guide a MicroDuck past the sleighs, open the chalet door and warm up by the fire.",
+      "activity": "policy",
+      "physics": [
+        "rigid"
+      ]
+    },
+    {
       "id": "alphanist",
       "title": "AlphaNIST simple insertions",
       "group": "Manipulation",

@@ -4,7 +4,7 @@
       "id": "christmas_microduck",
       "title": "MicroDuck Christmas Village",
       "group": "Policy control",
-      "description": "Take a policy-controlled MicroDuck for a walk past the chalet, sleighs, and snowy railway.",
+      "description": "Guide a MicroDuck past the sleighs, open the chalet door and warm up by the fire.",
       "activity": "policy",
       "physics": [
         "rigid"

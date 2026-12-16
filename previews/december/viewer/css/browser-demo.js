@@ -956,7 +956,7 @@ class IsaacLabBrowserDemo extends HTMLElement {
     const hint = document.createElement('small');
     hint.className = 'browser-demo-viewer-hint';
     hint.textContent = this.demo.scene === 'christmas'
-      ? 'W/S walk · A/D strafe · Q/E turn · Drag to orbit'
+      ? 'W/S walk · A/D strafe · Q/E turn · F door · R restart · Drag to orbit'
       : this.demo.pushMaxForce
       ? 'Drag robot to push · Drag scene to rotate'
       : 'Drag scene to rotate · Scroll to zoom';
@@ -1016,9 +1016,17 @@ class IsaacLabBrowserDemo extends HTMLElement {
     const keys = new Set();
     this.releaseControls = () => { keys.clear(); this.resetSticks(); };
     if (this.demo.scene === 'christmas') {
+      this.viewer.atmosphere.addDoorControl(this.viewport, this.canvas, hint);
       const walkingKeys = new Set(['KeyW', 'KeyS', 'KeyA', 'KeyD', 'KeyQ', 'KeyE']);
       const update = (event) => {
-        if (!walkingKeys.has(event.code) || event.ctrlKey || event.metaKey || event.altKey) return;
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        if (event.code === 'KeyR' && event.type === 'keydown' && !event.repeat) {
+          event.preventDefault();
+          this.releaseControls();
+          this.resetSimulation();
+          return;
+        }
+        if (!walkingKeys.has(event.code) || event.repeat) return;
         event.preventDefault();
         if (event.type === 'keydown') keys.add(event.code);
         else keys.delete(event.code);

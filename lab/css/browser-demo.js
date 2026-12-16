@@ -1015,7 +1015,9 @@ class IsaacLabBrowserDemo extends HTMLElement {
     this.classList.add('locomotion');
     const hint = document.createElement('small');
     hint.className = 'browser-demo-viewer-hint';
-    hint.textContent = this.demo.pushMaxForce
+    hint.textContent = this.demo.scene === 'christmas'
+      ? 'W/S walk · A/D strafe · Q/E turn · F door · R restart · Drag to orbit'
+      : this.demo.pushMaxForce
       ? 'Drag robot to push · Drag scene to rotate'
       : 'Drag scene to rotate · Scroll to zoom';
     this.viewport.append(hint);
@@ -1071,12 +1073,40 @@ class IsaacLabBrowserDemo extends HTMLElement {
       };
     }
     this.viewport.append(controls);
-    this.releaseControls = () => this.resetSticks();
+    const keys = new Set();
+    this.releaseControls = () => { keys.clear(); this.resetSticks(); };
+    if (this.demo.scene === 'christmas') {
+      this.viewer.atmosphere.addDoorControl(this.viewport, this.canvas, hint);
+      const walkingKeys = new Set(['KeyW', 'KeyS', 'KeyA', 'KeyD', 'KeyQ', 'KeyE']);
+      const update = (event) => {
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        if (event.code === 'KeyR' && event.type === 'keydown' && !event.repeat) {
+          event.preventDefault();
+          this.releaseControls();
+          this.resetSimulation();
+          return;
+        }
+        if (!walkingKeys.has(event.code) || event.repeat) return;
+        event.preventDefault();
+        if (event.type === 'keydown') keys.add(event.code);
+        else keys.delete(event.code);
+        const axis = (positive, negative) => Number(keys.has(positive)) - Number(keys.has(negative));
+        this.setVelocityCommand([
+          0.30 * axis('KeyW', 'KeyS'),
+          0.22 * axis('KeyA', 'KeyD'),
+          0.65 * axis('KeyQ', 'KeyE'),
+        ]);
+      };
+      this.canvas.addEventListener('pointerdown', () => this.canvas.focus({ preventScroll: true }), { capture: true });
+      this.canvas.addEventListener('keydown', update);
+      this.canvas.addEventListener('keyup', update);
+      this.canvas.addEventListener('blur', () => { if (keys.size) this.releaseControls(); });
+    }
     this.canvas.tabIndex = 0;
     this.viewport.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        this.resetSticks();
+        this.releaseControls();
         this.viewer.releasePush?.();
       }
     });

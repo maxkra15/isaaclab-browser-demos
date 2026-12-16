@@ -1,0 +1,27 @@
+MicroDuck Christmas Village
+
+The village scenery and collision fixtures are generated from the Isaac Lab
+Christmas scene. The seasonal artwork, snow normal map, and timber textures are
+authored for that scene. The NVIDIA mark is reused from the Isaac Lab
+documentation. The distributed textures are resized and encoded as WebP.
+Source and asset notes:
+https://github.com/maxkra15/IsaacLab/blob/b8e5cabf27dc53e39eb83562373c33d4ccaa2a95/examples/demos/christmas_scene_assets.md
+See the gallery LICENSE for the Isaac Lab code and authored scenery.
+
+The active MicroDuck and the parked MicroDuck figures use Pollen Robotics model
+geometry distributed with Isaac Lab and derived from the MicroDuck models at
+revision d424a0c899f6b33cbd3daeb279913134349c0b63. The visual meshes are
+converted for Three.js and the parked figures wear procedurally modeled outfits.
+See visuals.LICENSE.txt (Apache-2.0).
+https://github.com/pollen-robotics/microduck_rl
+
+The active MicroDuck runs Pollen Robotics' velstand actor from the public v5
+policy revision. Its dense weights are packed for browser inference.
+See policy.LICENSE.txt (Apache-2.0).
+https://huggingface.co/pollen-robotics/microduck-policies/tree/v5
+
+The static sleigh rider uses Unitree G1 mesh geometry from the Isaac Lab asset
+library. The pose, mesh simplification, materials, and outfit are authored for
+the village. See g1.LICENSE.txt (BSD-3-Clause).
+https://github.com/unitreerobotics/unitree_ros
+https://github.com/isaac-sim/IsaacLab/blob/main/docs/licenses/assets/unitree-license.txt

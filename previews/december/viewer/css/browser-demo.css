@@ -11,6 +11,19 @@
 .browser-demo-assembly-progress[data-complete="true"] { color: var(--demo-accent); }
 .browser-demo-alphanist .browser-demo-viewer-hint { max-width: calc(100% - 156px); }
 
+.browser-demo-scene-christmas .browser-demo-viewer-hint {
+  color: var(--demo-overlay-text); background: var(--demo-overlay); padding: .45rem .7rem;
+  border-radius: .5rem; text-shadow: none;
+}
+.browser-demo button.browser-demo-chalet-door {
+  position: absolute; top: 14px; right: 14px; border-color: var(--demo-overlay-border);
+  background: var(--demo-overlay); color: var(--demo-overlay-text);
+}
+.browser-demo button.browser-demo-chalet-door[hidden] { display: none; }
+@media (max-width: 650px) {
+  .browser-demo button.browser-demo-chalet-door { top: 68px; }
+}
+
 /* Arm controls stay inside the viewport; parameter settings use the common panel. */
 .browser-demo-franka-mode { position: absolute; top: 14px; left: 14px; z-index: 2; display: flex; gap: 3px; padding: 4px; border: 1px solid var(--demo-overlay-border); border-radius: 11px; background: var(--demo-overlay); box-shadow: 0 2px 10px #182e3510; backdrop-filter: blur(12px); }
 .browser-demo-franka-mode button { min-width: 72px; min-height: 40px; padding: .45rem .8rem; border: 0; border-radius: 7px; background: transparent; color: var(--demo-overlay-muted); font-size: .77rem; }

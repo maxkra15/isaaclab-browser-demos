@@ -7,11 +7,12 @@ SPDX-License-Identifier: BSD-3-Clause
 
 # Isaac Lab browser demos
 
-Generated previews of 20 Isaac Lab demos. Newton physics runs locally through
+Generated previews of 21 Isaac Lab demos. Newton physics runs locally through
 CPU WebAssembly, policies run in the browser, and Three.js renders the scenes.
 Dominoes also has an experimental Steel WebGPU mode with a CPU fallback.
 
 [Open the gallery](https://maxkra15.github.io/isaaclab-browser-demos/lab/) ·
+[Play MicroDuck Christmas Village](https://maxkra15.github.io/isaaclab-browser-demos/lab/?demo=christmas_microduck) ·
 [Try Steel WebGPU Dominoes](https://maxkra15.github.io/isaaclab-browser-demos/lab/?demo=dominoes&backend=webgpu) ·
 [Try snowball impact](https://maxkra15.github.io/isaaclab-browser-demos/lab/?demo=mpm_impact) ·
 [Try the pulley workshop](https://maxkra15.github.io/isaaclab-browser-demos/lab/?demo=pulley&rope=newton&wheels=4)
@@ -23,6 +24,12 @@ All three use 200 g wheels and the same ideal static force reference.
 Search or filter the gallery, and choose a light or dark theme. Only the selected
 simulation loads. Playback and scene controls stay in the viewer; MPM material
 sliders apply during simulation. Use **All demos** to return to the gallery.
+
+In **MicroDuck Christmas Village**, click the scene and follow the boardwalk.
+Use W/S to walk, A/D to sidestep, Q/E to turn, F by the chalet door and R to
+restart. The duck and the hinged door share a WebAssembly contact solver.
+The scenery uses 373 static collision shapes. Snowfall is visual. The viewer
+uses WebGPU when available with a WebGL 2 fallback.
 
 Snowball impact uses 2,176 particles and Newton's implicit MPM solver on CPU.
 Snow, packed snow, clay and sand presets are qualitative material references.

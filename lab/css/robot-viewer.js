@@ -3,7 +3,7 @@
 //
 // SPDX-License-Identifier: BSD-3-Clause
 
-import * as THREE from '../vendor/three.module.min.js';
+import * as LegacyThree from '../vendor/three.module.min.js';
 import { addIsaacLabGround } from './browser-ground.js';
 import { OrbitCamera } from './browser-orbit.js';
 import { BodyDrag } from './body-drag.js';
@@ -25,51 +25,69 @@ export class RobotViewer {
       if (data.byteLength !== description.byteLength) throw new Error('Robot visual bundle size does not match its manifest');
       return { description, data };
     }));
-    const viewer = new RobotViewer(canvas, simulation, assets);
+    const christmas = simulation.manifest.isaacLabDemo.scene === 'christmas'
+      ? await import('./christmas-rendering.js') : null;
+    const graphics = christmas ? await christmas.loadChristmasRenderer(canvas) : { THREE: LegacyThree };
+    let viewer;
     try {
-      if (!['courtyard', 'warehouse'].includes(viewer.demo.scene)) {
+      viewer = new RobotViewer(canvas, simulation, assets, graphics);
+      if (christmas) {
+        viewer.atmosphere = new christmas.ChristmasAtmosphere(graphics.THREE, viewer);
+      }
+      if (!['courtyard', 'warehouse', 'christmas'].includes(viewer.demo.scene)) {
         viewer.disposeGround = await addIsaacLabGround(viewer.scene, simulation.manifest.isaacLabDemo.groundHeight || 0);
       }
       const textures = new Map();
       viewer.textures = [];
       viewer.textureAbort = new AbortController();
-      await Promise.all(viewer.materials.filter((material) => material.userData.texture).map(async (material) => {
-        const url = new URL(material.userData.texture, simulation.url).href;
-        if (!textures.has(url)) textures.set(url, (async () => {
+      const { THREE } = graphics;
+      const maps = [['map', THREE.SRGBColorSpace], ['normalMap', THREE.NoColorSpace], ['roughnessMap', THREE.NoColorSpace]];
+      const jobs = viewer.materials.flatMap((material) => maps.flatMap(([slot, colorSpace]) => {
+        const file = material.userData[slot];
+        if (!file) return [];
+        const url = new URL(file, simulation.url).href;
+        const key = JSON.stringify([url, colorSpace]);
+        if (!textures.has(key)) textures.set(key, (async () => {
           const response = await fetch(url, { signal: viewer.textureAbort.signal, cache: 'no-cache' });
           if (!response.ok) throw new Error(`Scene texture request failed (${response.status})`);
           const bitmap = await createImageBitmap(await response.blob(), { imageOrientation: 'flipY' });
           if (viewer.disposed) { bitmap.close(); throw new Error('Scene was disposed'); }
           const texture = new THREE.Texture(bitmap);
-          viewer.textures.push(texture);
+          texture.colorSpace = colorSpace;
+          texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+          texture.anisotropy = 8;
           texture.needsUpdate = true;
+          viewer.textures.push(texture);
           return texture;
         })());
-        const texture = await textures.get(url);
-        texture.colorSpace = THREE.SRGBColorSpace;
-        texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-        material.map = texture;
-        material.needsUpdate = true;
+        return [textures.get(key).then((texture) => {
+          material[slot] = texture;
+          material.needsUpdate = true;
+        })];
       }));
+      await Promise.all(jobs);
       return viewer;
     } catch (error) {
-      viewer.dispose();
+      if (viewer) viewer.dispose();
+      else graphics.renderer?.dispose();
       throw error;
     }
   }
 
-  constructor(canvas, simulation, assets) {
+  constructor(canvas, simulation, assets, { THREE, renderer }) {
+    this.THREE = THREE;
     this.canvas = canvas;
     this.simulation = simulation;
     this.isAnymal = simulation.manifest.isaacLabDemo.kind === 'anymal';
     this.demo = simulation.manifest.isaacLabDemo;
     this.isManipulation = this.demo.kind.startsWith('franka_') || this.demo.taskType === 'manipulation';
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' });
+    this.renderer = renderer || new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = this.demo.toneMappingExposure ?? (this.demo.scene === 'warehouse' ? 1.25 : this.demo.kind === 'microduck' ? 1.05 : 1.15);
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    const christmas = this.demo.scene === 'christmas';
+    this.renderer.shadowMap.type = christmas ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color('#f3f6f7');
     this.scene.fog = new THREE.Fog('#f3f6f7', 7, 15);
@@ -79,23 +97,26 @@ export class RobotViewer {
       this.demo.cameraElevation ?? (this.isManipulation ? 0.45 : 0.28),
       this.demo.cameraRadius || (this.isAnymal ? 2.4 : 3.0), Boolean(this.demo.cameraPan));
 
-    const microduck = this.demo.kind === 'microduck';
+    const microduck = this.demo.policyType === 'microduck';
     this.workbench = this.demo.scene === 'workbench' || (this.isManipulation && !this.demo.policy);
     const workbench = this.workbench;
-    this.scene.add(new THREE.HemisphereLight('#ffffff', '#acb9be', microduck ? 1.3 : 2.2));
-    const key = new THREE.DirectionalLight('#ffffff', microduck ? 2.5 : 3.0);
+    this.scene.add(new THREE.HemisphereLight(
+      christmas ? '#dfedff' : '#ffffff', christmas ? '#8b9aaa' : '#acb9be', christmas ? 1.18 : microduck ? 1.3 : 2.2,
+    ));
+    const key = new THREE.DirectionalLight(christmas ? '#ffd1a2' : '#ffffff', christmas ? 2.55 : microduck ? 2.5 : 3.0);
     key.position.set(3, 5, 4);
     key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024);
-    const shadowExtent = microduck ? 0.75 : workbench ? 1.4 : 2.5;
+    key.shadow.mapSize.setScalar(christmas ? 2048 : 1024);
+    const shadowExtent = christmas ? 3.4 : microduck ? 0.75 : workbench ? 1.4 : 2.5;
     key.shadow.camera.left = -shadowExtent;
     key.shadow.camera.right = shadowExtent;
     key.shadow.camera.top = shadowExtent;
     key.shadow.camera.bottom = -shadowExtent;
     key.shadow.camera.near = 0.1;
     key.shadow.camera.far = 12;
-    key.shadow.bias = this.demo.shadowBias ?? (workbench ? 0.0001 : microduck ? -0.000005 : -0.0001);
-    key.shadow.normalBias = this.demo.shadowNormalBias ?? (workbench ? 0.005 : microduck ? 0.0003 : 0);
+    key.shadow.bias = this.demo.shadowBias ?? (christmas ? -0.0002 : workbench ? 0.0001 : microduck ? -0.000005 : -0.0001);
+    key.shadow.normalBias = this.demo.shadowNormalBias ?? (christmas ? 0.009 : workbench ? 0.005 : microduck ? 0.0003 : 0);
+    if (christmas) key.shadow.radius = 2;
     this.key = key;
     this.scene.add(key);
     this.scene.add(key.target);
@@ -135,16 +156,20 @@ export class RobotViewer {
       } else geometry.computeVertexNormals();
       let material = materials[visual.material];
       if (visual.color) {
-        const name = JSON.stringify([visual.color, visual.texture, visual.roughness, visual.metalness, visual.opacity, visual.flatShading]);
+        const name = JSON.stringify([visual.color, visual.texture, visual.normalTexture, visual.roughnessTexture, visual.emissive, visual.roughness, visual.metalness, visual.opacity, visual.alphaTest, visual.flatShading]);
         if (!materials[name]) {
           materials[name] = new THREE.MeshStandardMaterial({
             color: new THREE.Color().setRGB(...visual.color),
             roughness: visual.roughness ?? (microduck ? 0.5 : 0.6), metalness: visual.metalness ?? (microduck ? 0 : 0.05),
             flatShading: visual.flatShading ?? microduck,
+            alphaTest: visual.alphaTest ?? 0,
             opacity: visual.opacity ?? 1, transparent: (visual.opacity ?? 1) < 1,
             side: visual.body < 0 ? THREE.DoubleSide : THREE.FrontSide,
           });
-          materials[name].userData.texture = visual.texture;
+          materials[name].userData.map = visual.texture;
+          materials[name].userData.normalMap = visual.normalTexture;
+          materials[name].userData.roughnessMap = visual.roughnessTexture;
+          if (visual.emissive) materials[name].emissive.setRGB(...visual.emissive);
           this.materials.push(materials[name]);
         }
         material = materials[name];
@@ -153,7 +178,8 @@ export class RobotViewer {
         ? new THREE.InstancedMesh(geometry, material, visual.instances.length)
         : new THREE.Mesh(geometry, material);
       visual.instances?.forEach((matrix, index) => mesh.setMatrixAt(index, new THREE.Matrix4().fromArray(matrix)));
-      mesh.castShadow = (visual.opacity ?? 1) > 0.95 && !/_(zero|one|two|three|four|five|six)_link$/.test(visual.name);
+      if (visual.door) mesh.position.fromArray(this.demo.door.hinge).negate();
+      mesh.castShadow = visual.castShadow !== false && (visual.opacity ?? 1) > 0.95 && !/_(zero|one|two|three|four|five|six)_link$/.test(visual.name);
       mesh.receiveShadow = true;
       // Free warehouse props share the solver's pose array, but are not robot drag targets.
       if (visual.environment && visual.body >= 0) this.environment.add(this.bodies[visual.body]);
@@ -196,6 +222,7 @@ export class RobotViewer {
   }
 
   addCourtyard() {
+    const { THREE } = this;
     // Ground markings add scale and depth without changing the task's flat contact surface.
     this.scene.background.set('#dce8ed');
     this.scene.fog = new THREE.Fog('#dce8ed', 4, 12);
@@ -246,6 +273,7 @@ export class RobotViewer {
   }
 
   addSoftDrag() {
+    const { THREE } = this;
     const raycaster = new THREE.Raycaster();
     const plane = new THREE.Plane();
     const point = new THREE.Vector3();
@@ -303,6 +331,7 @@ export class RobotViewer {
   }
 
   addMousePush() {
+    const { THREE } = this;
     const raycaster = new THREE.Raycaster();
     const point = new THREE.Vector3();
     const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -(this.demo.cameraHeight || 0.13));
@@ -430,6 +459,7 @@ export class RobotViewer {
     this.key.target.updateMatrixWorld();
     this.orbit.update(this.target);
     this.bodyDrag?.render();
+    this.atmosphere?.update(this.target, this.camera);
     this.renderer.render(this.scene, this.camera);
   }
 
@@ -438,6 +468,7 @@ export class RobotViewer {
     this.textureAbort?.abort();
     this.disposePush?.();
     this.disposeGround?.();
+    this.atmosphere?.dispose();
     this.orbit.dispose();
     this.geometries.forEach((geometry) => geometry.dispose());
     this.materials.forEach((material) => material.dispose());

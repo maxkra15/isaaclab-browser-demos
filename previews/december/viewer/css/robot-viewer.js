@@ -32,7 +32,7 @@ export class RobotViewer {
     try {
       viewer = new RobotViewer(canvas, simulation, assets, graphics);
       if (christmas) {
-        viewer.atmosphere = new christmas.ChristmasAtmosphere(graphics.THREE, viewer.scene, viewer.bodies[viewer.demo.rootBody]);
+        viewer.atmosphere = new christmas.ChristmasAtmosphere(graphics.THREE, viewer);
       }
       if (!['courtyard', 'warehouse', 'christmas'].includes(viewer.demo.scene)) {
         viewer.disposeGround = await addIsaacLabGround(viewer.scene, simulation.manifest.isaacLabDemo.groundHeight || 0);
@@ -178,6 +178,7 @@ export class RobotViewer {
         ? new THREE.InstancedMesh(geometry, material, visual.instances.length)
         : new THREE.Mesh(geometry, material);
       visual.instances?.forEach((matrix, index) => mesh.setMatrixAt(index, new THREE.Matrix4().fromArray(matrix)));
+      if (visual.door) mesh.position.fromArray(this.demo.door.hinge).negate();
       mesh.castShadow = visual.castShadow !== false && (visual.opacity ?? 1) > 0.95 && !/_(zero|one|two|three|four|five|six)_link$/.test(visual.name);
       mesh.receiveShadow = true;
       // Free warehouse props share the solver's pose array, but are not robot drag targets.
@@ -458,7 +459,7 @@ export class RobotViewer {
     this.key.target.updateMatrixWorld();
     this.orbit.update(this.target);
     this.bodyDrag?.render();
-    this.atmosphere?.update();
+    this.atmosphere?.update(this.target, this.camera);
     this.renderer.render(this.scene, this.camera);
   }
 
