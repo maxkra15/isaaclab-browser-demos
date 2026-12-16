@@ -165,8 +165,7 @@ export class MicroDuckControl {
       orbit.azimuth += alpha * Math.atan2(Math.sin(delta), Math.cos(delta));
     };
     if (this.actors.sitstand) this.addButtons(player);
-    const door = this.demo.door ? ' · F door' : ' · Drag to push';
-    hint.textContent = 'W/S walk · A/D sidestep · Q/E turn · Shift faster' + door + ' · C camera · R restart';
+    hint.textContent = 'WASD move · Q/E turn · Shift run · C camera';
     player.viewer.atmosphere?.addDoorControl(viewport, canvas, hint);
     const release = () => { this.keys.clear(); player.resetSticks(); };
     const handle = (event) => {
@@ -217,7 +216,7 @@ export class MicroDuckControl {
       node.type = 'button';
       const key = code.slice(-1);
       node.setAttribute('aria-keyshortcuts', key);
-      node.textContent = key + ' · ' + label;
+      node.textContent = label;
       node.addEventListener('click', () => {
         this.request(name);
         menu.open = false;
@@ -227,14 +226,31 @@ export class MicroDuckControl {
     };
     this.sit = button('KeyX', 'sit', 'Sit');
     for (const [code, [name, label]] of Object.entries(tricks)) panel.append(button(code, name, label));
-    const help = document.createElement('small');
-    help.textContent = 'Head I/K · J/L · U/O\nNeck N/M · Lean T/G · V/B';
+    const help = document.createElement('dl');
+    for (const [label, keys] of [['Head', 'I/K · J/L · U/O'], ['Neck', 'N/M'], ['Lean', 'T/G · V/B']]) {
+      const name = document.createElement('dt');
+      const shortcuts = document.createElement('dd');
+      name.textContent = label;
+      shortcuts.textContent = keys;
+      help.append(name, shortcuts);
+    }
     panel.append(help);
     this.message = document.createElement('span');
     this.message.setAttribute('role', 'status');
     dock.append(this.sit, menu, this.message);
     player.viewport.append(dock);
-    player.canvas.addEventListener('focus', () => { menu.open = false; });
+    player.viewport.addEventListener('pointerdown', (event) => {
+      if (!menu.contains(event.target)) menu.open = false;
+    });
+    menu.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+    });
+    player.viewport.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        player.canvas.focus({ preventScroll: true });
+      }
+    });
     this.updateLabels();
   }
 
@@ -242,7 +258,7 @@ export class MicroDuckControl {
     if (!this.sit) return;
     const sitting = this.mode === 'sit';
     this.sit.disabled = !sitting && this.mode !== 'walk';
-    this.sit.textContent = sitting ? 'X · Stand' : this.pending === 'sit' ? 'X · Cancel' : 'X · Sit';
+    this.sit.textContent = sitting ? 'Stand' : this.pending === 'sit' ? 'Cancel' : 'Sit';
     this.sit.setAttribute('aria-pressed', String(sitting));
     const label = Object.values(tricks).find(([name]) => name === this.mode)?.[1];
     this.message.textContent = this.pending ? 'Stopping…' : label ||

@@ -185,15 +185,18 @@ export class ChristmasAtmosphere {
     const dy = y - door.center[1];
     const nearby = Math.hypot(dx, dy) < 0.95;
     const home = Math.hypot(x - this.hearth.position.x, y + this.hearth.position.z) < 0.88;
-    const hint = home ? 'Home by the fire! · X sit / stand · R restart' : this.controls;
-    if (this.hint.textContent !== hint) this.hint.textContent = hint;
+    const hint = home ? 'Home by the fire!' : this.controls;
+    if (this.hint.textContent !== hint) {
+      this.hint.textContent = hint;
+      this.hint.classList.toggle('at-hearth', home);
+    }
     if (button.hidden === nearby) button.hidden = !nearby;
     if (!nearby) return;
     const open = this.simulation.binding('door_target')[0] > 0;
     // Leave room to open from the porch, and never command a swing onto the player.
     const inSweep = Math.hypot(x - door.hinge[0], y - door.hinge[1]) < door.size[0] + 0.12;
     const blocked = inSweep && dy > (open ? -0.13 : 0);
-    const label = blocked ? 'Step clear of the door' : open ? 'F · Close door' : 'F · Open door';
+    const label = blocked ? 'Step clear of the door' : open ? 'Close door' : 'Open door';
     if (button.disabled !== blocked) button.disabled = blocked;
     if (button.textContent !== label) button.textContent = label;
   }

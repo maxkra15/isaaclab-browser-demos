@@ -251,7 +251,7 @@ class IsaacLabBrowserDemo extends HTMLElement {
         const hint = document.createElement('small');
         hint.className = 'browser-demo-viewer-hint';
         hint.textContent = this.demo.bodyDrag
-          ? this.demo.cameraPan ? 'Drag part · Drag background to orbit · Shift-drag to pan · Double-click to center'
+          ? this.demo.cameraPan && !matchMedia('(pointer: coarse)').matches ? 'Drag part · Drag background to orbit · Shift-drag to pan · Double-click to center'
             : 'Drag a loose part · Drag the background to orbit'
           : 'Drag the object to pull · Drag the scene to orbit';
         if (!this.franka) this.viewport.append(hint);
@@ -503,10 +503,13 @@ class IsaacLabBrowserDemo extends HTMLElement {
     reset.title = 'Restart with current settings; keep playback state';
     reset.setAttribute('aria-label', reset.title);
     reset.addEventListener('click', () => this.resetSimulation());
-    const state = document.createElement('span');
-    state.className = 'browser-demo-playback-state';
-    state.setAttribute('aria-hidden', 'true');
-    buttons.append(state, pause, reset);
+    buttons.append(pause, reset);
+    // Pointer users can resume driving immediately. Keep keyboard focus on tabbed controls.
+    buttons.addEventListener('click', (event) => {
+      if (event.detail && event.target.closest('button') && this.demo.policyType === 'microduck') {
+        this.canvas.focus({ preventScroll: true });
+      }
+    });
     this.viewport.append(buttons);
     this.canvas.addEventListener('keydown', (event) => {
       if (event.code !== 'Space' || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
@@ -528,9 +531,6 @@ class IsaacLabBrowserDemo extends HTMLElement {
     for (const icon of pause.querySelectorAll('[data-icon]')) icon.toggleAttribute('hidden', icon.dataset.icon !== (running ? 'pause' : 'play'));
     pause.title = `${running ? 'Pause' : 'Play'} simulation`;
     pause.setAttribute('aria-label', pause.title);
-    const state = this.querySelector('.browser-demo-playback-state');
-    state.textContent = running ? 'Running' : 'Paused';
-    state.dataset.running = String(running);
     if (!this.failed) this.status.textContent = running ? 'Running in your browser' : 'Paused';
   }
 
@@ -852,7 +852,8 @@ class IsaacLabBrowserDemo extends HTMLElement {
       || (manual && !this.frankaPanel.querySelector('.browser-demo-franka-material'));
     this.frankaHelp.textContent = manual
       ? 'WASD / arrows move · R/F height · Q/E turn · Shift precision · Esc stop'
-      : this.demo.softDrag ? 'Drag the object to pull · Drag the scene to orbit' : 'Drag to orbit · Scroll to zoom';
+      : this.demo.softDrag ? 'Drag the object to pull · Drag the scene to orbit'
+        : matchMedia('(pointer: coarse)').matches ? 'Drag to orbit' : 'Drag to orbit · Scroll to zoom';
     this.viewer.manualTarget = manual ? this.franka.target : null;
     if (this.boundaryNote) this.boundaryNote.textContent = manual
       ? 'Manual control · Keyboard or touch · Live contact physics' : this.demo.boundaryNote;
@@ -1019,10 +1020,12 @@ class IsaacLabBrowserDemo extends HTMLElement {
     hint.className = 'browser-demo-viewer-hint';
     hint.textContent = this.demo.pushMaxForce
       ? 'Drag robot to push · Drag scene to rotate'
-      : 'Drag scene to rotate · Scroll to zoom';
+      : matchMedia('(pointer: coarse)').matches ? 'Drag to rotate' : 'Drag to rotate · Scroll to zoom';
     this.viewport.append(hint);
     const controls = document.createElement('div');
     controls.className = 'browser-demo-joysticks';
+    controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', 'Drag to the edge to lock. Pull back to release.');
     if (this.demo.controls === 'heading') {
       controls.classList.add('browser-demo-steering');
       const stick = this.addStick(controls, 'Steer', 'Left / right · Pause to stop walking', false,
@@ -1051,9 +1054,9 @@ class IsaacLabBrowserDemo extends HTMLElement {
         linear?.show(-this.command[1] / scale[1] / radius, -this.command[0] / scale[0] / radius);
         if (travelReadout && this.demo.policyType === 'microduck') {
           const effort = Math.max(Math.abs(requested[0] / scale[0]), Math.abs(requested[1] / scale[1]));
-          travelReadout.value = effort ? Math.round(100 * effort) + '% input' : 'Edge locks · pull back';
+          travelReadout.value = effort ? Math.round(100 * effort) + '% input' : '';
         } else if (travelReadout) travelReadout.value = assist ? `${assist.toFixed(2)} m/s · assist`
-          : requested[0] || requested[1] ? `${Math.hypot(requested[0], requested[1]).toFixed(2)} m/s` : 'Edge locks · pull back';
+          : requested[0] || requested[1] ? `${Math.hypot(requested[0], requested[1]).toFixed(2)} m/s` : '';
       };
       linear = this.addStick(controls, 'Move', 'Forward / back · left / right', true,
         (x, y, readout) => {
@@ -1067,7 +1070,7 @@ class IsaacLabBrowserDemo extends HTMLElement {
       const yaw = this.addStick(controls, 'Turn', 'Yaw left / right', false,
         (x, _y, readout) => {
           requested[2] = -x * (this.demo.velocityScale?.[2] || 1);
-          readout.value = x ? `${Math.abs(requested[2]).toFixed(2)} rad/s` : 'Edge locks · pull back';
+          readout.value = x ? `${Math.abs(requested[2]).toFixed(2)} rad/s` : '';
           updateCommand();
         });
       this.resetSticks = () => { linear.reset(); yaw.reset(); };
@@ -1100,7 +1103,9 @@ class IsaacLabBrowserDemo extends HTMLElement {
     const heading = document.createElement('div');
     heading.className = 'browser-demo-stick-heading';
     const readout = document.createElement('output');
-    heading.append(document.createTextNode(label), readout);
+    const caption = document.createElement('span');
+    caption.textContent = label;
+    heading.append(caption, readout);
     const pad = document.createElement('div');
     pad.className = `browser-demo-stick ${linear ? 'browser-demo-stick-linear' : 'browser-demo-stick-yaw'}`;
     pad.tabIndex = 0;
@@ -1119,9 +1124,7 @@ class IsaacLabBrowserDemo extends HTMLElement {
     const knob = document.createElement('span');
     knob.className = 'browser-demo-stick-knob';
     pad.append(knob);
-    const description = document.createElement('small');
-    description.textContent = hint;
-    section.append(pad, heading, description);
+    section.append(pad, heading);
     panel.append(section);
     let activePointer = null;
     let latched = false;
@@ -1439,8 +1442,6 @@ class IsaacLabBrowserDemo extends HTMLElement {
     this.status.textContent = `Simulation stopped: ${error.message}`;
     this.status.classList.add('browser-demo-error');
     this.querySelector('.browser-demo-pause').disabled = true;
-    this.querySelector('.browser-demo-playback-state').textContent = 'Stopped';
-    this.querySelector('.browser-demo-playback-state').dataset.running = 'false';
     if (this.simulation?.disposed) {
       const retry = this.querySelector('.browser-demo-reset');
       retry.textContent = 'Retry loading';

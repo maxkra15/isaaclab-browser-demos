@@ -10,8 +10,8 @@ if (!Array.isArray(catalog.demos)) throw new Error('The demo catalog must contai
 
 export const activities = catalog.activities || [
   { id: 'tuning', label: 'Tuning', description: 'Change material, solver or actuator settings and compare the response.' },
-  { id: 'policy', label: 'Policy inference', description: 'Steer pretrained policies, move their targets or test their response to a disturbance.' },
-  { id: 'scripted', label: 'Scripted scenes', description: 'Explore contact interactions with a programmed controller.' },
+  { id: 'policy', label: 'Policies', tag: 'Policy', description: 'Steer pretrained policies, move their targets or test their response to a disturbance.' },
+  { id: 'scripted', label: 'Scripted', description: 'Explore contact interactions with a programmed controller.' },
 ];
 
 export const physics = catalog.physics || [

@@ -30,7 +30,7 @@ chalet door. Both the village and warehouse run Pollen Robotics' pretrained
 walking, recovery, sitting and trick policies with WebAssembly physics.
 The village has 373 static collision shapes and a hinged door. Snowfall is visual.
 
-Click the scene before using the keyboard. On touchscreens use the sticks,
+Keyboard controls are ready when the scene loads. On touchscreens use the sticks,
 the **Sit** button and the **Moves** menu.
 
 | Keys | Action |
